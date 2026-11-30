@@ -11,6 +11,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>统一阅览平台 - 文档详情</title>
   <link rel="stylesheet" href="./css/yan_theme.css">
+  <link rel="stylesheet" href="./css/yan_icon.css">
   <link rel="stylesheet" href="./css/yan_document.css">
 </head>
 <body>
@@ -18,12 +19,14 @@
 
   <div class="yan-container">
     <header class="yan-page-header yan-glass">
-      <h1>文档详情</h1>
+      <h1><span class="yan-icon-circle is-accent"><i class="yan-icon yan_details"></i></span>文档详情</h1>
       <p>由文档列表进入的详情页面</p>
     </header>
 
     <section class="yan-panel yan-glass">
-      <a class="yan-back-link" href="./yan_document_list.html">← 返回文档列表</a>
+      <a class="yan-back-link" href="./yan_document_list.html">
+        <i class="yan-icon is-sm yan-icon-prefix is-back yan_arrowup"></i>返回文档列表
+      </a>
       <div class="yan-panel-title">基本信息</div>
       <div id="yan-detail-alert" class="yan-alert"></div>
       <div id="yan-detail-body" class="yan-detail-list">

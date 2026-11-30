@@ -219,6 +219,9 @@ body.yan-has-custom-bg .yan-page-header {
 }
 
 .yan-page-header h1 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   font-size: 28px;
   font-weight: 700;
   letter-spacing: -0.018em;

@@ -1,0 +1,199 @@
+/*
+ * 姓名：杨庆鸿
+ * 学号：24002120509
+ * 时间：创建日期 2026-11-30，最后修改日期 2026-11-30
+ * 大模型：Space Bunny
+ */
+
+/* ============================================================
+   本地图标字体（iconfont）
+   字体文件位于 frontend/fonts/，font-family 为 yan_，不引用任何 CDN
+   ============================================================ */
+
+@import url('../fonts/iconfont.css');
+
+/* ============================================================
+   图标基础规范
+   尺寸对齐 Liquid Glass 排版：正文级 17px，标题级 22px
+   颜色继承文字层级，避免出现彩色发光
+   ============================================================ */
+
+.yan-icon {
+  font-family: "yan_" !important;
+  font-size: 17px;
+  font-style: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1;
+  vertical-align: -0.15em;
+  color: inherit;
+}
+
+.yan-icon.is-sm {
+  font-size: 13px;
+}
+
+.yan-icon.is-lg {
+  font-size: 22px;
+}
+
+/* 图标置于文字前，间距与正文一致 */
+.yan-icon-prefix {
+  margin-right: 6px;
+}
+
+/* 图标置于文字后 */
+.yan-icon-suffix {
+  margin-left: 6px;
+}
+
+/* ============================================================
+   语义色：仅用于状态指示，不使用彩色外发光
+   ============================================================ */
+
+.yan-icon.is-accent {
+  color: var(--accent);
+}
+
+.yan-icon.is-success {
+  color: var(--green);
+}
+
+.yan-icon.is-danger {
+  color: var(--red);
+}
+
+.yan-icon.is-warning {
+  color: var(--orange);
+}
+
+.yan-icon.is-info {
+  color: var(--ink-2);
+}
+
+/* ============================================================
+   组件形态
+   ============================================================ */
+
+/* 图标按钮：触控目标不小于 44px */
+.yan-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0.5px solid var(--hairline);
+  border-radius: var(--r-btn);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.035)),
+    var(--glass-fill);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  color: var(--ink);
+  cursor: pointer;
+  transition: transform 0.15s var(--ease-out), border-color 0.15s var(--ease-out);
+}
+
+.yan-icon-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.yan-icon-btn:active {
+  transform: scale(0.96);
+}
+
+.yan-icon-btn:disabled {
+  color: var(--ink-3);
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* 圆形图标容器，用于指标卡与节点图例 */
+.yan-icon-circle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--fill-2);
+  color: var(--ink-2);
+}
+
+.yan-icon-circle.is-accent {
+  background: rgba(10, 132, 255, 0.16);
+  color: var(--accent);
+}
+
+.yan-icon-circle.is-success {
+  background: rgba(48, 209, 88, 0.15);
+  color: var(--green);
+}
+
+.yan-icon-circle.is-danger {
+  background: rgba(255, 69, 58, 0.15);
+  color: var(--red);
+}
+
+.yan-icon-circle.is-warning {
+  background: rgba(255, 159, 10, 0.15);
+  color: var(--orange);
+}
+
+/* 导航项图标 */
+.yan-nav-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  flex: 0 0 auto;
+  border-radius: 8px;
+  background: var(--fill-2);
+  color: var(--ink-2);
+}
+
+/* 表格行内操作图标链接 */
+.yan-icon-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  color: var(--ink-2);
+  text-decoration: none;
+  transition: background 0.15s var(--ease-out), color 0.15s var(--ease-out);
+}
+
+.yan-icon-action:hover {
+  background: var(--fill-2);
+  color: var(--accent);
+}
+
+/* ============================================================
+   方向旋转：图标库未提供左箭头与左右分页箭头，用旋转模拟
+   ============================================================ */
+
+/* 返回：arrowup 逆时针旋转 90° 得左向箭头 */
+.yan-icon.is-back {
+  transform: rotate(-90deg);
+}
+
+/* 趋势向下：arrowup 旋转 180° */
+.yan-icon.is-trend-down {
+  transform: rotate(180deg);
+}
+
+/* 分页左：pagination 图标旋转 90° */
+.yan-icon.is-page-prev {
+  transform: rotate(90deg);
+}
+
+/* 分页右：pagination 图标旋转 -90° */
+.yan-icon.is-page-next {
+  transform: rotate(-90deg);
+}

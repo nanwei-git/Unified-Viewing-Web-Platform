@@ -19,3 +19,8 @@ cnpm-debug.log*
 .idea/
 .DS_Store
 Thumbs.db
+
+# 图标库自带的演示文件（不参与项目构建）
+图标库/*/demo.css
+图标库/*/demo_index.html
+图标库/*/iconfont.js

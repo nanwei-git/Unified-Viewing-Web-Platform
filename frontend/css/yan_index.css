@@ -205,13 +205,13 @@
 .yan-nav-card-title {
   position: relative;
   z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
   font-size: 17px;
   font-weight: 600;
   letter-spacing: -0.012em;
   margin-bottom: 4px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
 }
 
 .yan-nav-card-desc {
@@ -282,6 +282,9 @@
 }
 
 .yan-settings-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   font-size: 20px;
   font-weight: 600;
   letter-spacing: -0.014em;

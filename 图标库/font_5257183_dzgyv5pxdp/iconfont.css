@@ -1,0 +1,187 @@
+@font-face {
+  font-family: "yan_"; /* Project id 5257183 */
+  src: url('iconfont.woff2?t=1796027312528') format('woff2'),
+       url('iconfont.woff?t=1796027312528') format('woff'),
+       url('iconfont.ttf?t=1796027312528') format('truetype');
+}
+
+.yan_ {
+  font-family: "yan_" !important;
+  font-size: 16px;
+  font-style: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.yan_copy:before {
+  content: "\e60e";
+}
+
+.yan_delete:before {
+  content: "\e60f";
+}
+
+.yan_edit:before {
+  content: "\e615";
+}
+
+.yan_link:before {
+  content: "\e62a";
+}
+
+.yan_more:before {
+  content: "\e633";
+}
+
+.yan_refresh:before {
+  content: "\e640";
+}
+
+.yan_close:before {
+  content: "\e69a";
+}
+
+.yan_help:before {
+  content: "\e6a3";
+}
+
+.yan_fenxiang:before {
+  content: "\e600";
+}
+
+.yan_filter:before {
+  content: "\e6b9";
+}
+
+.yan_approval:before {
+  content: "\e883";
+}
+
+.yan_dashboard:before {
+  content: "\e78b";
+}
+
+.yan_logout:before {
+  content: "\e78c";
+}
+
+.yan_setting:before {
+  content: "\e78e";
+}
+
+.yan_container:before {
+  content: "\e7b0";
+}
+
+.yan_database:before {
+  content: "\e7b1";
+}
+
+.yan_alert:before {
+  content: "\e7c3";
+}
+
+.yan_bell:before {
+  content: "\e7c4";
+}
+
+.yan_cloud-server:before {
+  content: "\e7d9";
+}
+
+.yan_arrowup:before {
+  content: "\e7ee";
+}
+
+.yan_download:before {
+  content: "\e7ef";
+}
+
+.yan_menu:before {
+  content: "\e7f4";
+}
+
+.yan_chart-bar:before {
+  content: "\e791";
+}
+
+.yan_add:before {
+  content: "\e6df";
+}
+
+.yan_file-text:before {
+  content: "\e6b5";
+}
+
+.yan_robot:before {
+  content: "\e66e";
+}
+
+.yan_Report:before {
+  content: "\e916";
+}
+
+.yan_monitoring:before {
+  content: "\e88e";
+}
+
+.yan_clock:before {
+  content: "\e6db";
+}
+
+.yan_info:before {
+  content: "\e6de";
+}
+
+.yan_critical-role:before {
+  content: "\e66c";
+}
+
+.yan_pagination:before {
+  content: "\e705";
+}
+
+.yan_user:before {
+  content: "\e682";
+}
+
+.yan_upload:before {
+  content: "\e683";
+}
+
+.yan_warning:before {
+  content: "\e684";
+}
+
+.yan_details:before {
+  content: "\e67d";
+}
+
+.yan_chat:before {
+  content: "\e69d";
+}
+
+.yan_topology:before {
+  content: "\e67a";
+}
+
+.yan_bx-brain:before {
+  content: "\e62b";
+}
+
+.yan_knowledge:before {
+  content: "\e706";
+}
+
+.yan_a-nav_Self-developedworkflow:before {
+  content: "\e743";
+}
+
+.yan_sorting:before {
+  content: "\e842";
+}
+
+.yan_check:before {
+  content: "\e60b";
+}
+

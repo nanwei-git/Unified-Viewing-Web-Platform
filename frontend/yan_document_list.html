@@ -11,6 +11,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>统一阅览平台 - 文档列表</title>
   <link rel="stylesheet" href="./css/yan_theme.css">
+  <link rel="stylesheet" href="./css/yan_icon.css">
   <link rel="stylesheet" href="./css/yan_document.css">
 </head>
 <body>
@@ -18,19 +19,25 @@
 
   <div class="yan-container">
     <header class="yan-page-header yan-glass">
-      <h1>文档列表</h1>
+      <h1><span class="yan-icon-circle is-accent"><i class="yan-icon yan_file-text"></i></span>文档列表</h1>
       <p>统一查阅电信研发运维文档资料</p>
     </header>
 
     <section class="yan-panel yan-glass">
       <div class="yan-panel-title">筛选条件</div>
       <div class="yan-toolbar">
+        <span class="yan-toolbar-label"><i class="yan-icon yan-icon-prefix yan_fenxiang"></i>关键字</span>
         <input id="yan-keyword" class="yan-input" type="search" placeholder="按标题关键字检索">
+        <span class="yan-toolbar-label"><i class="yan-icon yan-icon-prefix yan_filter"></i>分类</span>
         <select id="yan-category" class="yan-select" aria-label="选择分类">
           <option value="">全部分类</option>
         </select>
-        <button id="yan-search-btn" class="yan-btn" type="button">查询</button>
-        <button id="yan-reset-btn" class="yan-btn is-glass" type="button">重置</button>
+        <button id="yan-search-btn" class="yan-btn" type="button">
+          <i class="yan-icon yan-icon-prefix yan_fenxiang"></i>查询
+        </button>
+        <button id="yan-reset-btn" class="yan-btn is-glass" type="button">
+          <i class="yan-icon yan-icon-prefix yan_refresh"></i>重置
+        </button>
       </div>
       <div id="yan-list-alert" class="yan-alert"></div>
     </section>
@@ -45,8 +52,8 @@
               <th>文档标题</th>
               <th>分类</th>
               <th class="yan-col-type">类型</th>
-              <th class="yan-col-count">阅览次数</th>
-              <th class="yan-col-date">发布日期</th>
+              <th class="yan-col-count"><i class="yan-icon yan-icon-prefix yan_sorting"></i>阅览次数</th>
+              <th class="yan-col-date"><i class="yan-icon yan-icon-prefix yan_clock"></i>发布日期</th>
               <th class="yan-col-date">状态</th>
               <th class="yan-col-action">操作</th>
             </tr>
@@ -61,9 +68,13 @@
 
       <div class="yan-pagination">
         <span id="yan-total-text">共 0 条</span>
-        <button id="yan-prev-btn" class="yan-btn is-glass" type="button">上一页</button>
+        <button id="yan-prev-btn" class="yan-icon-btn" type="button" aria-label="上一页">
+          <i class="yan-icon is-page-prev yan_pagination"></i>
+        </button>
         <span id="yan-page-text">第 1 / 1 页</span>
-        <button id="yan-next-btn" class="yan-btn is-glass" type="button">下一页</button>
+        <button id="yan-next-btn" class="yan-icon-btn" type="button" aria-label="下一页">
+          <i class="yan-icon is-page-next yan_pagination"></i>
+        </button>
       </div>
     </section>
 

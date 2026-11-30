@@ -37,6 +37,7 @@
 │   ├── yan_health.html        # 健康检查
 │   ├── css/
 │   │   ├── yan_theme.css      # Liquid Glass 主题层（Token、材质、排版）
+│   │   ├── yan_icon.css       # 本地图标字体样式层
 │   │   ├── yan_index.css      # 首页样式
 │   │   └── yan_document.css   # 列表/详情/分类页样式
 │   ├── js/
@@ -44,7 +45,7 @@
 │   │   ├── yan_theme.js       # 用户身份与自定义背景
 │   │   ├── yan_index.js       # 首页逻辑
 │   │   └── yan_canvas.js      # Canvas 粒子背景动画
-│   ├── fonts/
+│   ├── fonts/                 # 本地图标字体（iconfont，font-family: yan_）
 │   └── images/
 └── backend/                   # 后端服务
     ├── server.js              # 服务入口（端口 8509）
@@ -133,6 +134,19 @@ node server.js     # 或 npm start
 - 支持 JPG / PNG / WEBP / GIF，单文件不超过 8MB，服务端重命名存储以避免路径穿越。
 - 新上传的背景会自动将原有记录置为历史，移除时同步清理数据库记录与磁盘文件。
 - 第一阶段不启用登录，通过请求头 `X-Yan-User-Id` 识别用户；二期接入鉴权后改用 `Authorization` 头。
+
+## 图标体系
+
+图标使用本地 iconfont（`图标库/font_5257183_dzgyv5pxdp/`，项目 5257183），`font-family` 为 `yan_`，共 43 个图标，字体文件部署于 `frontend/fonts/`，样式入口 `frontend/css/yan_icon.css`，不引用 CDN。
+
+```html
+<!-- 推荐使用项目封装 -->
+<i class="yan-icon yan_alert"></i>
+<i class="yan-icon is-accent yan_refresh"></i>
+<i class="yan-icon-circle is-danger yan_critical-role"></i>
+```
+
+尺寸分级 17px（正文）/ 13px（脚注）/ 22px（标题）；图标按钮统一 44×44 触控目标。语义与实际类名的对应关系见 `docs/图标语义映射表.md`。
 
 ## 命名与注释约定
 

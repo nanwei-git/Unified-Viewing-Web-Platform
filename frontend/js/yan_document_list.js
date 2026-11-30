@@ -25,6 +25,12 @@ const yan_status_class = (yan_status) => {
   return yan_status_class_map[yan_status] || '';
 };
 
+// 状态值转图标类
+const yan_status_icon = (yan_status) => {
+  const yan_icon_map = { 0: 'yan_close', 1: 'yan_check', 2: 'yan_info' };
+  return yan_icon_map[yan_status] || 'yan_info';
+};
+
 // 文件大小转可读文本
 const yan_format_size = (yan_size) => {
   if (!yan_size) {
@@ -58,8 +64,8 @@ const yan_render_table = (yan_list) => {
         <td>${yan_item.fileType || '-'}</td>
         <td>${yan_item.viewCount}</td>
         <td>${yan_item.publishDate || '-'}</td>
-        <td><span class="yan-chip ${yan_status_class(yan_item.status)}">${yan_status_text(yan_item.status)}</span></td>
-        <td><a class="yan-link-action" href="./yan_document_detail.html?id=${yan_item.id}">查看</a></td>
+        <td><span class="yan-chip ${yan_status_class(yan_item.status)}"><i class="yan-icon is-sm yan-icon-prefix ${yan_status_icon(yan_item.status)}"></i>${yan_status_text(yan_item.status)}</span></td>
+        <td><a class="yan-icon-action" href="./yan_document_detail.html?id=${yan_item.id}" title="查看详情" aria-label="查看详情"><i class="yan-icon yan_file-text"></i></a></td>
       </tr>`
     )
     .join('');

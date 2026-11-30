@@ -213,7 +213,7 @@ HTML 自定义 `id` 建议同样以 `yan_` 开头，以保持一致；非强制�
 
 ## 9. 界面风格规范
 
-- 本项目界面统一遵循 **Apple Liquid Glass（暗色）** 设计规范，原始规范文件位于 `E:\webwork\UI_STYLE_GUIDE.md`。
+- 本项目界面统一遵循 **Apple Liquid Glass（暗色）** 设计规范，原始规范文件位于 `E:\webwork\UI_STYLE_GUIDE.md`，项目内副本见 `docs/UI_STYLE_GUIDE.md`。
 - 该规范替代早期「暗色科技风 · 玻璃拟态」方向：禁止彩色发光、禁止渐变文字、禁止多色相光晕。
 - 全局设计 Token（色彩、玻璃材质、圆角、字体栈、动效曲线）统一维护在 `frontend/css/yan_theme.css`，页面样式只做局部扩展，不重复定义 Token。
 - 玻璃材质须同时具备：大模糊 + 折射亮环（`::before` 遮罩描边）+ 镜面高光（`::after` 径向渐变）+ 中性阴影（不得使用彩色 `box-shadow`）。
@@ -222,7 +222,19 @@ HTML 自定义 `id` 建议同样以 `yan_` 开头，以保持一致；非强制�
 - 动效使用规范定义的 `--ease-sheet` / `--ease-std` / `--ease-out` / `--ease-in`，并支持 `prefers-reduced-motion: reduce`。
 - 背景层为「纯黑壁纸 + 低饱和氛围层 + 颗粒」，用户可上传自定义图片覆盖，详见第 10 节。
 
-## 10. 用户自定义背景图
+## 10. 图标使用约定
+
+- 本地图标字体来自 `图标库/font_5257183_dzgyv5pxdp/`，`font-family` 为 `yan_`，CSS 类名形如 `yan_xxx`。
+- 字体文件部署于 `frontend/fonts/`（`iconfont.css` 与 woff2/woff/ttf），样式入口为 `frontend/css/yan_icon.css`，**不得引用任何 CDN**。
+- 使用时需同时带上字体族类与图标类，推荐使用项目封装：`<i class="yan-icon yan_alert"></i>`。
+- 语义与实际类名的完整对应关系见 `docs/图标语义映射表.md`，新增图标使用前先查该表，避免臆造类名。
+- 图标颜色继承所在文字层级；仅状态标识使用语义色（`is-success` / `is-danger` / `is-warning` / `is-info` / `is-accent`），不得使用彩色外发光。
+- 尺寸分级：正文级 17px（`.yan-icon`）、脚注级 13px（`.yan-icon.is-sm`）、标题级 22px（`.yan-icon.is-lg`）。
+- 图标按钮统一使用 `.yan-icon-btn`（44×44 触控目标），圆形容器用 `.yan-icon-circle`，行内操作用 `.yan-icon-action`。
+- 图标库未提供左箭头与左右分页箭头时，用 `yan_arrowup` / `yan_pagination` 配合 `is-back` / `is-page-prev` / `is-page-next` 旋转实现。
+- 不得使用 emoji 代替图标。
+
+## 11. 用户自定义背景图
 
 - 背景图属于用户个人资源，**必须跟用户走**：服务端按 `yan_user_id` 隔离存储，不依赖浏览器本地缓存。
 - 存储目录：`backend/uploads/background/{yan_user_id}/`，文件名由服务端生成（`yan_bg_{用户ID}_{时间戳}_{随机串}.{扩展名}`），不使用用户提交的原始文件名，避免路径穿越。
@@ -234,6 +246,6 @@ HTML 自定义 `id` 建议同样以 `yan_` 开头，以保持一致；非强制�
 - `backend/uploads/` 目录加入 `.gitignore`，上传文件为运行时产物，不进入版本库。
 - 自定义背景生效时，玻璃材质须降低饱和提升并提高不透明度（`body.yan-has-custom-bg`），保证正文对比度不低于 4.5:1。
 
-## 11. 最终确认
+## 12. 最终确认
 
-以上为按高优先级修订后的最终版项目约定，并补充第 9 节界面风格规范与第 10 节自定义背景图约定。
+以上为按高优先级修订后的最终版项目约定，并补充第 9 节界面风格规范、第 10 节图标使用约定与第 11 节自定义背景图约定。

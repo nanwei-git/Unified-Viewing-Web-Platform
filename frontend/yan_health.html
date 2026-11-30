@@ -11,6 +11,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>统一阅览平台 - 健康检查</title>
   <link rel="stylesheet" href="./css/yan_theme.css">
+  <link rel="stylesheet" href="./css/yan_icon.css">
   <link rel="stylesheet" href="./css/yan_index.css">
 </head>
 <body class="yan-home-body">
@@ -18,7 +19,7 @@
 
   <div class="yan-container">
     <header class="yan-page-header yan-glass">
-      <h1>健康检查</h1>
+      <h1><span class="yan-icon-circle is-accent"><i class="yan-icon yan_monitoring"></i></span>健康检查</h1>
       <p>确认 8509 端口服务与数据库连接状态</p>
     </header>
 
@@ -26,7 +27,9 @@
       <span class="yan-status-dot" id="yan-health-dot"></span>
       <span id="yan-health-tag" class="yan-chip">未知</span>
       <span id="yan-health-text">等待检查...</span>
-      <button id="yan-health-btn" class="yan-btn is-tinted" type="button">重新检查</button>
+      <button id="yan-health-btn" class="yan-btn is-tinted" type="button">
+        <i class="yan-icon yan-icon-suffix yan_refresh"></i>重新检查
+      </button>
       <div id="yan-health-alert" class="yan-alert"></div>
     </section>
 
