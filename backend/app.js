@@ -12,6 +12,9 @@ const cors = require('cors');
 
 const { yan_router } = require('./routes/yan_index');
 const { yan_document_router } = require('./routes/yan_document');
+const { yan_background_router } = require('./routes/yan_background');
+const { yan_user_router } = require('./routes/yan_user');
+const { yan_user_context } = require('./middlewares/yan_user_context');
 const { yan_error_handler } = require('./middlewares/yan_error_handler');
 
 const yan_app = express();
@@ -26,9 +29,18 @@ yan_app.use(express.urlencoded({ extended: true }));
 const yan_frontend_dir = path.join(__dirname, '..', 'frontend');
 yan_app.use(express.static(yan_frontend_dir));
 
+// 静态托管用户上传的自定义背景图
+const yan_uploads_dir = path.join(__dirname, 'uploads');
+yan_app.use('/uploads', express.static(yan_uploads_dir));
+
+// 用户身份解析：背景图等个人资源随用户归属
+yan_app.use('/api', yan_user_context);
+
 // 业务接口统一前缀 /api/
 yan_app.use('/api', yan_router);
 yan_app.use('/api', yan_document_router);
+yan_app.use('/api', yan_background_router);
+yan_app.use('/api', yan_user_router);
 
 // 404 兜底：保持统一 JSON 响应格式
 yan_app.use((yan_req, yan_res) => {

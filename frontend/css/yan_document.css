@@ -5,28 +5,14 @@
  * 大模型：Space Bunny
  */
 
-/* 文档列表与详情页样式 */
+/* 文档列表 / 详情 / 分类目录页样式 */
+
 .yan-toolbar {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 12px;
   align-items: center;
   margin-bottom: 16px;
-}
-
-.yan-input,
-.yan-select {
-  padding: 7px 10px;
-  border: 1px solid var(--yan-color-border);
-  border-radius: 6px;
-  font-size: 14px;
-  font-family: inherit;
-  color: var(--yan-color-text);
-  background: #ffffff;
-}
-
-.yan-input {
-  min-width: 220px;
 }
 
 .yan-table-wrap {
@@ -36,26 +22,30 @@
 .yan-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 14px;
+  font-size: 15px;
 }
 
 .yan-table th,
 .yan-table td {
-  padding: 10px 12px;
+  padding: 12px 12px;
   text-align: left;
-  border-bottom: 1px solid var(--yan-color-border);
   vertical-align: middle;
+  border-bottom: 0.5px solid var(--separator);
 }
 
 .yan-table th {
-  background: #f7f9fc;
+  font-size: 13px;
   font-weight: 600;
-  color: var(--yan-color-text-sub);
+  color: var(--ink-2);
   white-space: nowrap;
 }
 
+.yan-table tbody tr {
+  transition: background 0.15s var(--ease-out);
+}
+
 .yan-table tbody tr:hover {
-  background: #fafcff;
+  background: rgba(255, 255, 255, 0.045);
 }
 
 .yan-table .yan-col-id {
@@ -78,35 +68,10 @@
   width: 96px;
 }
 
-.yan-badge {
-  display: inline-block;
-  padding: 2px 10px;
-  border-radius: 10px;
-  font-size: 12px;
-  border: 1px solid transparent;
-}
-
-.yan-badge.is-published {
-  color: var(--yan-color-success);
-  background: #e8f6ee;
-  border-color: #bfe5cf;
-}
-
-.yan-badge.is-draft {
-  color: var(--yan-color-text-sub);
-  background: #eef1f6;
-  border-color: #d8dee8;
-}
-
-.yan-badge.is-offline {
-  color: var(--yan-color-danger);
-  background: #fdecec;
-  border-color: #f5c2c2;
-}
-
 .yan-link-action {
-  color: var(--yan-color-primary);
+  color: var(--accent);
   text-decoration: none;
+  font-weight: 500;
 }
 
 .yan-link-action:hover {
@@ -118,37 +83,79 @@
   align-items: center;
   gap: 12px;
   margin-top: 16px;
-  font-size: 14px;
-  color: var(--yan-color-text-sub);
+  font-size: 15px;
+  color: var(--ink-2);
   flex-wrap: wrap;
 }
 
 .yan-empty-tip {
-  padding: 30px 0;
+  padding: 40px 0;
   text-align: center;
-  color: var(--yan-color-text-sub);
-  font-size: 14px;
+  color: var(--ink-3);
+  font-size: 15px;
 }
 
 .yan-back-link {
   display: inline-block;
-  margin-bottom: 14px;
-  color: var(--yan-color-primary);
+  margin-bottom: 16px;
+  color: var(--accent);
   text-decoration: none;
-  font-size: 14px;
+  font-size: 17px;
 }
 
 .yan-back-link:hover {
   text-decoration: underline;
 }
 
+/* 详情：Inset Grouped 列表形态 */
 .yan-detail-list {
   display: grid;
-  grid-template-columns: 132px 1fr;
-  row-gap: 12px;
-  font-size: 14px;
+  grid-template-columns: 140px 1fr;
+  row-gap: 0;
+  font-size: 17px;
+}
+
+.yan-detail-list .yan-detail-label,
+.yan-detail-list > .yan-detail-value {
+  padding: 11px 0;
+  border-bottom: 0.5px solid var(--separator);
 }
 
 .yan-detail-list .yan-detail-label {
-  color: var(--yan-color-text-sub);
+  color: var(--ink-2);
+  font-size: 15px;
+}
+
+.yan-detail-list > .yan-detail-value {
+  color: var(--ink);
+  word-break: break-all;
+}
+
+/* 分类目录：chip 形态的分类入口 */
+.yan-category-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.yan-category-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 16px;
+  border-radius: var(--r-cap);
+  font-size: 15px;
+  color: var(--ink);
+  background: var(--fill-2);
+  text-decoration: none;
+  transition: transform 0.15s var(--ease-out), background 0.15s var(--ease-out);
+}
+
+.yan-category-link:hover {
+  background: var(--fill);
+  transform: scale(1.015);
+}
+
+.yan-category-link:active {
+  transform: scale(0.97);
 }

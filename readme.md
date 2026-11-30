@@ -30,13 +30,20 @@
 ├── yangqinghong_prompt.md     # 开发指令记录（追加写入）
 ├── .gitignore
 ├── frontend/                  # 前端静态资源（由 express.static 托管）
-│   ├── index.html             # 首页导航（Canvas 粒子背景动画）
+│   ├── index.html             # 首页导航（Canvas 粒子背景动画 + 个性化设置）
 │   ├── yan_document_list.html # 文档列表
 │   ├── yan_document_detail.html # 文档详情
 │   ├── yan_category_list.html # 分类目录
 │   ├── yan_health.html        # 健康检查
 │   ├── css/
+│   │   ├── yan_theme.css      # Liquid Glass 主题层（Token、材质、排版）
+│   │   ├── yan_index.css      # 首页样式
+│   │   └── yan_document.css   # 列表/详情/分类页样式
 │   ├── js/
+│   │   ├── yan_request.js     # 请求封装（yan_request）
+│   │   ├── yan_theme.js       # 用户身份与自定义背景
+│   │   ├── yan_index.js       # 首页逻辑
+│   │   └── yan_canvas.js      # Canvas 粒子背景动画
 │   ├── fonts/
 │   └── images/
 └── backend/                   # 后端服务
@@ -49,6 +56,7 @@
     ├── middlewares/
     ├── config/
     ├── utils/
+    ├── uploads/background/    # 用户自定义背景图（按用户ID隔离，git 忽略）
     ├── yan_interface.md       # 接口文档（追加写入）
     ├── yan_database.md        # 数据库脚本（追加写入）
     └── yan_schema.sql         # 建库建表与测试数据脚本
@@ -104,6 +112,8 @@ node server.js     # 或 npm start
 | `/api/documents` | GET | 文档列表，支持 `page`、`pageSize`、`keyword`、`categoryId` |
 | `/api/documents/{id}` | GET | 文档详情 |
 | `/api/categories` | GET | 分类列表 |
+| `/api/users` | GET | 可选用户列表（第一阶段用于选择当前用户） |
+| `/api/user/background` | GET / POST / DELETE | 查询、上传、删除当前用户的自定义背景 |
 
 统一响应格式：
 
@@ -112,6 +122,17 @@ node server.js     # 或 npm start
 ```
 
 `code = 0` 表示成功，非 `0` 表示失败，失败时 `data` 为 `null`；列表接口的 `data` 统一包含 `list`、`total`、`page`、`pageSize`。完整说明见 `backend/yan_interface.md`。
+
+## 界面风格与个性化背景
+
+界面遵循 **Apple Liquid Glass（暗色）** 设计规范：纯黑壁纸底、低饱和氛围层、液态玻璃材质（大模糊 + 折射亮环 + 镜面高光 + 发丝边）、单一 iOS 蓝强调色 `#0A84FF`、8pt 间距栅格与弹簧动效。全局 Token 集中在 `frontend/css/yan_theme.css`。
+
+首页「个性化设置」面板支持上传自定义背景图：
+
+- **跟用户走**：背景图保存在服务端并绑定 `yan_user_id`，存储路径为 `backend/uploads/background/{用户ID}/`，用户之间互相隔离；换设备使用同一用户身份后背景依然跟随。
+- 支持 JPG / PNG / WEBP / GIF，单文件不超过 8MB，服务端重命名存储以避免路径穿越。
+- 新上传的背景会自动将原有记录置为历史，移除时同步清理数据库记录与磁盘文件。
+- 第一阶段不启用登录，通过请求头 `X-Yan-User-Id` 识别用户；二期接入鉴权后改用 `Authorization` 头。
 
 ## 命名与注释约定
 

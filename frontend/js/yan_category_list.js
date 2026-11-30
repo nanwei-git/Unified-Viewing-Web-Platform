@@ -34,7 +34,7 @@ const yan_init_page = async () => {
   yan_category_grid.innerHTML = yan_result.data
     .map(
       (yan_item) =>
-        `<a class="yan-link-card" href="./yan_document_list.html?categoryId=${yan_item.id}">${yan_item.name}</a>`
+        `<a class="yan-category-link" href="./yan_document_list.html?categoryId=${yan_item.id}">${yan_item.name}</a>`
     )
     .join('');
 };

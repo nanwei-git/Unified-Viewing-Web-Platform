@@ -10,30 +10,32 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>统一阅览平台 - 文档列表</title>
-  <link rel="stylesheet" href="./css/yan_index.css">
+  <link rel="stylesheet" href="./css/yan_theme.css">
   <link rel="stylesheet" href="./css/yan_document.css">
 </head>
 <body>
+  <div id="yan-wallpaper" class="yan-wallpaper"></div>
+
   <div class="yan-container">
-    <header class="yan-page-header">
+    <header class="yan-page-header yan-glass">
       <h1>文档列表</h1>
       <p>统一查阅电信研发运维文档资料</p>
     </header>
 
-    <section class="yan-panel">
+    <section class="yan-panel yan-glass">
       <div class="yan-panel-title">筛选条件</div>
       <div class="yan-toolbar">
         <input id="yan-keyword" class="yan-input" type="search" placeholder="按标题关键字检索">
-        <select id="yan-category" class="yan-select">
+        <select id="yan-category" class="yan-select" aria-label="选择分类">
           <option value="">全部分类</option>
         </select>
         <button id="yan-search-btn" class="yan-btn" type="button">查询</button>
-        <button id="yan-reset-btn" class="yan-btn" type="button">重置</button>
+        <button id="yan-reset-btn" class="yan-btn is-glass" type="button">重置</button>
       </div>
       <div id="yan-list-alert" class="yan-alert"></div>
     </section>
 
-    <section class="yan-panel">
+    <section class="yan-panel yan-glass">
       <div class="yan-panel-title">文档数据</div>
       <div class="yan-table-wrap">
         <table class="yan-table">
@@ -59,15 +61,16 @@
 
       <div class="yan-pagination">
         <span id="yan-total-text">共 0 条</span>
-        <button id="yan-prev-btn" class="yan-btn" type="button">上一页</button>
+        <button id="yan-prev-btn" class="yan-btn is-glass" type="button">上一页</button>
         <span id="yan-page-text">第 1 / 1 页</span>
-        <button id="yan-next-btn" class="yan-btn" type="button">下一页</button>
+        <button id="yan-next-btn" class="yan-btn is-glass" type="button">下一页</button>
       </div>
     </section>
 
     <p class="yan-foot-note">统一阅览 Web 平台 · 杨庆鸿 · 24002120509</p>
   </div>
 
+  <script src="./js/yan_theme.js"></script>
   <script src="./js/yan_request.js"></script>
   <script src="./js/yan_document_list.js"></script>
 </body>

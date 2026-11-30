@@ -5,6 +5,9 @@ node_modules/
 .env
 backend/.env
 
+# 用户上传的自定义背景图（运行时产物，不入库）
+backend/uploads/
+
 # 日志
 logs/
 *.log

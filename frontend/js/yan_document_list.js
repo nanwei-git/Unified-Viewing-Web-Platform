@@ -13,7 +13,7 @@ const yan_page_size = 10;
 
 // 将状态值转换为可读文本与样式类
 const yan_status_text_map = { 0: '已下架', 1: '已发布', 2: '草稿' };
-const yan_status_class_map = { 0: 'is-offline', 1: 'is-published', 2: 'is-draft' };
+const yan_status_class_map = { 0: 'is-danger', 1: 'is-success', 2: '' };
 
 // 状态值转中文
 const yan_status_text = (yan_status) => {
@@ -22,7 +22,7 @@ const yan_status_text = (yan_status) => {
 
 // 状态值转样式类
 const yan_status_class = (yan_status) => {
-  return yan_status_class_map[yan_status] || 'is-draft';
+  return yan_status_class_map[yan_status] || '';
 };
 
 // 文件大小转可读文本
@@ -58,7 +58,7 @@ const yan_render_table = (yan_list) => {
         <td>${yan_item.fileType || '-'}</td>
         <td>${yan_item.viewCount}</td>
         <td>${yan_item.publishDate || '-'}</td>
-        <td><span class="yan-badge ${yan_status_class(yan_item.status)}">${yan_status_text(yan_item.status)}</span></td>
+        <td><span class="yan-chip ${yan_status_class(yan_item.status)}">${yan_status_text(yan_item.status)}</span></td>
         <td><a class="yan-link-action" href="./yan_document_detail.html?id=${yan_item.id}">查看</a></td>
       </tr>`
     )

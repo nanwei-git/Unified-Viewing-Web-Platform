@@ -35,15 +35,19 @@ const yan_desensitize = (yan_value) => {
 // 统一请求方法
 const yan_request = async (yan_url, yan_options = {}) => {
   const yan_method = (yan_options.method || 'GET').toUpperCase();
+  const yan_is_form_data = yan_options.isFormData === true;
+
   const yan_request_init = {
     method: yan_method,
     headers: {
-      'Content-Type': 'application/json'
+      ...(yan_is_form_data ? {} : { 'Content-Type': 'application/json' }),
+      ...yan_get_auth_headers()
     }
   };
 
   if (yan_options.body !== undefined && yan_method !== 'GET') {
-    yan_request_init.body = JSON.stringify(yan_options.body);
+    // FormData 由浏览器自行设置 multipart 边界，不可手动指定 Content-Type
+    yan_request_init.body = yan_is_form_data ? yan_options.body : JSON.stringify(yan_options.body);
   }
 
   let yan_response;

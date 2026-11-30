@@ -10,11 +10,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>统一阅览 Web 平台 - 首页导航</title>
+  <link rel="stylesheet" href="./css/yan_theme.css">
   <link rel="stylesheet" href="./css/yan_index.css">
 </head>
 <body class="yan-home-body">
+  <div id="yan-wallpaper" class="yan-wallpaper"></div>
   <canvas id="yan-bg-canvas" class="yan-bg-canvas"></canvas>
-  <div class="yan-bg-mask"></div>
 
   <div class="yan-home-wrap">
     <header class="yan-hero">
@@ -43,45 +44,88 @@
     </section>
 
     <section class="yan-home-status">
-      <span id="yan-health-tag" class="yan-status-tag is-loading">未知</span>
+      <span class="yan-status-dot" id="yan-health-dot"></span>
+      <span id="yan-health-tag" class="yan-chip">未知</span>
       <span id="yan-health-text">等待检查...</span>
-      <button id="yan-health-btn" class="yan-btn" type="button">重新检查</button>
+      <button id="yan-health-btn" class="yan-btn is-tinted" type="button">重新检查</button>
       <div id="yan-health-alert" class="yan-alert"></div>
     </section>
 
+    <section class="yan-settings">
+      <h2 class="yan-settings-title">个性化设置</h2>
+      <p class="yan-settings-desc">自定义背景图将保存在服务端并绑定到当前用户，换设备登录同一用户后背景依然跟随。</p>
+
+      <div class="yan-settings-row">
+        <span class="yan-settings-label">当前用户</span>
+        <select id="yan-user-select" class="yan-select" aria-label="选择当前用户"></select>
+        <span class="yan-current-user">
+          <span class="yan-status-dot is-active" id="yan-user-dot"></span>
+          <span id="yan-current-user-name">未选择</span>
+        </span>
+      </div>
+
+      <div class="yan-settings-row">
+        <span class="yan-settings-label">背景图片</span>
+        <div class="yan-bg-preview">
+          <img id="yan-bg-thumb" class="yan-bg-thumb" alt="自定义背景预览">
+          <span id="yan-bg-empty" class="yan-bg-empty">尚未上传自定义背景</span>
+          <span id="yan-bg-origin" class="yan-bg-empty"></span>
+        </div>
+      </div>
+
+      <div class="yan-settings-row">
+        <span class="yan-settings-label">上传背景</span>
+        <label class="yan-file-picker" for="yan-bg-file">选择图片</label>
+        <input id="yan-bg-file" class="yan-file-input" type="file" accept="image/png,image/jpeg,image/webp,image/gif">
+        <button id="yan-bg-remove" class="yan-btn is-danger" type="button">移除背景</button>
+        <span class="yan-bg-empty">支持 JPG / PNG / WEBP / GIF，不超过 8MB</span>
+      </div>
+
+      <div class="yan-settings-row">
+        <span class="yan-settings-label">背景动画</span>
+        <label class="yan-switch">
+          <input id="yan-canvas-switch" type="checkbox" checked>
+          <span class="yan-switch-track"><span class="yan-switch-thumb"></span></span>
+        </label>
+        <span class="yan-bg-empty">开启后显示 Canvas 粒子连线动画</span>
+      </div>
+
+      <div id="yan-settings-alert" class="yan-alert"></div>
+    </section>
+
     <nav class="yan-nav-section">
-      <div class="yan-nav-heading">文档阅览</div>
+      <h2 class="yan-nav-heading">文档阅览</h2>
       <div class="yan-nav-grid">
         <a class="yan-nav-card" href="./yan_document_list.html">
-          <div class="yan-nav-card-title">文档列表</div>
-          <div class="yan-nav-card-desc">按关键字与分类分页查阅研发运维文档，支持状态与阅览次数统计。</div>
+          <h3 class="yan-nav-card-title">文档列表</h3>
+          <p class="yan-nav-card-desc">按关键字与分类分页查阅研发运维文档，支持状态与阅览次数统计。</p>
           <div class="yan-nav-card-arrow">进入页面 →</div>
         </a>
         <a class="yan-nav-card" href="./yan_document_detail.html">
-          <div class="yan-nav-card-title">文档详情</div>
-          <div class="yan-nav-card-desc">查看单篇文档的完整属性、责任人、存储路径与阅览范围说明。</div>
+          <h3 class="yan-nav-card-title">文档详情</h3>
+          <p class="yan-nav-card-desc">查看单篇文档的完整属性、责任人、存储路径与阅览范围说明。</p>
           <div class="yan-nav-card-arrow">进入页面 →</div>
         </a>
       </div>
     </nav>
 
     <nav class="yan-nav-section">
-      <div class="yan-nav-heading">运维支撑</div>
+      <h2 class="yan-nav-heading">运维支撑</h2>
       <div class="yan-nav-grid">
         <a class="yan-nav-card" href="./yan_category_list.html">
-          <div class="yan-nav-card-title">分类目录</div>
-          <div class="yan-nav-card-desc">按网络规划、运维规程、研发测试等分类维度浏览文档体系。</div>
+          <h3 class="yan-nav-card-title">分类目录</h3>
+          <p class="yan-nav-card-desc">按网络规划、运维规程、研发测试等分类维度浏览文档体系。</p>
           <div class="yan-nav-card-arrow">进入页面 →</div>
         </a>
       </div>
     </nav>
 
     <nav class="yan-nav-section">
-      <div class="yan-nav-heading">系统管理</div>
+      <h2 class="yan-nav-heading">系统管理</h2>
       <div class="yan-nav-grid">
         <a class="yan-nav-card" href="./yan_health.html">
-          <div class="yan-nav-card-title">健康检查</div>
-          <div class="yan-nav-card-desc">确认 8509 端口服务与 MySQL 数据库连接状态，验证接口统一响应格式。</div>
+          <h3 class="yan-nav-card-title">健康检查</h3>
+          <p class="yan-nav-card-desc">确认 8509 端口服务与 MySQL 数据库连接状态，验证接口统一响应格式。</p>
           <div class="yan-nav-card-arrow">进入页面 →</div>
         </a>
       </div>
@@ -93,6 +137,7 @@
     </footer>
   </div>
 
+  <script src="./js/yan_theme.js"></script>
   <script src="./js/yan_request.js"></script>
   <script src="./js/yan_index.js"></script>
   <script src="./js/yan_canvas.js"></script>

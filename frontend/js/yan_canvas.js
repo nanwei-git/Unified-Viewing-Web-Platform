@@ -29,6 +29,7 @@ const yan_init_canvas = () => {
   const yan_mouse = { x: null, y: null };
   let yan_width = 0;
   let yan_height = 0;
+  let yan_frame_id = null;
 
   // 适配窗口尺寸与高分屏
   const yan_resize = () => {
@@ -142,8 +143,46 @@ const yan_init_canvas = () => {
       }
     }
 
-    requestAnimationFrame(yan_draw);
+    yan_frame_id = requestAnimationFrame(yan_draw);
   };
+
+  // 停止动画
+  const yan_stop = () => {
+    if (yan_frame_id) {
+      cancelAnimationFrame(yan_frame_id);
+      yan_frame_id = null;
+    }
+  };
+
+  // 启动动画
+  const yan_start = () => {
+    if (!yan_frame_id) {
+      yan_frame_id = requestAnimationFrame(yan_draw);
+    }
+  };
+
+  // 响应背景动画开关：display 为 none 时暂停绘制
+  const yan_watch_visibility = () => {
+    const yan_canvas = document.getElementById('yan-bg-canvas');
+
+    if (!yan_canvas) {
+      return;
+    }
+
+    if (yan_canvas.style.display === 'none') {
+      yan_stop();
+    } else {
+      yan_start();
+    }
+  };
+
+  const yan_observer = new MutationObserver(yan_watch_visibility);
+  yan_observer.observe(document.body, {
+    attributes: true,
+    attributeFilter: ['style'],
+    subtree: true,
+    childList: true
+  });
 
   // 监听窗口尺寸变化
   window.addEventListener('resize', () => {

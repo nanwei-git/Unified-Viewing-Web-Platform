@@ -51,6 +51,7 @@ SET NAMES utf8mb4;
 DROP TABLE IF EXISTS yan_view_records;
 DROP TABLE IF EXISTS yan_documents;
 DROP TABLE IF EXISTS yan_document_categories;
+DROP TABLE IF EXISTS yan_user_backgrounds;
 DROP TABLE IF EXISTS yan_users;
 
 CREATE TABLE yan_users (
@@ -208,4 +209,53 @@ VALUES
   (15, 2,  10, '2026-04-11 10:55:00', 1090, '10.20.70.33',  'Mozilla/5.0 (Windows NT 10.0) yan-browser', 'yan_system', '2026-04-11 10:55:00', 'yan_system', '2026-04-11 10:55:00'),
   (16, 6,  5,  '2026-06-13 08:47:00', 1730, '10.20.48.90',  'Mozilla/5.0 (Windows NT 10.0) yan-browser', 'yan_system', '2026-06-13 08:47:00', 'yan_system', '2026-06-13 08:47:00');
 
+-- ------------------------------------------------------------
+```
+
+---
+
+## 记录 2：新增用户自定义背景图表
+
+- 执行时间：2026-11-30 16:22:40
+- 涉及表：yan_user_backgrounds（新增，依赖 yan_users）
+- 用途：记录用户上传的自定义背景图，文件按用户隔离存储于 backend/uploads/background/{用户ID}/
+- 测试数据条数：11 条（覆盖 10 个用户，含 1 条历史记录）
+
+```sql
+-- ------------------------------------------------------------
+-- 5. 用户自定义背景图表（背景图按用户隔离存储，文件落在 backend/uploads/background/{用户ID}/）
+-- ------------------------------------------------------------
+CREATE TABLE yan_user_backgrounds (
+  yan_background_id  BIGINT UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '背景记录主键',
+  yan_user_id        BIGINT UNSIGNED NOT NULL COMMENT '归属用户ID',
+  yan_file_name      VARCHAR(255)    NOT NULL COMMENT '服务器存储文件名',
+  yan_origin_name    VARCHAR(255)             DEFAULT NULL COMMENT '用户上传的原始文件名',
+  yan_file_path      VARCHAR(255)    NOT NULL COMMENT '相对存储路径',
+  yan_file_type      VARCHAR(32)              DEFAULT NULL COMMENT '图片类型，如 image/png',
+  yan_file_size      BIGINT UNSIGNED          DEFAULT NULL COMMENT '文件大小（字节）',
+  yan_is_active      TINYINT         NOT NULL DEFAULT 1 COMMENT '是否当前启用：1启用 0历史',
+  yan_created_by     VARCHAR(64)              DEFAULT NULL COMMENT '创建人',
+  yan_created_at     DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  yan_updated_by     VARCHAR(64)              DEFAULT NULL COMMENT '修改人',
+  yan_updated_at     DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '修改时间',
+  PRIMARY KEY (yan_background_id),
+  KEY idx_yan_backgrounds_user (yan_user_id),
+  KEY idx_yan_backgrounds_active (yan_user_id, yan_is_active),
+  CONSTRAINT fk_yan_backgrounds_user FOREIGN KEY (yan_user_id) REFERENCES yan_users (yan_user_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='用户自定义背景图记录表';
+
+INSERT INTO yan_user_backgrounds
+  (yan_background_id, yan_user_id, yan_file_name, yan_origin_name, yan_file_path, yan_file_type, yan_file_size, yan_is_active, yan_created_by, yan_created_at, yan_updated_by, yan_updated_at)
+VALUES
+  (1, 1,  'yan_bg_1_1761000000000_a1b2c3d4.png',  '研发协同背景图.png',  '1/yan_bg_1_1761000000000_a1b2c3d4.png',  'image/png',  482913, 1, '1', '2026-03-12 09:15:00', '1', '2026-03-12 09:15:00'),
+  (2, 1,  'yan_bg_1_1762000000000_e5f6a7b8.png',  '运维值班室背景图.png','1/yan_bg_1_1762000000000_e5f6a7b8.png','image/jpeg', 731055, 0, '1', '2026-04-08 14:22:00', '1', '2026-04-08 14:22:00'),
+  (3, 2,  'yan_bg_2_1763000000000_c9d0e1f2.png',  '5G基站现场背景图.jpg', '2/yan_bg_2_1763000000000_c9d0e1f2.png','image/jpeg', 1024880, 1, '2', '2026-04-19 10:05:00', '2', '2026-04-19 10:05:00'),
+  (4, 3,  'yan_bg_3_1764000000000_f3a4b5c6.png',  '核心网机房背景图.jpg',  '3/yan_bg_3_1764000000000_f3a4b5c6.png',  'image/jpeg', 894233, 1, '3', '2026-05-06 16:48:00', '3', '2026-05-06 16:48:00'),
+  (5, 4,  'yan_bg_4_1765000000000_d7e8f9a0.png',  '传输机房背景图.jpg',    '4/yan_bg_4_1765000000000_d7e8f9a0.png',    'image/jpeg', 655301, 1, '4', '2026-05-21 08:40:00', '4', '2026-05-21 08:40:00'),
+  (6, 5,  'yan_bg_5_1766000000000_b1c2d3e4.png',  '客户支撑背景图.png',    '5/yan_bg_5_1766000000000_b1c2d3e4.png',    'image/png',  421890, 1, '5', '2026-06-03 11:12:00', '5', '2026-06-03 11:12:00'),
+  (7, 6,  'yan_bg_6_1767000000000_c5d6e7f8.png',  '云网运营背景图.png',   '6/yan_bg_6_1767000000000_c5d6e7f8.png',   'image/png', 388117, 1, '6', '2026-06-17 13:35:00', '6', '2026-06-17 13:35:00'),
+  (8, 7,  'yan_bg_7_1768000000000_a9b0c1d2.png',  '业务平台背景图.png',    '7/yan_bg_7_1768000000000_a9b0c1d2.png',    'image/png',  512044, 1, '7', '2026-07-02 09:52:00', '7', '2026-07-02 09:52:00'),
+  (9, 8,  'yan_bg_8_1769000000000_e3f4a5b6.png',  '网络管理背景图.png',    '8/yan_bg_8_1769000000000_e3f4a5b6.png',    'image/png', 743892, 1, '8', '2026-07-24 15:18:00', '8', '2026-07-24 15:18:00'),
+  (10, 9, 'yan_bg_9_1770000000000_c7d8e9f0.png',  '终端实验室背景图.png',  '9/yan_bg_9_1770000000000_c7d8e9f0.png',    'image/png',  367821, 1, '9', '2026-08-09 10:26:00', '9', '2026-08-09 10:26:00'),
+  (11, 10,'yan_bg_10_1771000000000_b2c3d4e5.png', '信创适配背景图.jpg',    '10/yan_bg_10_1771000000000_b2c3d4e5.jpg',  'image/jpeg', 806413, 1, '10','2026-08-28 14:03:00', '10','2026-08-28 14:03:00');
 ```

@@ -58,7 +58,7 @@ const yan_render_detail = (yan_data) => {
   yan_detail_body.innerHTML = yan_detail_rows
     .map(
       (yan_row) =>
-        `<div class="yan-detail-label">${yan_row[0]}</div><div>${yan_row[1]}</div>`
+        `<div class="yan-detail-label">${yan_row[0]}</div><div class="yan-detail-value">${yan_row[1]}</div>`
     )
     .join('');
 };

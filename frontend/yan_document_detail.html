@@ -10,18 +10,20 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>统一阅览平台 - 文档详情</title>
-  <link rel="stylesheet" href="./css/yan_index.css">
+  <link rel="stylesheet" href="./css/yan_theme.css">
   <link rel="stylesheet" href="./css/yan_document.css">
 </head>
 <body>
+  <div id="yan-wallpaper" class="yan-wallpaper"></div>
+
   <div class="yan-container">
-    <header class="yan-page-header">
+    <header class="yan-page-header yan-glass">
       <h1>文档详情</h1>
       <p>由文档列表进入的详情页面</p>
     </header>
 
-    <section class="yan-panel">
-      <a class="yan-back-link" href="./yan_document_list.html">&larr; 返回文档列表</a>
+    <section class="yan-panel yan-glass">
+      <a class="yan-back-link" href="./yan_document_list.html">← 返回文档列表</a>
       <div class="yan-panel-title">基本信息</div>
       <div id="yan-detail-alert" class="yan-alert"></div>
       <div id="yan-detail-body" class="yan-detail-list">
@@ -32,6 +34,7 @@
     <p class="yan-foot-note">统一阅览 Web 平台 · 杨庆鸿 · 24002120509</p>
   </div>
 
+  <script src="./js/yan_theme.js"></script>
   <script src="./js/yan_request.js"></script>
   <script src="./js/yan_document_detail.js"></script>
 </body>

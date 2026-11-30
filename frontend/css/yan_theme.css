@@ -1,0 +1,524 @@
+/*
+ * 姓名：杨庆鸿
+ * 学号：24002120509
+ * 时间：创建日期 2026-11-30，最后修改日期 2026-11-30
+ * 大模型：Space Bunny
+ */
+
+/* ============================================================
+   统一阅览平台 · Liquid Glass 主题层
+   设计系统：Apple Human Interface Guidelines / Liquid Glass（暗色）
+   层次来自光与材质，不来自颜色与发光
+   ============================================================ */
+
+:root {
+  /* -------- 背景 -------- */
+  --bg: #000;
+  --bg-2: #1C1C1E;
+  --bg-3: #2C2C2E;
+  --fill: rgba(120, 120, 128, 0.36);
+  --fill-2: rgba(120, 120, 128, 0.24);
+  --separator: rgba(84, 84, 88, 0.65);
+
+  /* -------- 文字 -------- */
+  --ink: rgba(255, 255, 255, 0.92);
+  --ink-2: rgba(235, 235, 245, 0.60);
+  --ink-3: rgba(235, 235, 245, 0.30);
+  --ink-4: rgba(235, 235, 245, 0.18);
+
+  /* -------- 强调 / 语义 -------- */
+  --accent: #0A84FF;
+  --accent-press: #0A7BEA;
+  --green: #30D158;
+  --red: #FF453A;
+  --orange: #FF9F0A;
+  --yellow: #FFD60A;
+  --teal: #40C8E0;
+
+  /* -------- 玻璃材质 -------- */
+  --glass-fill: rgba(255, 255, 255, 0.09);
+  --glass-fill-thin: rgba(255, 255, 255, 0.06);
+  --glass-fill-thick: rgba(255, 255, 255, 0.13);
+  --glass-fill-ultra: rgba(255, 255, 255, 0.04);
+  --glass-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.035));
+  --glass-blur: blur(30px) saturate(180%);
+  --glass-blur-thick: blur(40px) saturate(190%);
+  --hairline: rgba(255, 255, 255, 0.14);
+  --specular: rgba(255, 255, 255, 0.20);
+  --shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.55), 0 2px 8px -4px rgba(0, 0, 0, 0.35);
+
+  /* -------- 形状 -------- */
+  --r-btn: 12px;
+  --r-card: 16px;
+  --r-panel: 24px;
+  --r-cap: 999px;
+
+  /* -------- 字体 -------- */
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+          "Helvetica Neue", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+
+  /* -------- 动效 -------- */
+  --ease-sheet: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-std: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+}
+
+/* ============================================================
+   壁纸层：纯黑底 + 低饱和氛围层 + 颗粒，可叠加用户自定义背景图
+   ============================================================ */
+
+.yan-wallpaper {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 90% at 18% -10%, #16233a 0%, transparent 58%),
+    radial-gradient(120% 100% at 50% 112%, #101c1e 0%, transparent 60%),
+    #000;
+  background-attachment: fixed;
+}
+
+/* 用户自定义背景图：叠加在壁纸层之上，统一压暗以保证文字对比度 */
+.yan-wallpaper.is-custom {
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.yan-wallpaper.is-custom::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.68);
+}
+
+/* 自定义背景生效时降低玻璃饱和提升并提高材质不透明度，
+   避免背景色相被 saturate 放大、导致玻璃上的文字对比度不足 */
+body.yan-has-custom-bg .yan-glass,
+body.yan-has-custom-bg .yan-nav-card,
+body.yan-has-custom-bg .yan-meta-card,
+body.yan-has-custom-bg .yan-settings,
+body.yan-has-custom-bg .yan-home-status,
+body.yan-has-custom-bg .yan-page-header {
+  --glass-blur: blur(30px) saturate(110%);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.035)),
+    rgba(22, 22, 24, 0.58);
+}
+
+/* 颗粒：消除渐变色带 */
+.yan-wallpaper::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>");
+}
+
+/* ============================================================
+   玻璃材质：折射亮环 + 镜面高光 + 中性投影
+   ============================================================ */
+
+.yan-glass {
+  position: relative;
+  border-radius: var(--r-card);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.035)),
+    var(--glass-fill);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 0.5px solid var(--hairline);
+  box-shadow:
+    inset 0 0.5px 0 rgba(255, 255, 255, 0.26),
+    inset 0 -0.5px 0 rgba(255, 255, 255, 0.06),
+    var(--shadow);
+}
+
+/* 折射亮环：边缘一圈由亮到暗的渐变描边 */
+.yan-glass::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 0.5px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(180deg,
+    rgba(255, 255, 255, 0.38), rgba(255, 255, 255, 0.08) 38%,
+    rgba(255, 255, 255, 0.02) 68%, rgba(255, 255, 255, 0.20));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+/* 镜面高光：顶部弧形反光 */
+.yan-glass::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(140% 70% at 50% -32%, rgba(255, 255, 255, 0.20), transparent 55%);
+}
+
+/* 连续圆角渐进增强 */
+@supports (corner-shape: superellipse(2)) {
+  .yan-glass,
+  .yan-btn,
+  .yan-panel,
+  .yan-sheet {
+    corner-shape: superellipse(2);
+  }
+}
+
+/* 降级：无 backdrop-filter 时提高不透明度保证对比度 */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .yan-glass {
+    background: rgba(28, 28, 30, 0.92);
+  }
+}
+
+/* ============================================================
+   容器与排版
+   ============================================================ */
+
+.yan-container {
+  width: min(1140px, 92vw);
+  margin: 0 auto;
+  padding: 40px 0 64px;
+  padding-bottom: calc(64px + env(safe-area-inset-bottom));
+}
+
+.yan-page-header {
+  padding: 28px 32px;
+  margin-bottom: 24px;
+  border-radius: var(--r-panel);
+}
+
+.yan-page-header h1 {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.018em;
+  color: var(--ink);
+}
+
+.yan-page-header p {
+  margin-top: 6px;
+  font-size: 15px;
+  color: var(--ink-2);
+}
+
+.yan-panel {
+  padding: 20px;
+  margin-bottom: 16px;
+  border-radius: var(--r-panel);
+}
+
+.yan-panel-title {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.014em;
+  color: var(--ink);
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+  border-bottom: 0.5px solid var(--separator);
+}
+
+.yan-foot-note {
+  margin-top: 32px;
+  font-size: 12px;
+  color: var(--ink-3);
+  text-align: center;
+  line-height: 1.9;
+}
+
+/* ============================================================
+   按钮
+   ============================================================ */
+
+.yan-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 0 18px;
+  border: none;
+  border-radius: var(--r-btn);
+  background: var(--accent);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.012em;
+  cursor: pointer;
+  transition: filter 0.12s var(--ease-std), transform 0.12s var(--ease-std), background 0.15s var(--ease-out);
+}
+
+.yan-btn:hover {
+  filter: brightness(1.08);
+}
+
+.yan-btn:active {
+  transform: scale(0.97);
+  filter: brightness(0.94);
+}
+
+.yan-btn:disabled {
+  background: var(--fill);
+  color: var(--ink-3);
+  cursor: not-allowed;
+  transform: none;
+  filter: none;
+}
+
+/* Tinted：系统蓝半透明填充 */
+.yan-btn.is-tinted {
+  background: rgba(10, 132, 255, 0.18);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  color: var(--accent);
+}
+
+/* Glass：玻璃材质 */
+.yan-btn.is-glass {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.035)),
+    var(--glass-fill);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 0.5px solid var(--hairline);
+  color: var(--ink);
+  box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.22);
+}
+
+.yan-btn.is-plain {
+  background: none;
+  border: none;
+  color: var(--accent);
+  padding: 0 4px;
+}
+
+.yan-btn.is-danger {
+  background: rgba(255, 69, 58, 0.18);
+  color: var(--red);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+}
+
+/* ============================================================
+   表单控件：触控目标不小于 44px
+   ============================================================ */
+
+.yan-input,
+.yan-select {
+  min-height: 40px;
+  padding: 0 12px;
+  border: 0.5px solid var(--hairline);
+  border-radius: 10px;
+  background: var(--bg-2);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 17px;
+  transition: border-color 0.15s var(--ease-out);
+}
+
+.yan-input::placeholder {
+  color: var(--ink-3);
+}
+
+.yan-input:focus,
+.yan-select:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.yan-file-input {
+  display: none;
+}
+
+/* 文件选择按钮 */
+.yan-file-picker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0 18px;
+  border-radius: var(--r-btn);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.035)),
+    var(--glass-fill);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 0.5px solid var(--hairline);
+  color: var(--ink);
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.12s var(--ease-std);
+}
+
+.yan-file-picker:active {
+  transform: scale(0.97);
+}
+
+/* ============================================================
+   提示与状态
+   ============================================================ */
+
+.yan-alert {
+  margin-top: 12px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  font-size: 15px;
+  display: none;
+}
+
+.yan-alert.is-show {
+  display: block;
+}
+
+.yan-alert.is-error {
+  color: var(--red);
+  background: rgba(255, 69, 58, 0.14);
+  border: 0.5px solid rgba(255, 69, 58, 0.32);
+}
+
+.yan-alert.is-success {
+  color: var(--green);
+  background: rgba(48, 209, 88, 0.13);
+  background: rgba(48, 209, 88, 0.13);
+  border: 0.5px solid rgba(48, 209, 88, 0.3);
+}
+
+.yan-alert.is-info {
+  color: var(--ink);
+  background: var(--fill-2);
+  border: 0.5px solid var(--hairline);
+}
+
+/* chip：替代旧 badge，无字距无描边 */
+.yan-chip {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: var(--r-cap);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-2);
+  background: var(--fill-2);
+}
+
+.yan-chip.is-accent {
+  color: var(--accent);
+  background: rgba(10, 132, 255, 0.16);
+}
+
+.yan-chip.is-success {
+  color: var(--green);
+  background: rgba(48, 209, 88, 0.15);
+}
+
+.yan-chip.is-danger {
+  color: var(--red);
+  background: rgba(255, 69, 58, 0.15);
+}
+
+.yan-chip.is-warning {
+  color: var(--orange);
+  background: rgba(255, 159, 10, 0.15);
+}
+
+/* 状态点：静态单色，活跃时极轻 spring 缩放 */
+.yan-status-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ink-3);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.yan-status-dot.is-active {
+  background: var(--green);
+  animation: yan-dot-pulse 1.6s var(--ease-out) infinite;
+}
+
+.yan-status-dot.is-error {
+  background: var(--red);
+}
+
+@keyframes yan-dot-pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+/* ============================================================
+   焦点可见性
+   ============================================================ */
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ============================================================
+   动效降级
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ============================================================
+   响应式
+   ============================================================ */
+
+@media (max-width: 1023px) {
+  .yan-container {
+    width: 92vw;
+  }
+}
+
+@media (max-width: 743px) {
+  .yan-container {
+    padding: 24px 0 48px;
+  }
+
+  .yan-page-header {
+    padding: 24px;
+  }
+
+  .yan-page-header h1 {
+    font-size: 28px;
+  }
+}
