@@ -1,0 +1,454 @@
+/*
+ * 姓名：杨庆鸿
+ * 学号：24002120509
+ * 时间：创建日期 2026-11-30，最后修改日期 2026-11-30
+ * 大模型：Space Bunny
+ */
+
+/* 统一阅览平台首页样式 */
+:root {
+  --yan-color-primary: #1a6fd4;
+  --yan-color-primary-dark: #14549f;
+  --yan-color-bg: #f4f6fa;
+  --yan-color-panel: #ffffff;
+  --yan-color-border: #dfe4ec;
+  --yan-color-text: #24303f;
+  --yan-color-text-sub: #6b7787;
+  --yan-color-success: #1f9d55;
+  --yan-color-danger: #d64545;
+  --yan-radius: 8px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+  background: var(--yan-color-bg);
+  color: var(--yan-color-text);
+  line-height: 1.6;
+}
+
+.yan-container {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 32px 20px 56px;
+}
+
+.yan-page-header {
+  background: linear-gradient(135deg, var(--yan-color-primary), var(--yan-color-primary-dark));
+  color: #ffffff;
+  border-radius: var(--yan-radius);
+  padding: 28px 30px;
+  margin-bottom: 22px;
+}
+
+.yan-page-header h1 {
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.yan-page-header p {
+  margin-top: 6px;
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+.yan-panel {
+  background: var(--yan-color-panel);
+  border: 1px solid var(--yan-color-border);
+  border-radius: var(--yan-radius);
+  padding: 20px 22px;
+  margin-bottom: 18px;
+}
+
+.yan-panel-title {
+  font-size: 16px;
+  font-weight: 600;
+  padding-bottom: 10px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--yan-color-border);
+}
+
+.yan-module-group {
+  margin-bottom: 22px;
+}
+
+.yan-module-group:last-child {
+  margin-bottom: 0;
+}
+
+.yan-module-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--yan-color-primary);
+  margin-bottom: 10px;
+}
+
+.yan-link-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.yan-link-card {
+  display: inline-block;
+  padding: 8px 16px;
+  border: 1px solid var(--yan-color-border);
+  border-radius: 6px;
+  color: var(--yan-color-text);
+  text-decoration: none;
+  font-size: 14px;
+  background: #fbfcfe;
+  transition: all 0.18s ease;
+}
+
+.yan-link-card:hover {
+  border-color: var(--yan-color-primary);
+  color: var(--yan-color-primary);
+  background: #f0f6ff;
+}
+
+.yan-status-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 14px;
+}
+
+.yan-status-tag {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  border: 1px solid transparent;
+}
+
+.yan-status-tag.is-success {
+  color: var(--yan-color-success);
+  background: #e8f6ee;
+  border-color: #bfe5cf;
+}
+
+.yan-status-tag.is-error {
+  color: var(--yan-color-danger);
+  background: #fdecec;
+  border-color: #f5c2c2;
+}
+
+.yan-status-tag.is-loading {
+  color: var(--yan-color-text-sub);
+  background: #eef1f6;
+  border-color: #d8dee8;
+}
+
+.yan-btn {
+  padding: 7px 18px;
+  border: none;
+  border-radius: 6px;
+  background: var(--yan-color-primary);
+  color: #ffffff;
+  font-size: 14px;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.yan-btn:hover {
+  background: var(--yan-color-primary-dark);
+}
+
+.yan-btn:disabled {
+  background: #b8c4d4;
+  cursor: not-allowed;
+}
+
+.yan-alert {
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: 6px;
+  font-size: 14px;
+  display: none;
+}
+
+.yan-alert.is-show {
+  display: block;
+}
+
+.yan-alert.is-error {
+  color: var(--yan-color-danger);
+  background: #fdecec;
+  border: 1px solid #f5c2c2;
+}
+
+.yan-alert.is-success {
+  color: var(--yan-color-success);
+  background: #e8f6ee;
+  border: 1px solid #bfe5cf;
+}
+
+.yan-foot-note {
+  margin-top: 26px;
+  font-size: 12px;
+  color: var(--yan-color-text-sub);
+  text-align: center;
+}
+
+/* ============================================================
+   首页导航版式（Canvas 背景动画 + 玻璃拟态卡片）
+   ============================================================ */
+
+.yan-home-body {
+  min-height: 100vh;
+  background: #0d1b2e;
+  color: #e8eef7;
+  overflow-x: hidden;
+}
+
+.yan-bg-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Canvas 上方的渐变遮罩，保证文字可读 */
+.yan-bg-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 18% 12%, rgba(26, 111, 212, 0.32), transparent 46%),
+    radial-gradient(circle at 82% 78%, rgba(0, 168, 168, 0.24), transparent 48%),
+    linear-gradient(180deg, rgba(9, 18, 32, 0.55), rgba(9, 18, 32, 0.82));
+}
+
+.yan-home-wrap {
+  position: relative;
+  z-index: 2;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 46px 22px 60px;
+}
+
+/* 顶部信息栏 */
+.yan-hero {
+  text-align: center;
+  margin-bottom: 34px;
+}
+
+.yan-hero-badge {
+  display: inline-block;
+  padding: 5px 18px;
+  border-radius: 999px;
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: #9fd0ff;
+  background: rgba(26, 111, 212, 0.18);
+  border: 1px solid rgba(126, 186, 255, 0.34);
+  margin-bottom: 18px;
+}
+
+.yan-hero-title {
+  font-size: 38px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  background: linear-gradient(120deg, #ffffff 10%, #8fc4ff 55%, #6fe3d6 95%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 10px;
+}
+
+.yan-hero-subtitle {
+  font-size: 15px;
+  color: #a9bad0;
+  margin-bottom: 26px;
+}
+
+/* 身份信息卡片 */
+.yan-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 14px;
+  margin-bottom: 34px;
+}
+
+.yan-meta-card {
+  padding: 16px 18px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  text-align: left;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.yan-meta-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(126, 186, 255, 0.5);
+}
+
+.yan-meta-label {
+  font-size: 12px;
+  color: #8fa2bb;
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+}
+
+.yan-meta-value {
+  font-size: 17px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.yan-meta-value.is-tag {
+  font-size: 15px;
+  color: #7ee0d3;
+}
+
+/* 导航分组 */
+.yan-nav-section {
+  margin-bottom: 26px;
+}
+
+.yan-nav-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #d6e4f5;
+  margin-bottom: 14px;
+}
+
+.yan-nav-heading::before {
+  content: '';
+  width: 4px;
+  height: 16px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #4da3ff, #6fe3d6);
+}
+
+.yan-nav-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(232px, 1fr));
+  gap: 14px;
+}
+
+.yan-nav-card {
+  display: block;
+  padding: 18px 20px;
+  border-radius: 12px;
+  text-decoration: none;
+  color: #e8eef7;
+  background: rgba(255, 255, 255, 0.055);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.yan-nav-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(126, 186, 255, 0.55);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.yan-nav-card-title {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.yan-nav-card-desc {
+  font-size: 13px;
+  color: #9fb0c6;
+  line-height: 1.55;
+}
+
+.yan-nav-card-arrow {
+  margin-top: 10px;
+  font-size: 12px;
+  color: #6fb6ff;
+}
+
+/* 服务状态条 */
+.yan-home-status {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 14px 18px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  margin-bottom: 30px;
+  font-size: 14px;
+}
+
+.yan-home-status .yan-btn {
+  background: rgba(26, 111, 212, 0.85);
+}
+
+.yan-home-status .yan-btn:hover {
+  background: rgba(36, 132, 238, 0.95);
+}
+
+/* 深色背景下状态标签与提示框的适配 */
+.yan-home-status .yan-status-tag.is-success {
+  color: #7ee0a8;
+  background: rgba(31, 157, 85, 0.18);
+  border-color: rgba(126, 224, 168, 0.45);
+}
+
+.yan-home-status .yan-status-tag.is-error {
+  color: #ff9a9a;
+  background: rgba(214, 69, 69, 0.2);
+  border-color: rgba(255, 154, 154, 0.45);
+}
+
+.yan-home-status .yan-status-tag.is-loading {
+  color: #a9bad0;
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.yan-home-status .yan-alert {
+  flex-basis: 100%;
+  margin-top: 0;
+}
+
+.yan-home-status .yan-alert.is-success {
+  color: #9be8bd;
+  background: rgba(31, 157, 85, 0.14);
+  border-color: rgba(126, 224, 168, 0.35);
+}
+
+.yan-home-status .yan-alert.is-error {
+  color: #ffb3b3;
+  background: rgba(214, 69, 69, 0.16);
+  border-color: rgba(255, 154, 154, 0.35);
+}
+
+.yan-home-foot {
+  margin-top: 34px;
+  text-align: center;
+  font-size: 12px;
+  color: #7e8fa6;
+  line-height: 1.9;
+}

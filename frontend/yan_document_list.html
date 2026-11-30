@@ -1,0 +1,74 @@
+<!--
+  姓名：杨庆鸿
+  学号：24002120509
+  时间：创建日期 2026-11-30，最后修改日期 2026-11-30
+  大模型：Space Bunny
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>统一阅览平台 - 文档列表</title>
+  <link rel="stylesheet" href="./css/yan_index.css">
+  <link rel="stylesheet" href="./css/yan_document.css">
+</head>
+<body>
+  <div class="yan-container">
+    <header class="yan-page-header">
+      <h1>文档列表</h1>
+      <p>统一查阅电信研发运维文档资料</p>
+    </header>
+
+    <section class="yan-panel">
+      <div class="yan-panel-title">筛选条件</div>
+      <div class="yan-toolbar">
+        <input id="yan-keyword" class="yan-input" type="search" placeholder="按标题关键字检索">
+        <select id="yan-category" class="yan-select">
+          <option value="">全部分类</option>
+        </select>
+        <button id="yan-search-btn" class="yan-btn" type="button">查询</button>
+        <button id="yan-reset-btn" class="yan-btn" type="button">重置</button>
+      </div>
+      <div id="yan-list-alert" class="yan-alert"></div>
+    </section>
+
+    <section class="yan-panel">
+      <div class="yan-panel-title">文档数据</div>
+      <div class="yan-table-wrap">
+        <table class="yan-table">
+          <thead>
+            <tr>
+              <th class="yan-col-id">编号</th>
+              <th>文档标题</th>
+              <th>分类</th>
+              <th class="yan-col-type">类型</th>
+              <th class="yan-col-count">阅览次数</th>
+              <th class="yan-col-date">发布日期</th>
+              <th class="yan-col-date">状态</th>
+              <th class="yan-col-action">操作</th>
+            </tr>
+          </thead>
+          <tbody id="yan-table-body">
+            <tr>
+              <td colspan="8" class="yan-empty-tip">加载中...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="yan-pagination">
+        <span id="yan-total-text">共 0 条</span>
+        <button id="yan-prev-btn" class="yan-btn" type="button">上一页</button>
+        <span id="yan-page-text">第 1 / 1 页</span>
+        <button id="yan-next-btn" class="yan-btn" type="button">下一页</button>
+      </div>
+    </section>
+
+    <p class="yan-foot-note">统一阅览 Web 平台 · 杨庆鸿 · 24002120509</p>
+  </div>
+
+  <script src="./js/yan_request.js"></script>
+  <script src="./js/yan_document_list.js"></script>
+</body>
+</html>

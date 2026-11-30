@@ -1,0 +1,39 @@
+<!--
+  姓名：杨庆鸿
+  学号：24002120509
+  时间：创建日期 2026-11-30，最后修改日期 2026-11-30
+  大模型：Space Bunny
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>统一阅览平台 - 健康检查</title>
+  <link rel="stylesheet" href="./css/yan_index.css">
+</head>
+<body>
+  <div class="yan-container">
+    <header class="yan-page-header">
+      <h1>健康检查</h1>
+      <p>确认 8509 端口服务与数据库连接状态</p>
+    </header>
+
+    <section class="yan-panel">
+      <a class="yan-back-link" href="./index.html">&larr; 返回首页</a>
+      <div class="yan-panel-title">服务状态</div>
+      <div class="yan-status-bar">
+        <span id="yan-health-tag" class="yan-status-tag is-loading">未知</span>
+        <span id="yan-health-text">等待检查...</span>
+        <button id="yan-health-btn" class="yan-btn" type="button">重新检查</button>
+      </div>
+      <div id="yan-health-alert" class="yan-alert"></div>
+    </section>
+
+    <p class="yan-foot-note">统一阅览 Web 平台 · 杨庆鸿 · 24002120509</p>
+  </div>
+
+  <script src="./js/yan_request.js"></script>
+  <script src="./js/yan_index.js"></script>
+</body>
+</html>

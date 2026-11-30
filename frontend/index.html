@@ -1,0 +1,100 @@
+<!--
+  姓名：杨庆鸿
+  学号：24002120509
+  时间：创建日期 2026-11-30，最后修改日期 2026-11-30
+  大模型：Space Bunny
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>统一阅览 Web 平台 - 首页导航</title>
+  <link rel="stylesheet" href="./css/yan_index.css">
+</head>
+<body class="yan-home-body">
+  <canvas id="yan-bg-canvas" class="yan-bg-canvas"></canvas>
+  <div class="yan-bg-mask"></div>
+
+  <div class="yan-home-wrap">
+    <header class="yan-hero">
+      <span class="yan-hero-badge">电信研发运维 · 第一阶段</span>
+      <h1 class="yan-hero-title">统一阅览 Web 平台</h1>
+      <p class="yan-hero-subtitle">Unified Review Platform · 文档统一查阅与运维支撑门户</p>
+    </header>
+
+    <section class="yan-meta-grid">
+      <div class="yan-meta-card">
+        <div class="yan-meta-label">姓名</div>
+        <div class="yan-meta-value">杨庆鸿</div>
+      </div>
+      <div class="yan-meta-card">
+        <div class="yan-meta-label">学号</div>
+        <div class="yan-meta-value">24002120509</div>
+      </div>
+      <div class="yan-meta-card">
+        <div class="yan-meta-label">项目名称</div>
+        <div class="yan-meta-value">统一阅览 Web 平台</div>
+      </div>
+      <div class="yan-meta-card">
+        <div class="yan-meta-label">项目类别</div>
+        <div class="yan-meta-value is-tag">电信研发运维文档平台</div>
+      </div>
+    </section>
+
+    <section class="yan-home-status">
+      <span id="yan-health-tag" class="yan-status-tag is-loading">未知</span>
+      <span id="yan-health-text">等待检查...</span>
+      <button id="yan-health-btn" class="yan-btn" type="button">重新检查</button>
+      <div id="yan-health-alert" class="yan-alert"></div>
+    </section>
+
+    <nav class="yan-nav-section">
+      <div class="yan-nav-heading">文档阅览</div>
+      <div class="yan-nav-grid">
+        <a class="yan-nav-card" href="./yan_document_list.html">
+          <div class="yan-nav-card-title">文档列表</div>
+          <div class="yan-nav-card-desc">按关键字与分类分页查阅研发运维文档，支持状态与阅览次数统计。</div>
+          <div class="yan-nav-card-arrow">进入页面 →</div>
+        </a>
+        <a class="yan-nav-card" href="./yan_document_detail.html">
+          <div class="yan-nav-card-title">文档详情</div>
+          <div class="yan-nav-card-desc">查看单篇文档的完整属性、责任人、存储路径与阅览范围说明。</div>
+          <div class="yan-nav-card-arrow">进入页面 →</div>
+        </a>
+      </div>
+    </nav>
+
+    <nav class="yan-nav-section">
+      <div class="yan-nav-heading">运维支撑</div>
+      <div class="yan-nav-grid">
+        <a class="yan-nav-card" href="./yan_category_list.html">
+          <div class="yan-nav-card-title">分类目录</div>
+          <div class="yan-nav-card-desc">按网络规划、运维规程、研发测试等分类维度浏览文档体系。</div>
+          <div class="yan-nav-card-arrow">进入页面 →</div>
+        </a>
+      </div>
+    </nav>
+
+    <nav class="yan-nav-section">
+      <div class="yan-nav-heading">系统管理</div>
+      <div class="yan-nav-grid">
+        <a class="yan-nav-card" href="./yan_health.html">
+          <div class="yan-nav-card-title">健康检查</div>
+          <div class="yan-nav-card-desc">确认 8509 端口服务与 MySQL 数据库连接状态，验证接口统一响应格式。</div>
+          <div class="yan-nav-card-arrow">进入页面 →</div>
+        </a>
+      </div>
+    </nav>
+
+    <footer class="yan-home-foot">
+      统一阅览 Web 平台 · 第一阶段<br>
+      姓名：杨庆鸿 &nbsp;|&nbsp; 学号：24002120509 &nbsp;|&nbsp; 项目类别：电信研发运维文档平台
+    </footer>
+  </div>
+
+  <script src="./js/yan_request.js"></script>
+  <script src="./js/yan_index.js"></script>
+  <script src="./js/yan_canvas.js"></script>
+</body>
+</html>

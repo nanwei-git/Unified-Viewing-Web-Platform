@@ -1,0 +1,154 @@
+/*
+ * 姓名：杨庆鸿
+ * 学号：24002120509
+ * 时间：创建日期 2026-11-30，最后修改日期 2026-11-30
+ * 大模型：Space Bunny
+ */
+
+/* 文档列表与详情页样式 */
+.yan-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.yan-input,
+.yan-select {
+  padding: 7px 10px;
+  border: 1px solid var(--yan-color-border);
+  border-radius: 6px;
+  font-size: 14px;
+  font-family: inherit;
+  color: var(--yan-color-text);
+  background: #ffffff;
+}
+
+.yan-input {
+  min-width: 220px;
+}
+
+.yan-table-wrap {
+  overflow-x: auto;
+}
+
+.yan-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.yan-table th,
+.yan-table td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--yan-color-border);
+  vertical-align: middle;
+}
+
+.yan-table th {
+  background: #f7f9fc;
+  font-weight: 600;
+  color: var(--yan-color-text-sub);
+  white-space: nowrap;
+}
+
+.yan-table tbody tr:hover {
+  background: #fafcff;
+}
+
+.yan-table .yan-col-id {
+  width: 72px;
+}
+
+.yan-table .yan-col-type {
+  width: 84px;
+}
+
+.yan-table .yan-col-count {
+  width: 92px;
+}
+
+.yan-table .yan-col-date {
+  width: 116px;
+}
+
+.yan-table .yan-col-action {
+  width: 96px;
+}
+
+.yan-badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 10px;
+  font-size: 12px;
+  border: 1px solid transparent;
+}
+
+.yan-badge.is-published {
+  color: var(--yan-color-success);
+  background: #e8f6ee;
+  border-color: #bfe5cf;
+}
+
+.yan-badge.is-draft {
+  color: var(--yan-color-text-sub);
+  background: #eef1f6;
+  border-color: #d8dee8;
+}
+
+.yan-badge.is-offline {
+  color: var(--yan-color-danger);
+  background: #fdecec;
+  border-color: #f5c2c2;
+}
+
+.yan-link-action {
+  color: var(--yan-color-primary);
+  text-decoration: none;
+}
+
+.yan-link-action:hover {
+  text-decoration: underline;
+}
+
+.yan-pagination {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+  font-size: 14px;
+  color: var(--yan-color-text-sub);
+  flex-wrap: wrap;
+}
+
+.yan-empty-tip {
+  padding: 30px 0;
+  text-align: center;
+  color: var(--yan-color-text-sub);
+  font-size: 14px;
+}
+
+.yan-back-link {
+  display: inline-block;
+  margin-bottom: 14px;
+  color: var(--yan-color-primary);
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.yan-back-link:hover {
+  text-decoration: underline;
+}
+
+.yan-detail-list {
+  display: grid;
+  grid-template-columns: 132px 1fr;
+  row-gap: 12px;
+  font-size: 14px;
+}
+
+.yan-detail-list .yan-detail-label {
+  color: var(--yan-color-text-sub);
+}
