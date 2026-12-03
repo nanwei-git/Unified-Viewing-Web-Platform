@@ -1,193 +1,224 @@
 /*
  * 姓名：杨庆鸿
  * 学号：24002120509
- * 时间：创建日期 2026-11-30，最后修改日期 2026-11-30
- * 大模型：Space Bunny
+ * 时间：创建日期 2026-11-30，最后修改日期 2026-12-03
+ * 大模型：DeepSeek-V4.1-Flash
  */
 
-// 首页逻辑：健康检查 + 个性化设置（当前用户、自定义背景、背景动画开关）
-// 统一请求方法由 js/yan_request.js 提供，身份与背景由 js/yan_theme.js 提供
+// 平台总览：指标卡、最近告警、活跃故障、最近变更
+// 指标值与趋势文案均由 /api/overview 返回，前端不做二次计算
 
-// 更新健康检查状态
-const yan_render_health = (yan_state, yan_text, yan_extra) => {
-  const yan_status_tag = document.getElementById('yan-health-tag');
-  const yan_status_text = document.getElementById('yan-health-text');
-  const yan_status_dot = document.getElementById('yan-health-dot');
+const yan_render_metric = (yan_key, yan_metric) => {
+  const yan_value = document.getElementById(`yan-metric-${yan_key}-value`);
+  const yan_trend = document.getElementById(`yan-metric-${yan_key}-trend`);
 
-  yan_status_tag.className = 'yan-chip ' + yan_state;
-  yan_status_tag.textContent = yan_text;
-  yan_status_text.textContent = yan_extra || '';
-
-  if (yan_status_dot) {
-    yan_status_dot.className = 'yan-status-dot ' + (yan_state === 'is-success' ? 'is-active' : 'is-error');
+  if (yan_value) {
+    yan_value.textContent = yan_format_number(yan_metric.value);
   }
-};
 
-// 调用 /api/health 检查后端与数据库状态
-const yan_check_health = async () => {
-  const yan_btn = document.getElementById('yan-health-btn');
-  const yan_status_tag = document.getElementById('yan-health-tag');
-
-  yan_btn.disabled = true;
-  yan_status_tag.className = 'yan-chip is-info';
-  yan_status_tag.textContent = '检查中';
-  document.getElementById('yan-health-text').textContent = '检查中...';
-
-  const yan_result = await yan_request('/api/health');
-
-  yan_btn.disabled = false;
-
-  if (yan_result.code === 0) {
-    yan_render_health('is-success', '服务正常', '数据库：' + yan_result.data.database + ' | 服务器时间：' + yan_result.data.serverTime);
-  } else {
-    yan_render_health('is-danger', '服务异常', yan_result.msg);
-  }
-};
-
-// 设置面板提示
-const yan_show_settings_alert = (yan_state, yan_text) => {
-  const yan_alert = document.getElementById('yan-settings-alert');
-
-  if (!yan_alert) {
+  if (!yan_trend) {
     return;
   }
 
-  yan_alert.className = 'yan-alert is-show ' + yan_state;
-  yan_alert.textContent = yan_text;
+  const yan_direction = yan_metric.trend ? yan_metric.trend.direction : 'flat';
+  const yan_icon =
+    yan_direction === 'up' ? 'yan_arrowup' : yan_direction === 'down' ? 'yan_arrowup is-trend-down' : 'yan_info';
+  const yan_class = yan_direction === 'up' ? ' is-up' : yan_direction === 'down' ? ' is-down' : '';
+
+  yan_trend.className = `yan-metric-trend${yan_class}`;
+  yan_trend.innerHTML = `<i class="yan-icon ${yan_icon}"></i>${yan_escape_html(
+    yan_metric.trend ? yan_metric.trend.text : ''
+  )}`;
 };
 
-// 清空设置面板提示
-const yan_clear_settings_alert = () => {
-  const yan_alert = document.getElementById('yan-settings-alert');
+const yan_render_recent_alerts = (yan_list) => {
+  const yan_target = document.getElementById('yan-recent-alerts');
+
+  if (!yan_target) {
+    return;
+  }
+
+  if (!yan_list || yan_list.length === 0) {
+    yan_target.innerHTML = '<div class="yan-feed-empty">暂无告警记录</div>';
+    return;
+  }
+
+  yan_target.innerHTML = yan_list
+    .map(
+      (yan_item) => `
+      <a class="yan-feed-item" href="./yan_alert_detail.html?id=${yan_item.id}">
+        ${yan_severity_html(yan_item.severity)}
+        <div class="yan-feed-main">
+          <div class="yan-feed-title">${yan_escape_html(yan_item.title)}</div>
+          <div class="yan-feed-meta">
+            <span class="yan-mono">${yan_escape_html(yan_item.code)}</span>
+            <span>${yan_escape_html(yan_item.source)}</span>
+          </div>
+        </div>
+        <div class="yan-feed-side">
+          ${yan_format_datetime_short(yan_item.firedAt)}<br>
+          ${yan_status_html(yan_item.status)}
+        </div>
+      </a>`
+    )
+    .join('');
+};
+
+const yan_render_active_incidents = (yan_list) => {
+  const yan_target = document.getElementById('yan-active-incidents');
+
+  if (!yan_target) {
+    return;
+  }
+
+  if (!yan_list || yan_list.length === 0) {
+    yan_target.innerHTML = '<div class="yan-feed-empty">当前没有活跃故障</div>';
+    return;
+  }
+
+  yan_target.innerHTML = yan_list
+    .map(
+      (yan_item) => `
+      <a class="yan-feed-item" href="./yan_incident_detail.html?id=${yan_item.id}">
+        ${yan_severity_html(yan_item.severity)}
+        <div class="yan-feed-main">
+          <div class="yan-feed-title">${yan_escape_html(yan_item.title)}</div>
+          <div class="yan-feed-meta">
+            <span class="yan-mono">${yan_escape_html(yan_item.code)}</span>
+            <span>已持续 ${yan_format_duration(yan_item.durationMinutes)}</span>
+          </div>
+        </div>
+        <div class="yan-feed-side">${yan_status_html(yan_item.status)}</div>
+      </a>`
+    )
+    .join('');
+};
+
+const yan_render_recent_changes = (yan_list) => {
+  const yan_target = document.getElementById('yan-recent-changes');
+
+  if (!yan_target) {
+    return;
+  }
+
+  if (!yan_list || yan_list.length === 0) {
+    yan_target.innerHTML = '<div class="yan-feed-empty">暂无变更记录</div>';
+    return;
+  }
+
+  yan_target.innerHTML = yan_list
+    .map(
+      (yan_item) => `
+      <a class="yan-feed-item" href="./yan_change_detail.html?id=${yan_item.id}">
+        <div class="yan-feed-main">
+          <div class="yan-feed-title">${yan_escape_html(yan_item.title)}</div>
+          <div class="yan-feed-meta">
+            <span class="yan-tag">${yan_escape_html(yan_item.version)}</span>
+            ${yan_env_html(yan_item.env)}
+            ${yan_risk_html(yan_item.riskLevel)}
+          </div>
+        </div>
+        <div class="yan-feed-side">
+          ${yan_format_datetime_short(yan_item.releasedAt || yan_item.plannedAt)}<br>
+          ${yan_status_html(yan_item.status)}
+        </div>
+      </a>`
+    )
+    .join('');
+};
+
+const yan_load_overview = async () => {
+  const yan_alert = document.getElementById('yan-dashboard-alert');
+
+  const yan_result = await yan_request('/api/overview');
+
+  if (yan_result.code !== 0) {
+    console.error('[平台总览加载失败]', yan_result.msg);
+
+    if (yan_alert) {
+      yan_alert.className = 'yan-alert is-show is-error';
+      yan_alert.textContent = '平台总览加载失败：' + yan_result.msg;
+    }
+
+    document.getElementById('yan-recent-alerts').innerHTML =
+      '<div class="yan-feed-empty">数据加载失败，请稍后重试</div>';
+    document.getElementById('yan-active-incidents').innerHTML =
+      '<div class="yan-feed-empty">数据加载失败，请稍后重试</div>';
+    document.getElementById('yan-recent-changes').innerHTML =
+      '<div class="yan-feed-empty">数据加载失败，请稍后重试</div>';
+    return;
+  }
 
   if (yan_alert) {
     yan_alert.className = 'yan-alert';
     yan_alert.textContent = '';
   }
+
+  const yan_data = yan_result.data;
+
+  yan_render_metric('alert', yan_data.metrics.alert);
+  yan_render_metric('incident', yan_data.metrics.incident);
+  yan_render_metric('change', yan_data.metrics.change);
+  yan_render_metric('agent', yan_data.metrics.agent);
+
+  yan_render_recent_alerts(yan_data.recentAlerts);
+  yan_render_active_incidents(yan_data.activeIncidents);
+  yan_render_recent_changes(yan_data.recentChanges);
+
+  yan_shell_mark_updated();
 };
 
-// Canvas 粒子动画开关
-const yan_toggle_canvas = (yan_enabled) => {
-  const yan_canvas = document.getElementById('yan-bg-canvas');
+const yan_chart_severity_order = [
+  { key: 'critical', label: '严重', color: '#FF453A' },
+  { key: 'warning', label: '警告', color: '#FF9F0A' },
+  { key: 'info', label: '提示', color: '#0A84FF' }
+];
 
-  if (!yan_canvas) {
+const yan_render_chart_error = (yan_container_id, yan_message) => {
+  const yan_target = document.getElementById(yan_container_id);
+
+  if (!yan_target) {
     return;
   }
 
-  yan_canvas.style.display = yan_enabled ? 'block' : 'none';
+  yan_target.className = 'yan-chart-box';
+  yan_target.innerHTML = `<div class="yan-chart-empty">${yan_escape_html(yan_message)}</div>`;
 };
 
-// 背景动画开关状态持久化
-const YAN_CANVAS_STORAGE_KEY = 'yan_canvas_enabled';
+// 仪表盘图表：告警趋势与级别分布，失败不影响原有指标卡
+const yan_load_dashboard_stats = async () => {
+  const yan_result = await yan_request('/api/stats/dashboard?days=7');
 
-const yan_get_canvas_preference = () => {
-  try {
-    const yan_stored = window.localStorage.getItem(YAN_CANVAS_STORAGE_KEY);
-    return yan_stored === null ? true : yan_stored === '1';
-  } catch (yan_err) {
-    console.error('[本地存储读取失败]', yan_err.message);
-    return true;
-  }
-};
-
-const yan_store_canvas_preference = (yan_enabled) => {
-  try {
-    window.localStorage.setItem(YAN_CANVAS_STORAGE_KEY, yan_enabled ? '1' : '0');
-  } catch (yan_err) {
-    console.error('[本地存储写入失败]', yan_err.message);
-  }
-};
-
-// 处理背景文件选择
-const yan_handle_file_change = async (yan_event) => {
-  const yan_file = yan_event.target.files && yan_event.target.files[0];
-
-  if (!yan_file) {
+  if (yan_result.code !== 0) {
+    console.error('[仪表盘统计加载失败]', yan_result.msg);
+    yan_render_chart_error('yan-chart-alert-trend', '告警趋势加载失败，请稍后重试');
+    yan_render_chart_error('yan-chart-severity', '级别分布加载失败，请稍后重试');
     return;
   }
 
-  if (yan_file.size > 8 * 1024 * 1024) {
-    yan_show_settings_alert('is-error', '图片大小超过 8MB 上限，请选择更小的文件。');
-    yan_event.target.value = '';
-    return;
-  }
+  const yan_data = yan_result.data || {};
+  const yan_count_map = {};
 
-  yan_show_settings_alert('is-info', '正在上传背景图片...');
+  (yan_data.severityDistribution || []).forEach((yan_item) => {
+    yan_count_map[yan_item.severity] = Number(yan_item.count) || 0;
+  });
 
-  const yan_result = await yan_upload_background(yan_file);
+  const yan_segments = yan_chart_severity_order.map((yan_entry) => ({
+    label: yan_entry.label,
+    value: yan_count_map[yan_entry.key] || 0,
+    color: yan_entry.color
+  }));
 
-  if (yan_result.code === 0) {
-    yan_show_settings_alert('is-success', '背景上传成功，已应用到当前用户。');
-  } else {
-    yan_show_settings_alert('is-error', '背景上传失败：' + yan_result.msg);
-  }
+  yan_render_stacked_bar_chart('yan-chart-alert-trend', yan_data.alertTrend || []);
+  yan_render_donut_chart('yan-chart-severity', yan_segments);
 
-  yan_event.target.value = '';
+  yan_shell_mark_updated();
 };
 
-// 页面初始化
-const yan_init_page = async () => {
-  const yan_btn = document.getElementById('yan-health-btn');
+// 顶栏刷新按钮与页面内刷新共用同一入口
+window.yan_page_refresh = () => Promise.all([yan_load_overview(), yan_load_dashboard_stats()]);
 
-  if (yan_btn) {
-    yan_btn.addEventListener('click', () => {
-      yan_check_health();
-    });
-  }
-
-  // 恢复背景动画开关偏好
-  const yan_canvas_switch = document.getElementById('yan-canvas-switch');
-  if (yan_canvas_switch) {
-    yan_canvas_switch.checked = yan_get_canvas_preference();
-    yan_toggle_canvas(yan_canvas_switch.checked);
-
-    yan_canvas_switch.addEventListener('change', () => {
-      yan_store_canvas_preference(yan_canvas_switch.checked);
-      yan_toggle_canvas(yan_canvas_switch.checked);
-    });
-  }
-
-  // 加载可选用户并恢复当前用户背景
-  await yan_load_user_options();
-
-  const yan_user_select = document.getElementById('yan-user-select');
-  if (yan_user_select) {
-    yan_user_select.addEventListener('change', () => {
-      yan_switch_user(yan_user_select.value);
-    });
-  }
-
-  const yan_bg_file = document.getElementById('yan-bg-file');
-  if (yan_bg_file) {
-    yan_bg_file.addEventListener('change', yan_handle_file_change);
-  }
-
-  const yan_bg_remove = document.getElementById('yan-bg-remove');
-  if (yan_bg_remove) {
-    yan_bg_remove.addEventListener('click', async () => {
-      yan_clear_settings_alert();
-      const yan_result = await yan_remove_background();
-
-      if (yan_result.code === 0) {
-        yan_show_settings_alert('is-success', '已移除当前用户的自定义背景。');
-      } else {
-        yan_show_settings_alert('is-error', '移除失败：' + yan_result.msg);
-      }
-    });
-  }
-
-  // 等待背景初始化完成后再读取用户信息，避免竞态
-  await yan_wait_background_ready();
-
-  const yan_user_id = yan_get_stored_user_id();
-  if (yan_user_id) {
-    const yan_result = await yan_request('/api/user/background');
-    if (yan_result.code === 0) {
-      yan_render_current_user(yan_result.data.user);
-    }
-  }
-
-  await yan_check_health();
-};
-
-document.addEventListener('DOMContentLoaded', yan_init_page);
+document.addEventListener('DOMContentLoaded', () => {
+  yan_load_overview();
+  yan_load_dashboard_stats();
+});

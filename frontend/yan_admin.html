@@ -1,0 +1,235 @@
+<!--
+  姓名：杨庆鸿
+  学号：24002120509
+  时间：创建日期 2026-12-03，最后修改日期 2026-12-03
+  大模型：DeepSeek-V4.1-Flash
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>统一阅览 Web 平台 - 后台管理</title>
+  <link rel="stylesheet" href="./css/yan_theme.css">
+  <link rel="stylesheet" href="./css/yan_icon.css">
+  <link rel="stylesheet" href="./css/yan_shell.css">
+</head>
+<body class="yan-app-body" data-yan-module="admin">
+  <div id="yan-wallpaper" class="yan-wallpaper"></div>
+
+  <div class="yan-shell">
+    <aside id="yan-sidebar" class="yan-sidebar" aria-label="主导航"></aside>
+
+    <div class="yan-main">
+      <header id="yan-topbar" class="yan-topbar"></header>
+
+      <main class="yan-content">
+        <div class="yan-content-inner">
+          <div class="yan-page-head">
+            <div class="yan-page-head-main">
+              <h1><span class="yan-icon-circle is-lg"><i class="yan-icon yan_setting"></i></span>后台管理</h1>
+              <p>登录后可维护告警、故障与变更数据</p>
+            </div>
+            <div class="yan-page-head-actions">
+              <span class="yan-chip"><i class="yan-icon is-sm yan-icon-prefix yan_check"></i>需登录访问</span>
+            </div>
+          </div>
+
+          <section id="yan-admin-guest" class="yan-panel yan-glass" hidden>
+            <div class="yan-admin-guest-box">
+              <span class="yan-icon-circle is-lg"><i class="yan-icon yan_user"></i></span>
+              <div class="yan-admin-guest-text">
+                <h2>未登录</h2>
+                <p>后台管理接口需要登录令牌，请先登录后再维护告警、故障与变更数据。</p>
+              </div>
+              <a class="yan-btn" href="./yan_login.html?redirect=yan_admin.html">
+                <i class="yan-icon yan-icon-prefix yan_user"></i>去登录
+              </a>
+            </div>
+          </section>
+
+          <div id="yan-admin-main" hidden>
+            <div id="yan-admin-alert" class="yan-alert"></div>
+
+            <div class="yan-tab-group" role="tablist" aria-label="数据类型">
+              <button class="yan-tab is-active" type="button" role="tab" aria-selected="true" data-yan-entity="alerts">
+                <i class="yan-icon is-sm yan-icon-prefix yan_alert"></i>告警
+              </button>
+              <button class="yan-tab" type="button" role="tab" aria-selected="false" data-yan-entity="incidents">
+                <i class="yan-icon is-sm yan-icon-prefix yan_critical-role"></i>故障
+              </button>
+              <button class="yan-tab" type="button" role="tab" aria-selected="false" data-yan-entity="changes">
+                <i class="yan-icon is-sm yan-icon-prefix yan_a-nav_Self-developedworkflow"></i>变更
+              </button>
+            </div>
+
+            <section class="yan-panel yan-glass">
+              <div class="yan-panel-head">
+                <h2><i class="yan-icon yan_filter"></i>筛选条件</h2>
+                <div class="yan-panel-head-actions">
+                  <span class="yan-panel-note" id="yan-admin-entity-note">当前：告警管理</span>
+                </div>
+              </div>
+
+              <div class="yan-filter-bar">
+                <label class="yan-filter-field">
+                  <span class="yan-filter-label"><i class="yan-icon is-sm yan-icon-prefix yan_fenxiang"></i>关键字</span>
+                  <input id="yan-admin-keyword" class="yan-input is-search" type="search" placeholder="标题 / 编号 / 关键字">
+                </label>
+
+                <div class="yan-filter-group" data-yan-filter-group="alerts">
+                  <label class="yan-filter-field">
+                    <span class="yan-filter-label">级别</span>
+                    <select id="yan-admin-alert-severity" class="yan-select" aria-label="告警级别">
+                      <option value="">全部级别</option>
+                      <option value="critical">严重</option>
+                      <option value="warning">警告</option>
+                      <option value="info">提示</option>
+                    </select>
+                  </label>
+                  <label class="yan-filter-field">
+                    <span class="yan-filter-label">状态</span>
+                    <select id="yan-admin-alert-status" class="yan-select" aria-label="告警状态">
+                      <option value="">全部状态</option>
+                      <option value="firing">告警中</option>
+                      <option value="resolved">已恢复</option>
+                      <option value="suppressed">已抑制</option>
+                    </select>
+                  </label>
+                </div>
+
+                <div class="yan-filter-group" data-yan-filter-group="incidents" hidden>
+                  <label class="yan-filter-field">
+                    <span class="yan-filter-label">级别</span>
+                    <select id="yan-admin-incident-severity" class="yan-select" aria-label="故障级别">
+                      <option value="">全部级别</option>
+                      <option value="critical">严重</option>
+                      <option value="warning">警告</option>
+                      <option value="info">提示</option>
+                    </select>
+                  </label>
+                  <label class="yan-filter-field">
+                    <span class="yan-filter-label">状态</span>
+                    <select id="yan-admin-incident-status" class="yan-select" aria-label="故障状态">
+                      <option value="">全部状态</option>
+                      <option value="open">待处理</option>
+                      <option value="diagnosing">诊断中</option>
+                      <option value="resolved">已恢复</option>
+                      <option value="closed">已关闭</option>
+                    </select>
+                  </label>
+                </div>
+
+                <div class="yan-filter-group" data-yan-filter-group="changes" hidden>
+                  <label class="yan-filter-field">
+                    <span class="yan-filter-label">环境</span>
+                    <select id="yan-admin-change-env" class="yan-select" aria-label="变更环境">
+                      <option value="">全部环境</option>
+                      <option value="test">测试</option>
+                      <option value="staging">预发</option>
+                      <option value="prod">生产</option>
+                    </select>
+                  </label>
+                  <label class="yan-filter-field">
+                    <span class="yan-filter-label">风险</span>
+                    <select id="yan-admin-change-risk" class="yan-select" aria-label="风险等级">
+                      <option value="">全部风险</option>
+                      <option value="high">高风险</option>
+                      <option value="medium">中风险</option>
+                      <option value="low">低风险</option>
+                    </select>
+                  </label>
+                  <label class="yan-filter-field">
+                    <span class="yan-filter-label">状态</span>
+                    <select id="yan-admin-change-status" class="yan-select" aria-label="变更状态">
+                      <option value="">全部状态</option>
+                      <option value="draft">草稿</option>
+                      <option value="approved">已审批</option>
+                      <option value="released">已发布</option>
+                      <option value="failed">失败</option>
+                      <option value="rolled_back">已回滚</option>
+                    </select>
+                  </label>
+                </div>
+
+                <button id="yan-admin-search" class="yan-btn" type="button">
+                  <i class="yan-icon yan-icon-prefix yan_fenxiang"></i>筛选
+                </button>
+                <button id="yan-admin-reset" class="yan-btn is-glass" type="button">
+                  <i class="yan-icon yan-icon-prefix yan_refresh"></i>重置
+                </button>
+                <button id="yan-admin-create" class="yan-btn is-tinted" type="button">
+                  <i class="yan-icon yan-icon-prefix yan_add"></i>新增
+                </button>
+              </div>
+            </section>
+
+            <section class="yan-panel yan-glass">
+              <div class="yan-panel-head">
+                <h2><i class="yan-icon yan_setting"></i><span id="yan-admin-list-title">告警列表</span></h2>
+                <div class="yan-panel-head-actions">
+                  <span class="yan-panel-note" id="yan-admin-list-summary">共 0 条</span>
+                </div>
+              </div>
+
+              <div class="yan-table-wrap">
+                <table class="yan-data-table yan-table-admin">
+                  <thead id="yan-admin-thead"></thead>
+                  <tbody id="yan-admin-tbody">
+                    <tr><td class="yan-table-empty">加载中...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="yan-pager">
+                <span id="yan-admin-total-text">共 0 条</span>
+                <span class="yan-pager-spacer"></span>
+                <button id="yan-admin-prev" class="yan-icon-btn" type="button" aria-label="上一页">
+                  <i class="yan-icon is-page-prev yan_pagination"></i>
+                </button>
+                <span id="yan-admin-page-text">第 1 / 1 页</span>
+                <button id="yan-admin-next" class="yan-icon-btn" type="button" aria-label="下一页">
+                  <i class="yan-icon is-page-next yan_pagination"></i>
+                </button>
+              </div>
+            </section>
+          </div>
+
+          <p class="yan-foot-note">统一阅览 Web 平台 · 姓名：杨庆鸿 · 学号：24002120509</p>
+        </div>
+      </main>
+
+      <footer id="yan-statusbar" class="yan-statusbar"></footer>
+    </div>
+  </div>
+
+  <div id="yan-admin-modal" class="yan-modal" hidden role="dialog" aria-modal="true" aria-labelledby="yan-admin-modal-title">
+    <div class="yan-modal-backdrop" data-yan-modal-close></div>
+    <div class="yan-modal-panel yan-glass">
+      <div class="yan-modal-head">
+        <h2 id="yan-admin-modal-title">新增</h2>
+        <button id="yan-admin-modal-x" class="yan-icon-btn" type="button" aria-label="关闭弹窗" data-yan-modal-close>
+          <i class="yan-icon yan_close"></i>
+        </button>
+      </div>
+      <div class="yan-modal-body">
+        <div id="yan-admin-form-alert" class="yan-alert"></div>
+        <form id="yan-admin-form" class="yan-form-grid" novalidate></form>
+      </div>
+      <div class="yan-modal-foot">
+        <button id="yan-admin-cancel" class="yan-btn is-glass" type="button" data-yan-modal-close>
+          <i class="yan-icon yan-icon-prefix yan_close"></i>取消
+        </button>
+        <button id="yan-admin-submit" class="yan-btn" type="button">
+          <i class="yan-icon yan-icon-prefix yan_check"></i>保存
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/yan_theme.js"></script>
+  <script src="./js/yan_request.js"></script>
+  <script src="./js/yan_shell.js"></script>
+  <script src="./js/yan_admin.js"></script>
+</body>
+</html>

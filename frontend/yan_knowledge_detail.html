@@ -1,0 +1,90 @@
+<!--
+  姓名：杨庆鸿
+  学号：24002120509
+  时间：创建日期 2026-11-30，最后修改日期 2026-11-30
+  大模型：Space Bunny
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>统一阅览 Web 平台 - 知识条目详情</title>
+  <link rel="stylesheet" href="./css/yan_theme.css">
+  <link rel="stylesheet" href="./css/yan_icon.css">
+  <link rel="stylesheet" href="./css/yan_shell.css">
+</head>
+<body class="yan-app-body" data-yan-module="knowledge">
+  <div id="yan-wallpaper" class="yan-wallpaper"></div>
+
+  <div class="yan-shell">
+    <aside id="yan-sidebar" class="yan-sidebar" aria-label="主导航"></aside>
+
+    <div class="yan-main">
+      <header id="yan-topbar" class="yan-topbar"></header>
+
+      <main class="yan-content">
+        <div class="yan-content-inner">
+          <a class="yan-back-link" href="./yan_knowledge_list.html">
+            <i class="yan-icon is-back yan_arrowup"></i>返回知识库
+          </a>
+
+          <div id="yan-detail-alert" class="yan-alert"></div>
+
+          <section class="yan-panel yan-glass">
+            <div class="yan-detail-hero">
+              <div class="yan-detail-hero-main">
+                <div class="yan-detail-sub" style="margin-top: 0; margin-bottom: 8px;">
+                  <span id="yan-detail-category"></span>
+                  <span id="yan-detail-status"></span>
+                </div>
+                <div class="yan-detail-title" id="yan-detail-title">加载中...</div>
+                <div class="yan-detail-sub">
+                  <span>更新于 <span id="yan-detail-updated">-</span></span>
+                  <span id="yan-detail-source"></span>
+                </div>
+              </div>
+              <div class="yan-page-head-actions">
+                <button class="yan-btn is-glass" id="yan-copy-source" type="button">
+                  <i class="yan-icon yan-icon-prefix yan_copy"></i>复制来源引用
+                </button>
+              </div>
+            </div>
+
+            <div id="yan-detail-tags" class="yan-quick-links" style="margin-top: 14px;"></div>
+          </section>
+
+          <section class="yan-panel yan-glass">
+            <div class="yan-panel-head">
+              <h2><i class="yan-icon yan_file-text"></i>正文</h2>
+              <div class="yan-panel-head-actions">
+                <span class="yan-panel-note">纯文本渲染，保留换行与缩进</span>
+              </div>
+            </div>
+            <div class="yan-article" id="yan-knowledge-content">加载中...</div>
+          </section>
+
+          <section class="yan-panel yan-glass">
+            <div class="yan-panel-head">
+              <h2><i class="yan-icon yan_critical-role"></i>关联故障</h2>
+              <div class="yan-panel-head-actions">
+                <span class="yan-panel-note">引用该知识条目的历史故障</span>
+              </div>
+            </div>
+            <div id="yan-related-incidents"></div>
+          </section>
+
+          <p class="yan-foot-note">统一阅览 Web 平台 · 姓名：杨庆鸿 · 学号：24002120509</p>
+        </div>
+      </main>
+
+      <footer id="yan-statusbar" class="yan-statusbar"></footer>
+    </div>
+  </div>
+
+  <script src="./js/yan_theme.js"></script>
+  <script src="./js/yan_request.js"></script>
+  <script src="./js/yan_shell.js"></script>
+  <script src="./js/yan_knowledge_detail.js"></script>
+</body>
+</html>

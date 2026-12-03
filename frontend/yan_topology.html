@@ -1,0 +1,105 @@
+<!--
+  姓名：杨庆鸿
+  学号：24002120509
+  时间：创建日期 2026-11-30，最后修改日期 2026-11-30
+  大模型：Space Bunny
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>统一阅览 Web 平台 - 服务拓扑</title>
+  <link rel="stylesheet" href="./css/yan_theme.css">
+  <link rel="stylesheet" href="./css/yan_icon.css">
+  <link rel="stylesheet" href="./css/yan_shell.css">
+</head>
+<body class="yan-app-body" data-yan-module="topology">
+  <div id="yan-wallpaper" class="yan-wallpaper"></div>
+
+  <div class="yan-shell">
+    <aside id="yan-sidebar" class="yan-sidebar" aria-label="主导航"></aside>
+
+    <div class="yan-main">
+      <header id="yan-topbar" class="yan-topbar"></header>
+
+      <main class="yan-content">
+        <div class="yan-content-inner">
+          <div class="yan-page-head">
+            <div class="yan-page-head-main">
+              <h1><span class="yan-icon-circle is-lg"><i class="yan-icon yan_topology"></i></span>服务拓扑</h1>
+              <p>以分组列表与依赖文本呈现 CMDB 节点关系，第一版不引入力导向图与第三方图库。</p>
+            </div>
+            <div class="yan-page-head-actions">
+              <span class="yan-chip" id="yan-topo-summary">加载中...</span>
+            </div>
+          </div>
+
+          <div id="yan-list-alert" class="yan-alert"></div>
+
+          <section class="yan-panel yan-glass">
+            <div class="yan-panel-head">
+              <h2><i class="yan-icon yan_filter"></i>筛选条件</h2>
+              <div class="yan-panel-head-actions">
+                <span class="yan-panel-note">依赖箭头表示上游调用下游</span>
+              </div>
+            </div>
+
+            <div class="yan-filter-bar">
+              <label class="yan-filter-field">
+                <span class="yan-filter-label">环境</span>
+                <select id="yan-filter-env" class="yan-select" aria-label="环境">
+                  <option value="">全部环境</option>
+                  <option value="prod">生产</option>
+                  <option value="staging">预发</option>
+                  <option value="test">测试</option>
+                </select>
+              </label>
+
+              <label class="yan-filter-field">
+                <span class="yan-filter-label">节点类型</span>
+                <select id="yan-filter-type" class="yan-select" aria-label="节点类型">
+                  <option value="">全部类型</option>
+                  <option value="service">服务</option>
+                  <option value="database">数据库</option>
+                  <option value="host">主机</option>
+                  <option value="container">容器</option>
+                </select>
+              </label>
+
+              <button id="yan-search-btn" class="yan-btn" type="button">
+                <i class="yan-icon yan-icon-prefix yan_fenxiang"></i>应用筛选
+              </button>
+              <button id="yan-refresh-btn" class="yan-btn is-glass" type="button">
+                <i class="yan-icon yan-icon-prefix yan_refresh"></i>刷新
+              </button>
+            </div>
+          </section>
+
+          <section class="yan-panel yan-glass">
+            <div class="yan-panel-head">
+              <h2><i class="yan-icon yan_topology"></i>节点与依赖</h2>
+              <div class="yan-panel-head-actions">
+                <span class="yan-panel-note">点击依赖节点可跳转到对应节点</span>
+              </div>
+            </div>
+            <div id="yan-topology-list">
+              <div class="yan-skeleton yan-skeleton-row"></div>
+              <div class="yan-skeleton yan-skeleton-row"></div>
+            </div>
+          </section>
+
+          <p class="yan-foot-note">统一阅览 Web 平台 · 姓名：杨庆鸿 · 学号：24002120509</p>
+        </div>
+      </main>
+
+      <footer id="yan-statusbar" class="yan-statusbar"></footer>
+    </div>
+  </div>
+
+  <script src="./js/yan_theme.js"></script>
+  <script src="./js/yan_request.js"></script>
+  <script src="./js/yan_shell.js"></script>
+  <script src="./js/yan_topology.js"></script>
+</body>
+</html>

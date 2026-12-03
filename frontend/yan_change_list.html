@@ -1,0 +1,150 @@
+<!--
+  姓名：杨庆鸿
+  学号：24002120509
+  时间：创建日期 2026-11-30，最后修改日期 2026-11-30
+  大模型：Space Bunny
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>统一阅览 Web 平台 - 变更记录</title>
+  <link rel="stylesheet" href="./css/yan_theme.css">
+  <link rel="stylesheet" href="./css/yan_icon.css">
+  <link rel="stylesheet" href="./css/yan_shell.css">
+</head>
+<body class="yan-app-body" data-yan-module="change">
+  <div id="yan-wallpaper" class="yan-wallpaper"></div>
+
+  <div class="yan-shell">
+    <aside id="yan-sidebar" class="yan-sidebar" aria-label="主导航"></aside>
+
+    <div class="yan-main">
+      <header id="yan-topbar" class="yan-topbar"></header>
+
+      <main class="yan-content">
+        <div class="yan-content-inner">
+          <div class="yan-page-head">
+            <div class="yan-page-head-main">
+              <h1><span class="yan-icon-circle is-lg"><i class="yan-icon yan_a-nav_Self-developedworkflow"></i></span>变更记录</h1>
+              <p>记录版本发布、环境、风险等级与审批状态，为故障关联与变更风控提供数据基础。</p>
+            </div>
+            <div class="yan-page-head-actions">
+              <span class="yan-chip"><i class="yan-icon is-sm yan-icon-prefix yan_approval"></i>发布与回滚台账</span>
+            </div>
+          </div>
+
+          <div id="yan-list-alert" class="yan-alert"></div>
+
+          <section class="yan-panel yan-glass">
+            <div class="yan-panel-head">
+              <h2><i class="yan-icon yan_filter"></i>筛选条件</h2>
+              <div class="yan-panel-head-actions">
+                <span class="yan-panel-note">风险等级用图标与文字共同表达</span>
+              </div>
+            </div>
+
+            <div class="yan-filter-bar">
+              <label class="yan-filter-field">
+                <span class="yan-filter-label"><i class="yan-icon is-sm yan-icon-prefix yan_fenxiang"></i>关键字</span>
+                <input id="yan-filter-keyword" class="yan-input is-search" type="search" placeholder="标题 / 编号 / 版本">
+              </label>
+
+              <label class="yan-filter-field">
+                <span class="yan-filter-label">环境</span>
+                <select id="yan-filter-env" class="yan-select" aria-label="变更环境">
+                  <option value="">全部环境</option>
+                  <option value="prod">生产</option>
+                  <option value="staging">预发</option>
+                  <option value="test">测试</option>
+                </select>
+              </label>
+
+              <label class="yan-filter-field">
+                <span class="yan-filter-label">风险等级</span>
+                <select id="yan-filter-risk" class="yan-select" aria-label="风险等级">
+                  <option value="">全部风险</option>
+                  <option value="high">高风险</option>
+                  <option value="medium">中风险</option>
+                  <option value="low">低风险</option>
+                </select>
+              </label>
+
+              <label class="yan-filter-field">
+                <span class="yan-filter-label">状态</span>
+                <select id="yan-filter-status" class="yan-select" aria-label="变更状态">
+                  <option value="">全部状态</option>
+                  <option value="draft">草稿</option>
+                  <option value="approved">已审批</option>
+                  <option value="released">已发布</option>
+                  <option value="failed">失败</option>
+                  <option value="rolled_back">已回滚</option>
+                </select>
+              </label>
+
+              <button id="yan-search-btn" class="yan-btn" type="button">
+                <i class="yan-icon yan-icon-prefix yan_fenxiang"></i>筛选
+              </button>
+              <button id="yan-reset-btn" class="yan-btn is-glass" type="button">
+                <i class="yan-icon yan-icon-prefix yan_refresh"></i>重置
+              </button>
+            </div>
+          </section>
+
+          <section class="yan-panel yan-glass">
+            <div class="yan-panel-head">
+              <h2><i class="yan-icon yan_a-nav_Self-developedworkflow"></i>变更列表</h2>
+              <div class="yan-panel-head-actions">
+                <span class="yan-panel-note" id="yan-list-summary">共 0 条</span>
+              </div>
+            </div>
+
+            <div class="yan-table-wrap">
+              <table class="yan-data-table yan-table-change">
+                <thead>
+                  <tr>
+                    <th style="width: 154px;">变更编号</th>
+                    <th>标题</th>
+                    <th style="width: 84px;">版本</th>
+                    <th style="width: 72px;">环境</th>
+                    <th style="width: 84px;">风险</th>
+                    <th style="width: 104px;">状态</th>
+                    <th style="width: 146px;">计划时间</th>
+                    <th style="width: 146px;">实际发布</th>
+                    <th style="width: 64px;">操作</th>
+                  </tr>
+                </thead>
+                <tbody id="yan-change-tbody">
+                  <tr><td colspan="9" class="yan-table-empty">加载中...</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="yan-pager">
+              <span id="yan-total-text">共 0 条</span>
+              <span class="yan-pager-spacer"></span>
+              <button id="yan-prev-btn" class="yan-icon-btn" type="button" aria-label="上一页">
+                <i class="yan-icon is-page-prev yan_pagination"></i>
+              </button>
+              <span id="yan-page-text">第 1 / 1 页</span>
+              <button id="yan-next-btn" class="yan-icon-btn" type="button" aria-label="下一页">
+                <i class="yan-icon is-page-next yan_pagination"></i>
+              </button>
+            </div>
+          </section>
+
+          <p class="yan-foot-note">统一阅览 Web 平台 · 姓名：杨庆鸿 · 学号：24002120509</p>
+        </div>
+      </main>
+
+      <footer id="yan-statusbar" class="yan-statusbar"></footer>
+    </div>
+  </div>
+
+  <script src="./js/yan_theme.js"></script>
+  <script src="./js/yan_request.js"></script>
+  <script src="./js/yan_shell.js"></script>
+  <script src="./js/yan_change_list.js"></script>
+</body>
+</html>

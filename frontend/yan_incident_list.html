@@ -1,0 +1,147 @@
+<!--
+  姓名：杨庆鸿
+  学号：24002120509
+  时间：创建日期 2026-11-30，最后修改日期 2026-11-30
+  大模型：Space Bunny
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>统一阅览 Web 平台 - 故障事件</title>
+  <link rel="stylesheet" href="./css/yan_theme.css">
+  <link rel="stylesheet" href="./css/yan_icon.css">
+  <link rel="stylesheet" href="./css/yan_shell.css">
+</head>
+<body class="yan-app-body" data-yan-module="incident">
+  <div id="yan-wallpaper" class="yan-wallpaper"></div>
+
+  <div class="yan-shell">
+    <aside id="yan-sidebar" class="yan-sidebar" aria-label="主导航"></aside>
+
+    <div class="yan-main">
+      <header id="yan-topbar" class="yan-topbar"></header>
+
+      <main class="yan-content">
+        <div class="yan-content-inner">
+          <div class="yan-page-head">
+            <div class="yan-page-head-main">
+              <h1><span class="yan-icon-circle is-lg is-warning"><i class="yan-icon yan_critical-role"></i></span>故障事件</h1>
+              <p>由告警聚合形成的故障事件，跟踪处理状态、持续时长与关联告警数量。</p>
+            </div>
+            <div class="yan-page-head-actions">
+              <span class="yan-chip"><i class="yan-icon is-sm yan-icon-prefix yan_bell"></i>告警聚合视图</span>
+            </div>
+          </div>
+
+          <div id="yan-list-alert" class="yan-alert"></div>
+
+          <section class="yan-panel yan-glass">
+            <div class="yan-panel-head">
+              <h2><i class="yan-icon yan_filter"></i>筛选条件</h2>
+              <div class="yan-panel-head-actions">
+                <span class="yan-panel-note">按故障标题、级别、状态与开始时间组合筛选</span>
+              </div>
+            </div>
+
+            <div class="yan-filter-bar">
+              <label class="yan-filter-field">
+                <span class="yan-filter-label"><i class="yan-icon is-sm yan-icon-prefix yan_fenxiang"></i>关键字</span>
+                <input id="yan-filter-keyword" class="yan-input is-search" type="search" placeholder="故障标题 / 编号">
+              </label>
+
+              <label class="yan-filter-field">
+                <span class="yan-filter-label">级别</span>
+                <select id="yan-filter-severity" class="yan-select" aria-label="故障级别">
+                  <option value="">全部级别</option>
+                  <option value="critical">严重</option>
+                  <option value="warning">警告</option>
+                  <option value="info">提示</option>
+                </select>
+              </label>
+
+              <label class="yan-filter-field">
+                <span class="yan-filter-label">状态</span>
+                <select id="yan-filter-status" class="yan-select" aria-label="故障状态">
+                  <option value="">全部状态</option>
+                  <option value="open">待处理</option>
+                  <option value="diagnosing">诊断中</option>
+                  <option value="resolved">已恢复</option>
+                  <option value="closed">已关闭</option>
+                </select>
+              </label>
+
+              <label class="yan-filter-field">
+                <span class="yan-filter-label">开始日期</span>
+                <input id="yan-filter-start" class="yan-input is-date" type="date" aria-label="开始日期">
+              </label>
+
+              <label class="yan-filter-field">
+                <span class="yan-filter-label">结束日期</span>
+                <input id="yan-filter-end" class="yan-input is-date" type="date" aria-label="结束日期">
+              </label>
+
+              <button id="yan-search-btn" class="yan-btn" type="button">
+                <i class="yan-icon yan-icon-prefix yan_fenxiang"></i>筛选
+              </button>
+              <button id="yan-reset-btn" class="yan-btn is-glass" type="button">
+                <i class="yan-icon yan-icon-prefix yan_refresh"></i>重置
+              </button>
+            </div>
+          </section>
+
+          <section class="yan-panel yan-glass">
+            <div class="yan-panel-head">
+              <h2><i class="yan-icon yan_critical-role"></i>故障列表</h2>
+              <div class="yan-panel-head-actions">
+                <span class="yan-panel-note" id="yan-list-summary">共 0 条</span>
+              </div>
+            </div>
+
+            <div class="yan-table-wrap">
+              <table class="yan-data-table">
+                <thead>
+                  <tr>
+                    <th>故障标题</th>
+                    <th style="width: 104px;">级别</th>
+                    <th style="width: 108px;">状态</th>
+                    <th style="width: 156px;">开始时间</th>
+                    <th style="width: 128px;">持续时长</th>
+                    <th style="width: 104px;">关联告警</th>
+                    <th style="width: 72px;">操作</th>
+                  </tr>
+                </thead>
+                <tbody id="yan-incident-tbody">
+                  <tr><td colspan="7" class="yan-table-empty">加载中...</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="yan-pager">
+              <span id="yan-total-text">共 0 条</span>
+              <span class="yan-pager-spacer"></span>
+              <button id="yan-prev-btn" class="yan-icon-btn" type="button" aria-label="上一页">
+                <i class="yan-icon is-page-prev yan_pagination"></i>
+              </button>
+              <span id="yan-page-text">第 1 / 1 页</span>
+              <button id="yan-next-btn" class="yan-icon-btn" type="button" aria-label="下一页">
+                <i class="yan-icon is-page-next yan_pagination"></i>
+              </button>
+            </div>
+          </section>
+
+          <p class="yan-foot-note">统一阅览 Web 平台 · 姓名：杨庆鸿 · 学号：24002120509</p>
+        </div>
+      </main>
+
+      <footer id="yan-statusbar" class="yan-statusbar"></footer>
+    </div>
+  </div>
+
+  <script src="./js/yan_theme.js"></script>
+  <script src="./js/yan_request.js"></script>
+  <script src="./js/yan_shell.js"></script>
+  <script src="./js/yan_incident_list.js"></script>
+</body>
+</html>

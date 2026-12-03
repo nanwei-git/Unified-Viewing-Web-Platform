@@ -1,0 +1,66 @@
+<!--
+  姓名：杨庆鸿
+  学号：24002120509
+  时间：创建日期 2026-11-30，最后修改日期 2026-11-30
+  大模型：Space Bunny
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>统一阅览 Web 平台 - Agent 管理</title>
+  <link rel="stylesheet" href="./css/yan_theme.css">
+  <link rel="stylesheet" href="./css/yan_icon.css">
+  <link rel="stylesheet" href="./css/yan_shell.css">
+</head>
+<body class="yan-app-body" data-yan-module="agent">
+  <div id="yan-wallpaper" class="yan-wallpaper"></div>
+
+  <div class="yan-shell">
+    <aside id="yan-sidebar" class="yan-sidebar" aria-label="主导航"></aside>
+
+    <div class="yan-main">
+      <header id="yan-topbar" class="yan-topbar"></header>
+
+      <main class="yan-content">
+        <div class="yan-content-inner">
+          <div class="yan-page-head">
+            <div class="yan-page-head-main">
+              <h1><span class="yan-icon-circle is-lg is-accent"><i class="yan-icon yan_robot"></i></span>Agent 管理</h1>
+              <p>查看诊断 Agent 的角色、模型与在线状态；卡片操作区只保留查看配置与查看会话，避免误操作。</p>
+            </div>
+            <div class="yan-page-head-actions">
+              <span class="yan-chip" id="yan-agent-summary">加载中...</span>
+            </div>
+          </div>
+
+          <div id="yan-list-alert" class="yan-alert"></div>
+
+          <section class="yan-panel yan-glass">
+            <div class="yan-panel-head">
+              <h2><i class="yan-icon yan_robot"></i>Agent 卡片</h2>
+              <div class="yan-panel-head-actions">
+                <span class="yan-panel-note">在线状态与关联会话数量来自后端聚合</span>
+              </div>
+            </div>
+            <div id="yan-agent-grid" class="yan-agent-grid">
+              <div class="yan-agent-card yan-glass"><div class="yan-skeleton yan-skeleton-row"></div></div>
+              <div class="yan-agent-card yan-glass"><div class="yan-skeleton yan-skeleton-row"></div></div>
+            </div>
+          </section>
+
+          <p class="yan-foot-note">统一阅览 Web 平台 · 姓名：杨庆鸿 · 学号：24002120509</p>
+        </div>
+      </main>
+
+      <footer id="yan-statusbar" class="yan-statusbar"></footer>
+    </div>
+  </div>
+
+  <script src="./js/yan_theme.js"></script>
+  <script src="./js/yan_request.js"></script>
+  <script src="./js/yan_shell.js"></script>
+  <script src="./js/yan_agent_list.js"></script>
+</body>
+</html>

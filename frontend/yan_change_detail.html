@@ -1,0 +1,107 @@
+<!--
+  姓名：杨庆鸿
+  学号：24002120509
+  时间：创建日期 2026-11-30，最后修改日期 2026-11-30
+  大模型：Space Bunny
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>统一阅览 Web 平台 - 变更详情</title>
+  <link rel="stylesheet" href="./css/yan_theme.css">
+  <link rel="stylesheet" href="./css/yan_icon.css">
+  <link rel="stylesheet" href="./css/yan_shell.css">
+</head>
+<body class="yan-app-body" data-yan-module="change">
+  <div id="yan-wallpaper" class="yan-wallpaper"></div>
+
+  <div class="yan-shell">
+    <aside id="yan-sidebar" class="yan-sidebar" aria-label="主导航"></aside>
+
+    <div class="yan-main">
+      <header id="yan-topbar" class="yan-topbar"></header>
+
+      <main class="yan-content">
+        <div class="yan-content-inner">
+          <a class="yan-back-link" href="./yan_change_list.html">
+            <i class="yan-icon is-back yan_arrowup"></i>返回变更记录
+          </a>
+
+          <div id="yan-detail-alert" class="yan-alert"></div>
+
+          <section class="yan-panel yan-glass">
+            <div class="yan-detail-hero">
+              <div class="yan-detail-hero-main">
+                <div class="yan-detail-title" id="yan-detail-title">加载中...</div>
+                <div class="yan-detail-sub">
+                  <span id="yan-detail-status"></span>
+                  <span id="yan-detail-env"></span>
+                  <span id="yan-detail-risk"></span>
+                  <span class="yan-detail-code" id="yan-detail-code"></span>
+                </div>
+              </div>
+            </div>
+
+            <dl class="yan-kv" id="yan-detail-kv" style="margin-top: 16px;"></dl>
+
+            <details class="yan-fold" style="margin-top: 16px;">
+              <summary>
+                <i class="yan-icon is-back yan_arrowup"></i>回滚方案
+                <span class="yan-panel-note" style="margin-left: auto;">默认收起，避免首屏信息过载</span>
+              </summary>
+              <div class="yan-fold-body" id="yan-rollback-plan">暂无回滚方案</div>
+            </details>
+          </section>
+
+          <section class="yan-panel yan-glass">
+            <div class="yan-panel-head">
+              <h2><i class="yan-icon yan_topology"></i>影响范围</h2>
+              <div class="yan-panel-head-actions">
+                <span class="yan-panel-note">来自变更与节点关联、服务依赖表</span>
+              </div>
+            </div>
+
+            <div class="yan-split-2">
+              <div>
+                <div class="yan-section-title"><i class="yan-icon yan_cloud-server"></i>影响主机 / 节点</div>
+                <div id="yan-affected-nodes"></div>
+              </div>
+              <div>
+                <div class="yan-section-title"><i class="yan-icon yan_link"></i>影响服务依赖</div>
+                <div id="yan-affected-dependencies"></div>
+              </div>
+            </div>
+          </section>
+
+          <div class="yan-split-2">
+            <section class="yan-panel yan-glass">
+              <div class="yan-panel-head">
+                <h2><i class="yan-icon yan_alert"></i>发布后关联告警</h2>
+              </div>
+              <div id="yan-related-alerts"></div>
+            </section>
+
+            <section class="yan-panel yan-glass">
+              <div class="yan-panel-head">
+                <h2><i class="yan-icon yan_critical-role"></i>关联故障</h2>
+              </div>
+              <div id="yan-related-incidents"></div>
+            </section>
+          </div>
+
+          <p class="yan-foot-note">统一阅览 Web 平台 · 姓名：杨庆鸿 · 学号：24002120509</p>
+        </div>
+      </main>
+
+      <footer id="yan-statusbar" class="yan-statusbar"></footer>
+    </div>
+  </div>
+
+  <script src="./js/yan_theme.js"></script>
+  <script src="./js/yan_request.js"></script>
+  <script src="./js/yan_shell.js"></script>
+  <script src="./js/yan_change_detail.js"></script>
+</body>
+</html>

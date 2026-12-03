@@ -1,8 +1,8 @@
 /*
  * 姓名：杨庆鸿
  * 学号：24002120509
- * 时间：创建日期 2026-11-30，最后修改日期 2026-11-30
- * 大模型：Space Bunny
+ * 时间：创建日期 2026-11-30，最后修改日期 2026-12-03
+ * 大模型：DeepSeek-V4.1-Flash
  */
 
 // 全局主题：当前用户身份 + 用户自定义背景图
@@ -32,8 +32,48 @@ const yan_store_user_id = (yan_user_id) => {
   }
 };
 
-// 供 yan_request 携带身份请求头
+// 登录令牌本地存储键：登录成功后用于 Authorization 头
+const YAN_AUTH_TOKEN_STORAGE_KEY = 'yan_auth_token';
+
+// 读取登录令牌
+const yan_get_auth_token = () => {
+  try {
+    return window.localStorage.getItem(YAN_AUTH_TOKEN_STORAGE_KEY) || '';
+  } catch (yan_err) {
+    console.error('[令牌读取失败]', yan_err.message);
+    return '';
+  }
+};
+
+// 保存登录令牌
+const yan_store_auth_token = (yan_token) => {
+  try {
+    window.localStorage.setItem(YAN_AUTH_TOKEN_STORAGE_KEY, String(yan_token));
+  } catch (yan_err) {
+    console.error('[令牌写入失败]', yan_err.message);
+  }
+};
+
+// 清除登录令牌
+const yan_clear_auth_token = () => {
+  try {
+    window.localStorage.removeItem(YAN_AUTH_TOKEN_STORAGE_KEY);
+  } catch (yan_err) {
+    console.error('[令牌清除失败]', yan_err.message);
+  }
+};
+
+// 是否已保存登录令牌
+const yan_is_logged_in = () => Boolean(yan_get_auth_token());
+
+// 供 yan_request 携带身份请求头：优先 Bearer 令牌，未登录时回退 X-Yan-User-Id
 const yan_get_auth_headers = () => {
+  const yan_token = yan_get_auth_token();
+
+  if (yan_token) {
+    return { Authorization: `Bearer ${yan_token}` };
+  }
+
   const yan_user_id = yan_get_stored_user_id();
 
   if (!yan_user_id) {

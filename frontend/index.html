@@ -1,165 +1,203 @@
 <!--
   姓名：杨庆鸿
   学号：24002120509
-  时间：创建日期 2026-11-30，最后修改日期 2026-11-30
-  大模型：Space Bunny
+  时间：创建日期 2026-11-30，最后修改日期 2026-12-03
+  大模型：DeepSeek-V4.1-Flash
 -->
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>统一阅览 Web 平台 - 首页导航</title>
+  <title>统一阅览 Web 平台 - 平台总览</title>
   <link rel="stylesheet" href="./css/yan_theme.css">
   <link rel="stylesheet" href="./css/yan_icon.css">
-  <link rel="stylesheet" href="./css/yan_index.css">
+  <link rel="stylesheet" href="./css/yan_shell.css">
 </head>
-<body class="yan-home-body">
+<body class="yan-app-body" data-yan-module="overview">
   <div id="yan-wallpaper" class="yan-wallpaper"></div>
-  <canvas id="yan-bg-canvas" class="yan-bg-canvas"></canvas>
 
-  <div class="yan-home-wrap">
-    <header class="yan-hero">
-      <span class="yan-hero-badge">电信研发运维 · 第一阶段</span>
-      <h1 class="yan-hero-title">统一阅览 Web 平台</h1>
-      <p class="yan-hero-subtitle">Unified Review Platform · 文档统一查阅与运维支撑门户</p>
-    </header>
+  <div class="yan-shell">
+    <aside id="yan-sidebar" class="yan-sidebar" aria-label="主导航"></aside>
 
-    <section class="yan-meta-grid">
-      <div class="yan-meta-card">
-        <div class="yan-meta-label">姓名</div>
-        <div class="yan-meta-value">杨庆鸿</div>
-      </div>
-      <div class="yan-meta-card">
-        <div class="yan-meta-label">学号</div>
-        <div class="yan-meta-value">24002120509</div>
-      </div>
-      <div class="yan-meta-card">
-        <div class="yan-meta-label">项目名称</div>
-        <div class="yan-meta-value">统一阅览 Web 平台</div>
-      </div>
-      <div class="yan-meta-card">
-        <div class="yan-meta-label">项目类别</div>
-        <div class="yan-meta-value is-tag">电信研发运维文档平台</div>
-      </div>
-    </section>
+    <div class="yan-main">
+      <header id="yan-topbar" class="yan-topbar"></header>
 
-    <section class="yan-home-status">
-      <span class="yan-status-dot" id="yan-health-dot"></span>
-      <span id="yan-health-tag" class="yan-chip">未知</span>
-      <span id="yan-health-text">等待检查...</span>
-      <button id="yan-health-btn" class="yan-btn is-tinted" type="button">
-        <i class="yan-icon yan-icon-suffix yan_refresh"></i>重新检查
-      </button>
-      <div id="yan-health-alert" class="yan-alert"></div>
-    </section>
+      <main class="yan-content">
+        <div class="yan-content-inner">
+          <div class="yan-page-head">
+            <div class="yan-page-head-main">
+              <h1><span class="yan-icon-circle is-lg is-accent"><i class="yan-icon yan_dashboard"></i></span>平台总览</h1>
+              <p>告警、故障、变更与智能诊断的统一视图，指标卡数据全部由后端聚合接口计算。</p>
+            </div>
+            <div class="yan-page-head-actions">
+              <span class="yan-chip"><i class="yan-icon is-sm yan-icon-prefix yan_clock"></i>数据实时聚合</span>
+            </div>
+          </div>
 
-    <section class="yan-settings">
-      <h2 class="yan-settings-title">
-        <span class="yan-icon-circle is-accent"><i class="yan-icon yan_setting"></i></span>
-        个性化设置
-      </h2>
-      <p class="yan-settings-desc">自定义背景图将保存在服务端并绑定到当前用户，换设备登录同一用户后背景依然跟随。</p>
+          <div id="yan-dashboard-alert" class="yan-alert"></div>
 
-      <div class="yan-settings-row">
-        <span class="yan-settings-label"><i class="yan-icon yan-icon-prefix yan_user"></i>当前用户</span>
-        <select id="yan-user-select" class="yan-select" aria-label="选择当前用户"></select>
-        <span class="yan-current-user">
-          <span class="yan-status-dot is-active" id="yan-user-dot"></span>
-          <span id="yan-current-user-name">未选择</span>
-        </span>
-      </div>
+          <section class="yan-metric-grid" aria-label="核心指标">
+            <article class="yan-metric-card yan-glass">
+              <div class="yan-metric-top">
+                <span class="yan-icon-circle is-danger"><i class="yan-icon yan_alert"></i></span>
+                <span class="yan-metric-label">今日告警数</span>
+              </div>
+              <div class="yan-metric-value">
+                <span id="yan-metric-alert-value">—</span>
+                <span class="yan-metric-unit">条</span>
+              </div>
+              <div class="yan-metric-trend" id="yan-metric-alert-trend">等待加载</div>
+            </article>
 
-      <div class="yan-settings-row">
-        <span class="yan-settings-label"><i class="yan-icon yan-icon-prefix yan_file-text"></i>背景图片</span>
-        <div class="yan-bg-preview">
-          <img id="yan-bg-thumb" class="yan-bg-thumb" alt="自定义背景预览">
-          <span id="yan-bg-empty" class="yan-bg-empty">尚未上传自定义背景</span>
-          <span id="yan-bg-origin" class="yan-bg-empty"></span>
+            <article class="yan-metric-card yan-glass">
+              <div class="yan-metric-top">
+                <span class="yan-icon-circle is-warning"><i class="yan-icon yan_critical-role"></i></span>
+                <span class="yan-metric-label">活跃故障</span>
+              </div>
+              <div class="yan-metric-value">
+                <span id="yan-metric-incident-value">—</span>
+                <span class="yan-metric-unit">起</span>
+              </div>
+              <div class="yan-metric-trend" id="yan-metric-incident-trend">等待加载</div>
+            </article>
+
+            <article class="yan-metric-card yan-glass">
+              <div class="yan-metric-top">
+                <span class="yan-icon-circle"><i class="yan-icon yan_a-nav_Self-developedworkflow"></i></span>
+                <span class="yan-metric-label">近 7 天变更</span>
+              </div>
+              <div class="yan-metric-value">
+                <span id="yan-metric-change-value">—</span>
+                <span class="yan-metric-unit">次</span>
+              </div>
+              <div class="yan-metric-trend" id="yan-metric-change-trend">等待加载</div>
+            </article>
+
+            <article class="yan-metric-card yan-glass">
+              <div class="yan-metric-top">
+                <span class="yan-icon-circle is-accent"><i class="yan-icon yan_robot"></i></span>
+                <span class="yan-metric-label">在线 Agent</span>
+              </div>
+              <div class="yan-metric-value">
+                <span id="yan-metric-agent-value">—</span>
+                <span class="yan-metric-unit">个</span>
+              </div>
+              <div class="yan-metric-trend" id="yan-metric-agent-trend">等待加载</div>
+            </article>
+          </section>
+
+          <div class="yan-split-2">
+            <section class="yan-panel yan-glass">
+              <div class="yan-panel-head">
+                <h2><i class="yan-icon yan_chart-bar"></i>近 7 天告警趋势</h2>
+                <div class="yan-panel-head-actions">
+                  <span class="yan-panel-note">数据来自 /api/stats/dashboard</span>
+                </div>
+              </div>
+              <div id="yan-chart-alert-trend" class="yan-chart-box">
+                <div class="yan-chart-empty">加载中...</div>
+              </div>
+            </section>
+
+            <section class="yan-panel yan-glass">
+              <div class="yan-panel-head">
+                <h2><i class="yan-icon yan_alert"></i>近 7 天告警级别分布</h2>
+                <div class="yan-panel-head-actions">
+                  <span class="yan-panel-note">数据来自 /api/stats/dashboard</span>
+                </div>
+              </div>
+              <div id="yan-chart-severity" class="yan-chart-box">
+                <div class="yan-chart-empty">加载中...</div>
+              </div>
+            </section>
+          </div>
+
+          <div class="yan-split">
+            <section class="yan-panel yan-glass">
+              <div class="yan-panel-head">
+                <h2><i class="yan-icon yan_alert"></i>最近告警</h2>
+                <div class="yan-panel-head-actions">
+                  <span class="yan-panel-note">前 8 条</span>
+                  <a class="yan-btn is-plain" href="./yan_alert_list.html">查看全部</a>
+                </div>
+              </div>
+              <div id="yan-recent-alerts" class="yan-feed">
+                <div class="yan-skeleton yan-skeleton-row"></div>
+                <div class="yan-skeleton yan-skeleton-row"></div>
+                <div class="yan-skeleton yan-skeleton-row"></div>
+              </div>
+            </section>
+
+            <section class="yan-panel yan-glass">
+              <div class="yan-panel-head">
+                <h2><i class="yan-icon yan_critical-role"></i>活跃故障</h2>
+                <div class="yan-panel-head-actions">
+                  <span class="yan-panel-note">前 5 条</span>
+                  <a class="yan-btn is-plain" href="./yan_incident_list.html">查看全部</a>
+                </div>
+              </div>
+              <div id="yan-active-incidents" class="yan-feed">
+                <div class="yan-skeleton yan-skeleton-row"></div>
+                <div class="yan-skeleton yan-skeleton-row"></div>
+                <div class="yan-skeleton yan-skeleton-row"></div>
+              </div>
+            </section>
+          </div>
+
+          <section class="yan-panel yan-glass">
+            <div class="yan-panel-head">
+              <h2><i class="yan-icon yan_a-nav_Self-developedworkflow"></i>最近变更</h2>
+              <div class="yan-panel-head-actions">
+                <span class="yan-panel-note">版本、环境、风险与发布时间，前 5 条</span>
+                <a class="yan-btn is-plain" href="./yan_change_list.html">查看全部</a>
+              </div>
+            </div>
+            <div id="yan-recent-changes" class="yan-feed">
+              <div class="yan-skeleton yan-skeleton-row"></div>
+              <div class="yan-skeleton yan-skeleton-row"></div>
+              <div class="yan-skeleton yan-skeleton-row"></div>
+            </div>
+          </section>
+
+          <section class="yan-panel yan-glass">
+            <div class="yan-panel-head">
+              <h2><i class="yan-icon yan_menu"></i>快速入口</h2>
+              <div class="yan-panel-head-actions">
+                <span class="yan-panel-note">全部页面入口，详情页通过列表进入</span>
+              </div>
+            </div>
+            <div class="yan-quick-links">
+              <a class="yan-quick-link" href="./yan_search.html"><i class="yan-icon yan_fenxiang"></i>全局搜索</a>
+              <a class="yan-quick-link" href="./yan_alert_list.html"><i class="yan-icon yan_alert"></i>告警中心</a>
+              <a class="yan-quick-link" href="./yan_incident_list.html"><i class="yan-icon yan_critical-role"></i>故障事件</a>
+              <a class="yan-quick-link" href="./yan_change_list.html"><i class="yan-icon yan_a-nav_Self-developedworkflow"></i>变更记录</a>
+              <a class="yan-quick-link" href="./yan_agent_list.html"><i class="yan-icon yan_robot"></i>Agent 管理</a>
+              <a class="yan-quick-link" href="./yan_session_list.html"><i class="yan-icon yan_chat"></i>会话记录</a>
+              <a class="yan-quick-link" href="./yan_knowledge_list.html"><i class="yan-icon yan_knowledge"></i>知识库</a>
+              <a class="yan-quick-link" href="./yan_topology.html"><i class="yan-icon yan_topology"></i>服务拓扑</a>
+              <a class="yan-quick-link" href="./yan_settings.html"><i class="yan-icon yan_setting"></i>系统设置</a>
+              <a class="yan-quick-link" href="./yan_document_list.html"><i class="yan-icon yan_file-text"></i>文档列表</a>
+              <a class="yan-quick-link" href="./yan_category_list.html"><i class="yan-icon yan_details"></i>分类目录</a>
+              <a class="yan-quick-link" href="./yan_health.html"><i class="yan-icon yan_monitoring"></i>健康检查</a>
+              <a class="yan-quick-link" href="./yan_login.html"><i class="yan-icon yan_user"></i>登录 / 注册</a>
+              <a class="yan-quick-link" href="./yan_profile.html"><i class="yan-icon yan_user"></i>个人中心</a>
+              <a class="yan-quick-link" href="./yan_admin.html"><i class="yan-icon yan_setting"></i>后台管理</a>
+            </div>
+          </section>
+
+          <p class="yan-foot-note">统一阅览 Web 平台 · 姓名：杨庆鸿 · 学号：24002120509</p>
         </div>
-      </div>
+      </main>
 
-      <div class="yan-settings-row">
-        <span class="yan-settings-label"><i class="yan-icon yan-icon-prefix yan_upload"></i>上传背景</span>
-        <label class="yan-file-picker" for="yan-bg-file">选择图片</label>
-        <input id="yan-bg-file" class="yan-file-input" type="file" accept="image/png,image/jpeg,image/webp,image/gif">
-        <button id="yan-bg-remove" class="yan-btn is-danger" type="button">
-          <i class="yan-icon yan-icon-prefix yan_delete"></i>移除背景
-        </button>
-        <span class="yan-bg-empty">支持 JPG / PNG / WEBP / GIF，不超过 8MB</span>
-      </div>
-
-      <div class="yan-settings-row">
-        <span class="yan-settings-label"><i class="yan-icon yan-icon-prefix yan_monitoring"></i>背景动画</span>
-        <label class="yan-switch">
-          <input id="yan-canvas-switch" type="checkbox" checked>
-          <span class="yan-switch-track"><span class="yan-switch-thumb"></span></span>
-        </label>
-        <span class="yan-bg-empty">开启后显示 Canvas 粒子连线动画</span>
-      </div>
-
-      <div id="yan-settings-alert" class="yan-alert"></div>
-    </section>
-
-    <nav class="yan-nav-section">
-      <h2 class="yan-nav-heading">文档阅览</h2>
-      <div class="yan-nav-grid">
-        <a class="yan-nav-card" href="./yan_document_list.html">
-          <h3 class="yan-nav-card-title">
-            <span class="yan-nav-icon"><i class="yan-icon yan_file-text"></i></span>
-            文档列表
-          </h3>
-          <p class="yan-nav-card-desc">按关键字与分类分页查阅研发运维文档，支持状态与阅览次数统计。</p>
-          <div class="yan-nav-card-arrow">进入页面 →</div>
-        </a>
-        <a class="yan-nav-card" href="./yan_document_detail.html">
-          <h3 class="yan-nav-card-title">
-            <span class="yan-nav-icon"><i class="yan-icon yan_details"></i></span>
-            文档详情
-          </h3>
-          <p class="yan-nav-card-desc">查看单篇文档的完整属性、责任人、存储路径与阅览范围说明。</p>
-          <div class="yan-nav-card-arrow">进入页面 →</div>
-        </a>
-      </div>
-    </nav>
-
-    <nav class="yan-nav-section">
-      <h2 class="yan-nav-heading">运维支撑</h2>
-      <div class="yan-nav-grid">
-        <a class="yan-nav-card" href="./yan_category_list.html">
-          <h3 class="yan-nav-card-title">
-            <span class="yan-nav-icon"><i class="yan-icon yan_knowledge"></i></span>
-            分类目录
-          </h3>
-          <p class="yan-nav-card-desc">按网络规划、运维规程、研发测试等分类维度浏览文档体系。</p>
-          <div class="yan-nav-card-arrow">进入页面 →</div>
-        </a>
-      </div>
-    </nav>
-
-    <nav class="yan-nav-section">
-      <h2 class="yan-nav-heading">系统管理</h2>
-      <div class="yan-nav-grid">
-        <a class="yan-nav-card" href="./yan_health.html">
-          <h3 class="yan-nav-card-title">
-            <span class="yan-nav-icon"><i class="yan-icon yan_monitoring"></i></span>
-            健康检查
-          </h3>
-          <p class="yan-nav-card-desc">确认 8509 端口服务与 MySQL 数据库连接状态，验证接口统一响应格式。</p>
-          <div class="yan-nav-card-arrow">进入页面 →</div>
-        </a>
-      </div>
-    </nav>
-
-    <footer class="yan-home-foot">
-      统一阅览 Web 平台 · 第一阶段<br>
-      姓名：杨庆鸿 &nbsp;|&nbsp; 学号：24002120509 &nbsp;|&nbsp; 项目类别：电信研发运维文档平台
-    </footer>
+      <footer id="yan-statusbar" class="yan-statusbar"></footer>
+    </div>
   </div>
 
   <script src="./js/yan_theme.js"></script>
   <script src="./js/yan_request.js"></script>
+  <script src="./js/yan_shell.js"></script>
+  <script src="./js/yan_charts.js"></script>
   <script src="./js/yan_index.js"></script>
-  <script src="./js/yan_canvas.js"></script>
 </body>
 </html>

@@ -1,0 +1,151 @@
+<!--
+  姓名：杨庆鸿
+  学号：24002120509
+  时间：创建日期 2026-12-03，最后修改日期 2026-12-03
+  大模型：DeepSeek-V4.1-Flash
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>统一阅览 Web 平台 - 个人中心</title>
+  <link rel="stylesheet" href="./css/yan_theme.css">
+  <link rel="stylesheet" href="./css/yan_icon.css">
+  <link rel="stylesheet" href="./css/yan_shell.css">
+</head>
+<body class="yan-app-body" data-yan-module="profile">
+  <div id="yan-wallpaper" class="yan-wallpaper"></div>
+
+  <div class="yan-shell">
+    <aside id="yan-sidebar" class="yan-sidebar" aria-label="主导航"></aside>
+
+    <div class="yan-main">
+      <header id="yan-topbar" class="yan-topbar"></header>
+
+      <main class="yan-content">
+        <div class="yan-content-inner">
+          <div class="yan-page-head">
+            <div class="yan-page-head-main">
+              <h1><span class="yan-icon-circle is-lg"><i class="yan-icon yan_user"></i></span>个人中心</h1>
+              <p>查看账号资料、修改个人信息与密码；自定义背景按账号隔离保存在服务端。</p>
+            </div>
+            <div class="yan-page-head-actions">
+              <a class="yan-btn is-glass" href="./yan_settings.html">
+                <i class="yan-icon yan-icon-prefix yan_setting"></i>自定义背景
+              </a>
+            </div>
+          </div>
+
+          <div id="yan-profile-alert" class="yan-alert" role="alert"></div>
+
+          <section id="yan-profile-guest" class="yan-panel yan-glass" hidden>
+            <div class="yan-panel-head">
+              <h2><i class="yan-icon yan_user"></i>需要登录</h2>
+            </div>
+            <div class="yan-profile-guest">
+              <p>请先登录后再查看和修改个人资料。</p>
+              <a class="yan-btn" id="yan-profile-login-link" href="./yan_login.html?redirect=./yan_profile.html">前往登录</a>
+            </div>
+          </section>
+
+          <div id="yan-profile-content" hidden>
+            <section class="yan-panel yan-glass">
+              <div class="yan-panel-head">
+                <h2><i class="yan-icon yan_user"></i>账号信息</h2>
+                <div class="yan-panel-head-actions">
+                  <button id="yan-profile-logout" class="yan-btn is-danger" type="button">
+                    <i class="yan-icon yan-icon-prefix yan_logout"></i>退出登录
+                  </button>
+                </div>
+              </div>
+
+              <dl class="yan-kv" id="yan-profile-info">
+                <dt>账号</dt>
+                <dd id="yan-profile-username">-</dd>
+                <dt>姓名</dt>
+                <dd id="yan-profile-realname">-</dd>
+                <dt>角色</dt>
+                <dd id="yan-profile-role">-</dd>
+                <dt>部门</dt>
+                <dd id="yan-profile-dept">-</dd>
+                <dt>邮箱</dt>
+                <dd id="yan-profile-email">-</dd>
+                <dt>创建时间</dt>
+                <dd id="yan-profile-created">-</dd>
+              </dl>
+            </section>
+
+            <div class="yan-split-2">
+              <section class="yan-panel yan-glass">
+                <div class="yan-panel-head">
+                  <h2><i class="yan-icon yan_edit"></i>修改资料</h2>
+                  <div class="yan-panel-head-actions">
+                    <span class="yan-panel-note">账号与角色不可自行修改</span>
+                  </div>
+                </div>
+
+                <form id="yan-profile-form" class="yan-profile-form" novalidate>
+                  <label class="yan-setting-row">
+                    <span class="yan-setting-label">姓名</span>
+                    <input id="yan-profile-form-realname" class="yan-input" type="text" autocomplete="name" placeholder="请输入姓名">
+                  </label>
+                  <label class="yan-setting-row">
+                    <span class="yan-setting-label">部门</span>
+                    <input id="yan-profile-form-dept" class="yan-input" type="text" autocomplete="organization" placeholder="未分配部门">
+                  </label>
+                  <label class="yan-setting-row">
+                    <span class="yan-setting-label">邮箱</span>
+                    <input id="yan-profile-form-email" class="yan-input" type="email" autocomplete="email" placeholder="name@example.com">
+                  </label>
+                  <div class="yan-setting-row">
+                    <span class="yan-setting-label"></span>
+                    <button id="yan-profile-save" class="yan-btn" type="submit">
+                      <i class="yan-icon yan-icon-prefix yan_check"></i>保存资料
+                    </button>
+                  </div>
+                </form>
+              </section>
+
+              <section class="yan-panel yan-glass">
+                <div class="yan-panel-head">
+                  <h2><i class="yan-icon yan_setting"></i>修改密码</h2>
+                  <div class="yan-panel-head-actions">
+                    <span class="yan-panel-note">新密码不少于 8 位</span>
+                  </div>
+                </div>
+
+                <form id="yan-profile-password-form" class="yan-profile-form" novalidate>
+                  <label class="yan-setting-row">
+                    <span class="yan-setting-label">原密码</span>
+                    <input id="yan-profile-old-password" class="yan-input" type="password" autocomplete="current-password" placeholder="请输入原密码">
+                  </label>
+                  <label class="yan-setting-row">
+                    <span class="yan-setting-label">新密码</span>
+                    <input id="yan-profile-new-password" class="yan-input" type="password" autocomplete="new-password" placeholder="不少于 8 位">
+                  </label>
+                  <div class="yan-setting-row">
+                    <span class="yan-setting-label"></span>
+                    <button id="yan-profile-password-save" class="yan-btn" type="submit">
+                      <i class="yan-icon yan-icon-prefix yan_check"></i>更新密码
+                    </button>
+                  </div>
+                </form>
+              </section>
+            </div>
+          </div>
+
+          <p class="yan-foot-note">统一阅览 Web 平台 · 姓名：杨庆鸿 · 学号：24002120509</p>
+        </div>
+      </main>
+
+      <footer id="yan-statusbar" class="yan-statusbar"></footer>
+    </div>
+  </div>
+
+  <script src="./js/yan_theme.js"></script>
+  <script src="./js/yan_request.js"></script>
+  <script src="./js/yan_shell.js"></script>
+  <script src="./js/yan_profile.js"></script>
+</body>
+</html>

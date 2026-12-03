@@ -1,0 +1,100 @@
+<!--
+  姓名：杨庆鸿
+  学号：24002120509
+  时间：创建日期 2026-12-03，最后修改日期 2026-12-03
+  大模型：DeepSeek-V4.1-Flash
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>统一阅览 Web 平台 - 全局搜索</title>
+  <link rel="stylesheet" href="./css/yan_theme.css">
+  <link rel="stylesheet" href="./css/yan_icon.css">
+  <link rel="stylesheet" href="./css/yan_shell.css">
+</head>
+<body class="yan-app-body" data-yan-module="search">
+  <div id="yan-wallpaper" class="yan-wallpaper"></div>
+
+  <div class="yan-shell">
+    <aside id="yan-sidebar" class="yan-sidebar" aria-label="主导航"></aside>
+
+    <div class="yan-main">
+      <header id="yan-topbar" class="yan-topbar"></header>
+
+      <main class="yan-content">
+        <div class="yan-content-inner">
+          <div class="yan-page-head">
+            <div class="yan-page-head-main">
+              <h1><span class="yan-icon-circle is-lg is-accent"><i class="yan-icon yan_fenxiang"></i></span>全局搜索</h1>
+              <p>一次检索告警、故障、变更、知识与文档，结果按时间倒序排列。</p>
+            </div>
+            <div class="yan-page-head-actions">
+              <span class="yan-chip"><i class="yan-icon is-sm yan-icon-prefix yan_monitoring"></i>跨实体聚合</span>
+            </div>
+          </div>
+
+          <section class="yan-panel yan-glass">
+            <div class="yan-panel-head">
+              <h2><i class="yan-icon yan_fenxiang"></i>关键词检索</h2>
+              <div class="yan-panel-head-actions">
+                <span class="yan-panel-note">支持标题、编号、来源、标签等字段</span>
+              </div>
+            </div>
+
+            <div class="yan-filter-bar">
+              <label class="yan-filter-field">
+                <span class="yan-filter-label">关键词</span>
+                <input id="yan-search-keyword" class="yan-input is-search" type="search" placeholder="输入关键词后回车或点击搜索">
+              </label>
+              <button id="yan-search-btn" class="yan-btn is-tinted" type="button">
+                <i class="yan-icon yan-icon-prefix yan_fenxiang"></i>搜索
+              </button>
+              <button id="yan-search-reset-btn" class="yan-btn is-glass" type="button">
+                <i class="yan-icon yan-icon-prefix yan_refresh"></i>清空
+              </button>
+            </div>
+
+            <div id="yan-search-alert" class="yan-alert"></div>
+          </section>
+
+          <section class="yan-panel yan-glass">
+            <div class="yan-panel-head">
+              <h2><i class="yan-icon yan_file-text"></i>搜索结果</h2>
+              <div class="yan-panel-head-actions">
+                <span class="yan-panel-note" id="yan-search-summary">输入关键词开始搜索</span>
+              </div>
+            </div>
+
+            <div id="yan-search-results" class="yan-feed">
+              <div class="yan-empty-box">输入关键词后展示跨实体搜索结果</div>
+            </div>
+
+            <div class="yan-pager">
+              <span id="yan-search-total-text">共 0 条</span>
+              <span class="yan-pager-spacer"></span>
+              <button id="yan-search-prev" class="yan-icon-btn" type="button" aria-label="上一页">
+                <i class="yan-icon is-page-prev yan_pagination"></i>
+              </button>
+              <span id="yan-search-page-text">第 1 / 1 页</span>
+              <button id="yan-search-next" class="yan-icon-btn" type="button" aria-label="下一页">
+                <i class="yan-icon is-page-next yan_pagination"></i>
+              </button>
+            </div>
+          </section>
+
+          <p class="yan-foot-note">统一阅览 Web 平台 · 姓名：杨庆鸿 · 学号：24002120509</p>
+        </div>
+      </main>
+
+      <footer id="yan-statusbar" class="yan-statusbar"></footer>
+    </div>
+  </div>
+
+  <script src="./js/yan_theme.js"></script>
+  <script src="./js/yan_request.js"></script>
+  <script src="./js/yan_shell.js"></script>
+  <script src="./js/yan_search.js"></script>
+</body>
+</html>

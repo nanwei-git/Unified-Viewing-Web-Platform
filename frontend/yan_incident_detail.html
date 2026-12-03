@@ -1,0 +1,109 @@
+<!--
+  姓名：杨庆鸿
+  学号：24002120509
+  时间：创建日期 2026-11-30，最后修改日期 2026-11-30
+  大模型：Space Bunny
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>统一阅览 Web 平台 - 故障诊断详情</title>
+  <link rel="stylesheet" href="./css/yan_theme.css">
+  <link rel="stylesheet" href="./css/yan_icon.css">
+  <link rel="stylesheet" href="./css/yan_shell.css">
+</head>
+<body class="yan-app-body" data-yan-module="incident">
+  <div id="yan-wallpaper" class="yan-wallpaper"></div>
+
+  <div class="yan-shell">
+    <aside id="yan-sidebar" class="yan-sidebar" aria-label="主导航"></aside>
+
+    <div class="yan-main">
+      <header id="yan-topbar" class="yan-topbar"></header>
+
+      <main class="yan-content">
+        <div class="yan-content-inner">
+          <a class="yan-back-link" href="./yan_incident_list.html">
+            <i class="yan-icon is-back yan_arrowup"></i>返回故障事件
+          </a>
+
+          <div id="yan-detail-alert" class="yan-alert"></div>
+
+          <section class="yan-panel yan-glass">
+            <div class="yan-detail-hero">
+              <div class="yan-detail-hero-main">
+                <div class="yan-detail-title" id="yan-detail-title">加载中...</div>
+                <div class="yan-detail-sub">
+                  <span id="yan-detail-severity"></span>
+                  <span id="yan-detail-status"></span>
+                  <span class="yan-detail-code" id="yan-detail-code"></span>
+                </div>
+              </div>
+              <div class="yan-page-head-actions">
+                <a class="yan-btn is-glass" id="yan-open-alerts" href="./yan_alert_list.html">
+                  <i class="yan-icon yan-icon-prefix yan_alert"></i>查看关联告警
+                </a>
+              </div>
+            </div>
+
+            <dl class="yan-kv" id="yan-detail-kv" style="margin-top: 16px;"></dl>
+
+            <div class="yan-evidence-box" style="margin-top: 16px;">
+              <div class="yan-section-title"><i class="yan-icon yan_bx-brain"></i>根因摘要</div>
+              <div class="yan-article" id="yan-root-cause">暂无根因摘要，等待诊断会话或人工补充。</div>
+            </div>
+          </section>
+
+          <section class="yan-panel yan-glass">
+            <div class="yan-panel-head">
+              <h2><i class="yan-icon yan_chat"></i>诊断会话</h2>
+              <div class="yan-panel-head-actions">
+                <span class="yan-panel-note">仅展示已有关联会话，发起诊断在会话记录页后续版本提供</span>
+                <span class="yan-chip" id="yan-session-count">0 个会话</span>
+              </div>
+            </div>
+            <div id="yan-session-list"></div>
+          </section>
+
+          <div class="yan-split-2">
+            <section class="yan-panel yan-glass">
+              <div class="yan-panel-head">
+                <h2><i class="yan-icon yan_alert"></i>关联告警</h2>
+              </div>
+              <div id="yan-related-alerts"></div>
+            </section>
+
+            <section class="yan-panel yan-glass">
+              <div class="yan-panel-head">
+                <h2><i class="yan-icon yan_a-nav_Self-developedworkflow"></i>关联变更</h2>
+              </div>
+              <div id="yan-related-changes"></div>
+            </section>
+          </div>
+
+          <section class="yan-panel yan-glass">
+            <div class="yan-panel-head">
+              <h2><i class="yan-icon yan_knowledge"></i>关联知识条目</h2>
+              <div class="yan-panel-head-actions">
+                <span class="yan-panel-note">处置手册与历史复盘</span>
+              </div>
+            </div>
+            <div id="yan-related-knowledge"></div>
+          </section>
+
+          <p class="yan-foot-note">统一阅览 Web 平台 · 姓名：杨庆鸿 · 学号：24002120509</p>
+        </div>
+      </main>
+
+      <footer id="yan-statusbar" class="yan-statusbar"></footer>
+    </div>
+  </div>
+
+  <script src="./js/yan_theme.js"></script>
+  <script src="./js/yan_request.js"></script>
+  <script src="./js/yan_shell.js"></script>
+  <script src="./js/yan_incident_detail.js"></script>
+</body>
+</html>

@@ -1,0 +1,159 @@
+<!--
+  姓名：杨庆鸿
+  学号：24002120509
+  时间：创建日期 2026-11-30，最后修改日期 2026-11-30
+  大模型：Space Bunny
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>统一阅览 Web 平台 - 系统设置</title>
+  <link rel="stylesheet" href="./css/yan_theme.css">
+  <link rel="stylesheet" href="./css/yan_icon.css">
+  <link rel="stylesheet" href="./css/yan_shell.css">
+</head>
+<body class="yan-app-body" data-yan-module="settings">
+  <div id="yan-wallpaper" class="yan-wallpaper"></div>
+
+  <div class="yan-shell">
+    <aside id="yan-sidebar" class="yan-sidebar" aria-label="主导航"></aside>
+
+    <div class="yan-main">
+      <header id="yan-topbar" class="yan-topbar"></header>
+
+      <main class="yan-content">
+        <div class="yan-content-inner">
+          <div class="yan-page-head">
+            <div class="yan-page-head-main">
+              <h1><span class="yan-icon-circle is-lg"><i class="yan-icon yan_setting"></i></span>系统设置</h1>
+              <p>第一版只做只读平台信息与浏览器本地偏好，不写入系统级配置；数据库连接状态为只读检查结果。</p>
+            </div>
+            <div class="yan-page-head-actions">
+              <span class="yan-chip"><i class="yan-icon is-sm yan-icon-prefix yan_check"></i>第一阶段只读配置</span>
+            </div>
+          </div>
+
+          <div id="yan-settings-alert" class="yan-alert"></div>
+
+          <section class="yan-panel yan-glass">
+            <div class="yan-panel-head">
+              <h2><i class="yan-icon yan_setting"></i>平台参数</h2>
+              <div class="yan-panel-head-actions">
+                <span class="yan-panel-note">平台名称与端口由服务端配置，页面只读展示</span>
+              </div>
+            </div>
+
+            <div class="yan-setting-row">
+              <span class="yan-setting-label">平台名称</span>
+              <span class="yan-setting-value" id="yan-platform-name">加载中...</span>
+            </div>
+
+            <div class="yan-setting-row">
+              <span class="yan-setting-label">平台说明</span>
+              <span class="yan-setting-value" id="yan-platform-subtitle">加载中...</span>
+            </div>
+
+            <div class="yan-setting-row">
+              <span class="yan-setting-label">版本 / 端口</span>
+              <span class="yan-setting-value" id="yan-platform-version">-</span>
+            </div>
+
+            <div class="yan-setting-row">
+              <span class="yan-setting-label">数据刷新间隔</span>
+              <select id="yan-refresh-interval" class="yan-select" aria-label="数据刷新间隔">
+                <option value="15">15 秒</option>
+                <option value="30">30 秒</option>
+                <option value="60">60 秒</option>
+                <option value="120">120 秒</option>
+                <option value="300">300 秒</option>
+              </select>
+              <span class="yan-setting-hint">控制底部数据库状态与顶栏告警角标的轮询频率</span>
+            </div>
+
+            <div class="yan-setting-row">
+              <span class="yan-setting-label">默认时间范围</span>
+              <select id="yan-default-range" class="yan-select" aria-label="默认时间范围">
+                <option value="all">全部时间</option>
+                <option value="1h">近 1 小时</option>
+                <option value="24h">近 24 小时</option>
+                <option value="7d">近 7 天</option>
+              </select>
+              <span class="yan-setting-hint">作为列表页顶栏时间筛选的初始值</span>
+            </div>
+
+            <div class="yan-setting-row">
+              <span class="yan-setting-label">数据库连接</span>
+              <span class="yan-statusbar-item" id="yan-db-state">
+                <span class="yan-status-dot"></span>检查中...
+              </span>
+              <span class="yan-setting-hint">只读状态，来自 /api/settings</span>
+            </div>
+
+            <div class="yan-setting-row">
+              <span class="yan-setting-label"></span>
+              <button id="yan-save-settings" class="yan-btn" type="button">
+                <i class="yan-icon yan-icon-prefix yan_check"></i>保存本地偏好
+              </button>
+              <span class="yan-setting-hint">仅保存到当前浏览器，不影响其他用户</span>
+            </div>
+          </section>
+
+          <section class="yan-panel yan-glass">
+            <div class="yan-panel-head">
+              <h2><i class="yan-icon yan_user"></i>个性化设置</h2>
+              <div class="yan-panel-head-actions">
+                <span class="yan-panel-note">背景图按用户隔离存储在服务端</span>
+              </div>
+            </div>
+
+            <div class="yan-setting-row">
+              <span class="yan-setting-label">当前用户</span>
+              <select id="yan-user-select" class="yan-select" aria-label="选择当前用户"></select>
+              <span class="yan-current-user">
+                <span class="yan-status-dot is-active" id="yan-user-dot"></span>
+                <span id="yan-current-user-name">未选择</span>
+              </span>
+              <span class="yan-setting-hint">第一阶段通过 X-Yan-User-Id 请求头识别身份</span>
+            </div>
+
+            <div class="yan-setting-row">
+              <span class="yan-setting-label">背景图片</span>
+              <div class="yan-bg-preview">
+                <img id="yan-bg-thumb" class="yan-bg-thumb" alt="自定义背景预览">
+                <span id="yan-bg-empty" class="yan-bg-empty">尚未上传自定义背景</span>
+                <span id="yan-bg-origin" class="yan-bg-empty"></span>
+              </div>
+            </div>
+
+            <div class="yan-setting-row">
+              <span class="yan-setting-label">上传背景</span>
+              <label class="yan-file-picker" for="yan-bg-file">选择图片</label>
+              <input id="yan-bg-file" class="yan-file-input" type="file" accept="image/png,image/jpeg,image/webp,image/gif">
+              <button id="yan-bg-remove" class="yan-btn is-danger" type="button">
+                <i class="yan-icon yan-icon-prefix yan_delete"></i>移除背景
+              </button>
+              <span class="yan-setting-hint">支持 JPG / PNG / WEBP / GIF，单文件不超过 8MB</span>
+            </div>
+
+            <div id="yan-bg-alert" class="yan-alert"></div>
+          </section>
+
+          <p class="yan-foot-note">
+            统一阅览 Web 平台 · 姓名：杨庆鸿 · 学号：24002120509<br>
+            数据刷新间隔与默认时间范围仅保存在当前浏览器的 localStorage。
+          </p>
+        </div>
+      </main>
+
+      <footer id="yan-statusbar" class="yan-statusbar"></footer>
+    </div>
+  </div>
+
+  <script src="./js/yan_theme.js"></script>
+  <script src="./js/yan_request.js"></script>
+  <script src="./js/yan_shell.js"></script>
+  <script src="./js/yan_settings.js"></script>
+</body>
+</html>

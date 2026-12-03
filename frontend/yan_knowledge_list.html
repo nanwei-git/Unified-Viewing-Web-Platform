@@ -1,0 +1,120 @@
+<!--
+  姓名：杨庆鸿
+  学号：24002120509
+  时间：创建日期 2026-11-30，最后修改日期 2026-11-30
+  大模型：Space Bunny
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>统一阅览 Web 平台 - 知识库</title>
+  <link rel="stylesheet" href="./css/yan_theme.css">
+  <link rel="stylesheet" href="./css/yan_icon.css">
+  <link rel="stylesheet" href="./css/yan_shell.css">
+</head>
+<body class="yan-app-body" data-yan-module="knowledge">
+  <div id="yan-wallpaper" class="yan-wallpaper"></div>
+
+  <div class="yan-shell">
+    <aside id="yan-sidebar" class="yan-sidebar" aria-label="主导航"></aside>
+
+    <div class="yan-main">
+      <header id="yan-topbar" class="yan-topbar"></header>
+
+      <main class="yan-content">
+        <div class="yan-content-inner">
+          <div class="yan-page-head">
+            <div class="yan-page-head-main">
+              <h1><span class="yan-icon-circle is-lg is-accent"><i class="yan-icon yan_knowledge"></i></span>知识库</h1>
+              <p>沉淀 Runbook、历史故障复盘与变更规范，为诊断会话与人工处置提供可复用依据。</p>
+            </div>
+            <div class="yan-page-head-actions">
+              <span class="yan-chip"><i class="yan-icon is-sm yan-icon-prefix yan_filter"></i>标题与标签检索</span>
+            </div>
+          </div>
+
+          <div id="yan-list-alert" class="yan-alert"></div>
+
+          <section class="yan-panel yan-glass">
+            <div class="yan-panel-head">
+              <h2><i class="yan-icon yan_filter"></i>检索条件</h2>
+              <div class="yan-panel-head-actions">
+                <span class="yan-panel-note">第一版只做标题与标签的模糊匹配</span>
+              </div>
+            </div>
+
+            <div class="yan-filter-bar">
+              <label class="yan-filter-field">
+                <span class="yan-filter-label"><i class="yan-icon is-sm yan-icon-prefix yan_fenxiang"></i>关键字</span>
+                <input id="yan-filter-keyword" class="yan-input is-search" type="search" placeholder="标题 / 标签">
+              </label>
+
+              <label class="yan-filter-field">
+                <span class="yan-filter-label">分类</span>
+                <select id="yan-filter-category" class="yan-select" aria-label="知识分类">
+                  <option value="">全部分类</option>
+                  <option value="runbook">处置手册</option>
+                  <option value="incident_postmortem">故障复盘</option>
+                  <option value="change_policy">变更规范</option>
+                </select>
+              </label>
+
+              <label class="yan-filter-field">
+                <span class="yan-filter-label">状态</span>
+                <select id="yan-filter-status" class="yan-select" aria-label="知识状态">
+                  <option value="">全部状态</option>
+                  <option value="published">已发布</option>
+                  <option value="draft">草稿</option>
+                </select>
+              </label>
+
+              <button id="yan-search-btn" class="yan-btn" type="button">
+                <i class="yan-icon yan-icon-prefix yan_fenxiang"></i>检索
+              </button>
+              <button id="yan-reset-btn" class="yan-btn is-glass" type="button">
+                <i class="yan-icon yan-icon-prefix yan_refresh"></i>重置
+              </button>
+            </div>
+          </section>
+
+          <section class="yan-panel yan-glass">
+            <div class="yan-panel-head">
+              <h2><i class="yan-icon yan_knowledge"></i>知识条目</h2>
+              <div class="yan-panel-head-actions">
+                <span class="yan-panel-note" id="yan-list-summary">共 0 条</span>
+              </div>
+            </div>
+
+            <div id="yan-knowledge-grid" class="yan-knowledge-grid">
+              <div class="yan-skeleton yan-skeleton-row" style="grid-column: 1 / -1;"></div>
+            </div>
+
+            <div class="yan-pager">
+              <span id="yan-total-text">共 0 条</span>
+              <span class="yan-pager-spacer"></span>
+              <button id="yan-prev-btn" class="yan-icon-btn" type="button" aria-label="上一页">
+                <i class="yan-icon is-page-prev yan_pagination"></i>
+              </button>
+              <span id="yan-page-text">第 1 / 1 页</span>
+              <button id="yan-next-btn" class="yan-icon-btn" type="button" aria-label="下一页">
+                <i class="yan-icon is-page-next yan_pagination"></i>
+              </button>
+            </div>
+          </section>
+
+          <p class="yan-foot-note">统一阅览 Web 平台 · 姓名：杨庆鸿 · 学号：24002120509</p>
+        </div>
+      </main>
+
+      <footer id="yan-statusbar" class="yan-statusbar"></footer>
+    </div>
+  </div>
+
+  <script src="./js/yan_theme.js"></script>
+  <script src="./js/yan_request.js"></script>
+  <script src="./js/yan_shell.js"></script>
+  <script src="./js/yan_knowledge_list.js"></script>
+</body>
+</html>
