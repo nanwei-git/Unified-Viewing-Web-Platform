@@ -1,11 +1,12 @@
 /*
  * 姓名：杨庆鸿
  * 学号：24002120509
- * 时间：创建日期 2026-11-30，最后修改日期 2026-11-30
- * 大模型：Space Bunny
+ * 时间：创建日期 2026-11-30，最后修改日期 2026-12-03
+ * 大模型：DeepSeek-V4.1-Flash
  */
 
 // 环境变量校验：必需变量缺失时立即退出，避免运行期连接失败
+// LLM_API_KEY / LLM_BASE_URL / LLM_MODEL / LLM_TIMEOUT_MS 为可选配置，缺失时不影响启动
 const yan_required_env_keys = ['DB_USER', 'DB_PASSWORD', 'DB_HOST', 'DB_NAME'];
 
 const yan_load_env = () => {

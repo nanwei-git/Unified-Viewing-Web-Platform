@@ -1,8 +1,8 @@
 /*
  * 姓名：杨庆鸿
  * 学号：24002120509
- * 时间：创建日期 2026-11-30，最后修改日期 2026-11-30
- * 大模型：Space Bunny
+ * 时间：创建日期 2026-11-30，最后修改日期 2026-12-03
+ * 大模型：DeepSeek-V4.1-Flash
  */
 
 // 应用装配：Express + RESTful + MVC
@@ -14,6 +14,12 @@ const { yan_router } = require('./routes/yan_index');
 const { yan_document_router } = require('./routes/yan_document');
 const { yan_background_router } = require('./routes/yan_background');
 const { yan_user_router } = require('./routes/yan_user');
+const { yan_auth_router } = require('./routes/yan_auth');
+const { yan_admin_router } = require('./routes/yan_admin');
+const { yan_stats_router } = require('./routes/yan_stats');
+const { yan_correlation_router } = require('./routes/yan_correlation');
+const { yan_ai_router } = require('./routes/yan_ai');
+const { yan_ops_router } = require('./routes/yan_ops');
 const { yan_user_context } = require('./middlewares/yan_user_context');
 const { yan_error_handler } = require('./middlewares/yan_error_handler');
 
@@ -37,10 +43,16 @@ yan_app.use('/uploads', express.static(yan_uploads_dir));
 yan_app.use('/api', yan_user_context);
 
 // 业务接口统一前缀 /api/
+yan_app.use('/api', yan_auth_router);
+yan_app.use('/api', yan_admin_router);
+yan_app.use('/api', yan_stats_router);
+yan_app.use('/api', yan_correlation_router);
+yan_app.use('/api', yan_ai_router);
 yan_app.use('/api', yan_router);
 yan_app.use('/api', yan_document_router);
 yan_app.use('/api', yan_background_router);
 yan_app.use('/api', yan_user_router);
+yan_app.use('/api', yan_ops_router);
 
 // 404 兜底：保持统一 JSON 响应格式
 yan_app.use((yan_req, yan_res) => {

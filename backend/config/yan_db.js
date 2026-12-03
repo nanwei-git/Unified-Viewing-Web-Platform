@@ -1,7 +1,7 @@
 /*
  * 姓名：杨庆鸿
  * 学号：24002120509
- * 时间：创建日期 2026-11-30，最后修改日期 2026-11-30
+ * 时间：创建日期 2026-11-30，最后修改日期 2026-12-03
  * 大模型：Space Bunny
  */
 
@@ -18,7 +18,9 @@ const yan_pool = yan_mysql.createPool({
   queueLimit: 0,
   charset: 'utf8mb4',
   timezone: '+08:00',
-  enableKeepAlive: true
+  enableKeepAlive: true,
+  // 本地开发使用 caching_sha2_password 时需要；生产环境请改用 TLS 连接
+  allowPublicKeyRetrieval: true
 });
 
 // 执行参数化查询：禁止拼接 SQL
