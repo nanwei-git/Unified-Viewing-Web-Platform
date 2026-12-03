@@ -52,4 +52,21 @@ const yan_require_auth = async (yan_req, yan_res, yan_next) => {
   }
 };
 
-module.exports = { yan_require_auth };
+// 后台管理鉴权：必须先通过 yan_require_auth，再校验角色为管理员
+const yan_require_admin = (yan_req, yan_res, yan_next) => {
+  if (!yan_req.yan_current_user) {
+    return yan_unauthorized(yan_res);
+  }
+
+  if (yan_req.yan_current_user.yan_role !== 'yan_admin') {
+    return yan_res.status(403).json({
+      code: 403,
+      msg: '无权访问后台管理',
+      data: null
+    });
+  }
+
+  return yan_next();
+};
+
+module.exports = { yan_require_auth, yan_require_admin };

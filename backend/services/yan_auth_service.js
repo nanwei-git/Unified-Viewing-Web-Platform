@@ -27,9 +27,6 @@ const yan_scrypt_prefix = 'scrypt';
 const yan_scrypt_key_length = 64;
 const yan_scrypt_salt_length = 16;
 
-// 允许的角色白名单
-const yan_role_whitelist = ['yan_admin', 'yan_maintain', 'yan_develop', 'yan_test', 'yan_viewer'];
-
 // 令牌有效期：7 天
 const yan_token_ttl_ms = 7 * 24 * 60 * 60 * 1000;
 
@@ -112,11 +109,12 @@ const yan_sanitize_user = (yan_row) => {
 };
 
 // 注册：校验字段后写入用户，重名抛 YAN_USER_EXISTS
+// 注册角色固定为普通阅览者，忽略请求传入的 role，避免越权注册管理员
 const yan_register = async (yan_payload = {}) => {
   const yan_username = yan_normalize_string(yan_payload.username);
   const yan_real_name = yan_normalize_string(yan_payload.realName);
   const yan_password = typeof yan_payload.password === 'string' ? yan_payload.password : '';
-  const yan_role = yan_normalize_string(yan_payload.role) || 'yan_viewer';
+  const yan_role = 'yan_viewer';
   const yan_dept_name = yan_normalize_string(yan_payload.deptName) || null;
   const yan_email = yan_normalize_string(yan_payload.email) || null;
 
@@ -130,10 +128,6 @@ const yan_register = async (yan_payload = {}) => {
 
   if (yan_password.length < 8) {
     throw yan_create_error('YAN_INVALID_INPUT', '密码长度不少于 8 位');
-  }
-
-  if (!yan_role_whitelist.includes(yan_role)) {
-    throw yan_create_error('YAN_INVALID_INPUT', '角色不在允许范围内');
   }
 
   if (yan_dept_name && yan_dept_name.length > 64) {

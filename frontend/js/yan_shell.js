@@ -331,8 +331,11 @@ const yan_render_sidebar = () => {
           ? `<span class="yan-nav-badge" data-badge="${yan_item.badge}" hidden></span>`
           : '';
 
+        // 后台管理默认隐藏，登录并确认为管理员后再显示，避免权限项闪烁
+        const yan_hidden_attr = yan_item.key === 'admin' ? ' hidden' : '';
+
         return `
-          <a class="yan-nav-item${yan_is_active ? ' is-active' : ''}" href="${yan_item.href}"${yan_is_active ? ' aria-current="page"' : ''}>
+          <a class="yan-nav-item${yan_is_active ? ' is-active' : ''}" href="${yan_item.href}" data-nav-key="${yan_item.key}"${yan_hidden_attr}${yan_is_active ? ' aria-current="page"' : ''}>
             <span class="yan-nav-icon"><i class="yan-icon ${yan_item.icon}"></i></span>
             <span class="yan-nav-label">${yan_item.label}</span>
             ${yan_badge_html}
@@ -357,11 +360,11 @@ const yan_render_sidebar = () => {
     </a>
     <nav aria-label="侧边导航">${yan_groups_html}</nav>
     <div class="yan-sidebar-foot">
-      <a class="yan-sidebar-user" href="./yan_settings.html" id="yan-sidebar-user">
+      <a class="yan-sidebar-user" href="./yan_login.html" id="yan-sidebar-user" title="前往登录">
         <span class="yan-avatar"><i class="yan-icon yan_user"></i></span>
         <span class="yan-sidebar-user-text">
-          <span class="yan-sidebar-user-name" id="yan-sidebar-user-name">未识别用户</span>
-          <span class="yan-sidebar-user-role" id="yan-sidebar-user-role">第一阶段免密身份</span>
+          <span class="yan-sidebar-user-name" id="yan-sidebar-user-name">未登录</span>
+          <span class="yan-sidebar-user-role" id="yan-sidebar-user-role">未登录</span>
         </span>
       </a>
     </div>`;
@@ -453,6 +456,20 @@ const yan_role_map = {
   yan_viewer: '只读查阅'
 };
 
+// 按当前角色控制导航可见性：后台管理仅管理员可见，登录入口仅未登录可见
+const yan_shell_apply_nav_role = (yan_role) => {
+  const yan_is_admin = yan_role === 'yan_admin';
+  const yan_is_authenticated = Boolean(yan_role);
+
+  document.querySelectorAll('[data-nav-key="admin"]').forEach((yan_item) => {
+    yan_item.hidden = !yan_is_admin;
+  });
+
+  document.querySelectorAll('[data-nav-key="login"]').forEach((yan_item) => {
+    yan_item.hidden = yan_is_authenticated;
+  });
+};
+
 const yan_shell_render_user = (yan_user) => {
   if (!yan_user) {
     return;
@@ -461,6 +478,7 @@ const yan_shell_render_user = (yan_user) => {
   const yan_topbar_name = document.getElementById('yan-topbar-user-name');
   const yan_sidebar_name = document.getElementById('yan-sidebar-user-name');
   const yan_sidebar_role = document.getElementById('yan-sidebar-user-role');
+  const yan_sidebar_user = document.getElementById('yan-sidebar-user');
 
   if (yan_topbar_name) {
     yan_topbar_name.textContent = yan_user.realName || yan_user.username || '未知用户';
@@ -473,43 +491,70 @@ const yan_shell_render_user = (yan_user) => {
   if (yan_sidebar_role) {
     yan_sidebar_role.textContent = yan_role_map[yan_user.role] || yan_user.deptName || '运维成员';
   }
+
+  if (yan_sidebar_user) {
+    yan_sidebar_user.href = './yan_profile.html';
+    yan_sidebar_user.title = '前往个人中心';
+  }
+
+  yan_shell_apply_nav_role(yan_user.role);
+};
+
+// 未登录状态：明示未登录并提供登录入口，不再用用户列表首项冒充身份
+const yan_shell_render_anonymous = () => {
+  const yan_topbar_name = document.getElementById('yan-topbar-user-name');
+  const yan_sidebar_name = document.getElementById('yan-sidebar-user-name');
+  const yan_sidebar_role = document.getElementById('yan-sidebar-user-role');
+  const yan_sidebar_user = document.getElementById('yan-sidebar-user');
+
+  if (yan_topbar_name) {
+    yan_topbar_name.textContent = '未登录';
+  }
+
+  if (yan_sidebar_name) {
+    yan_sidebar_name.textContent = '未登录';
+  }
+
+  if (yan_sidebar_role) {
+    yan_sidebar_role.textContent = '未登录';
+  }
+
+  if (yan_sidebar_user) {
+    yan_sidebar_user.href = './yan_login.html';
+    yan_sidebar_user.title = '前往登录';
+  }
+
+  yan_shell_apply_nav_role(null);
 };
 
 const yan_shell_load_user = async () => {
-  // 已登录优先按令牌获取个人资料
-  if (typeof yan_is_logged_in === 'function' && yan_is_logged_in()) {
-    const yan_profile = await yan_request('/api/auth/profile');
-
-    if (yan_profile.code === 0 && yan_profile.data) {
-      if (yan_profile.data.id) {
-        yan_store_user_id(yan_profile.data.id);
-      }
-
-      yan_shell_render_user(yan_profile.data);
-      return;
-    }
-
-    // 令牌失效时清除本地令牌，回退演示身份，保持页面可用
-    if (yan_profile.httpStatus === 401) {
-      yan_clear_auth_token();
-    }
-  }
-
-  const yan_result = await yan_request('/api/users');
-
-  if (yan_result.code !== 0 || !Array.isArray(yan_result.data) || yan_result.data.length === 0) {
+  // 无令牌即未登录，直接渲染匿名状态，不请求 /api/users 兜底
+  if (typeof yan_is_logged_in !== 'function' || !yan_is_logged_in()) {
+    yan_shell_render_anonymous();
     return;
   }
 
-  const yan_stored_id = yan_get_stored_user_id();
-  let yan_user = yan_result.data.find((yan_item) => yan_item.id === yan_stored_id);
+  const yan_profile = await yan_request('/api/auth/profile');
 
-  if (!yan_user) {
-    yan_user = yan_result.data[0];
-    yan_store_user_id(yan_user.id);
+  if (yan_profile.code === 0 && yan_profile.data) {
+    if (yan_profile.data.id) {
+      yan_store_user_id(yan_profile.data.id);
+    }
+
+    yan_shell_render_user(yan_profile.data);
+    return;
   }
 
-  yan_shell_render_user(yan_user);
+  if (yan_profile.httpStatus === 401 || yan_profile.code === 401) {
+    // 令牌失效：清除本地令牌，回到未登录状态
+    yan_clear_auth_token();
+    console.error('[身份加载失败] 登录状态已失效，请重新登录');
+    yan_shell_render_anonymous();
+    return;
+  }
+
+  console.error('[身份加载失败]', yan_profile.msg);
+  yan_shell_render_anonymous();
 };
 
 const yan_shell_load_nav_summary = async () => {

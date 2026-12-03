@@ -295,6 +295,20 @@ const yan_render_ai_summary = (yan_data) => {
     ${yan_foot}`;
 };
 
+// 匿名访问 AI 简报接口会被拒绝，此处统一判断 401
+const yan_ai_is_unauthorized = (yan_result) => {
+  return yan_result.httpStatus === 401 || yan_result.code === 401;
+};
+
+// 登录提示：带上当前页地址，登录后可回到本告警详情
+const yan_ai_login_prompt_html = (yan_alert_id) => {
+  const yan_redirect = encodeURIComponent(`yan_alert_detail.html?id=${yan_alert_id}`);
+
+  return `<div class="yan-alert is-info is-show">登录后可查看与生成诊断简报
+      <a class="yan-link-action" href="./yan_login.html?redirect=${yan_redirect}">前往登录</a>
+    </div>`;
+};
+
 const yan_load_ai_summary = async (yan_alert_id) => {
   const yan_target = document.getElementById('yan-ai-summary');
 
@@ -303,6 +317,12 @@ const yan_load_ai_summary = async (yan_alert_id) => {
   }
 
   const yan_result = await yan_request(`/api/alerts/${yan_alert_id}/ai-summary`);
+
+  if (yan_ai_is_unauthorized(yan_result)) {
+    console.error('[智能诊断简报加载失败] 未登录');
+    yan_target.innerHTML = yan_ai_login_prompt_html(yan_alert_id);
+    return;
+  }
 
   if (yan_result.code !== 0) {
     console.error('[智能诊断简报加载失败]', yan_result.msg);
@@ -328,6 +348,12 @@ const yan_generate_ai_summary = async (yan_alert_id, yan_refresh) => {
     return;
   }
 
+  // 未登录直接提示，不发起必然 401 的请求
+  if (typeof yan_is_logged_in !== 'function' || !yan_is_logged_in()) {
+    yan_target.innerHTML = yan_ai_login_prompt_html(yan_alert_id);
+    return;
+  }
+
   yan_alert_ai_loading = true;
 
   if (yan_button) {
@@ -345,6 +371,12 @@ const yan_generate_ai_summary = async (yan_alert_id, yan_refresh) => {
 
   if (yan_button) {
     yan_button.disabled = false;
+  }
+
+  if (yan_ai_is_unauthorized(yan_result)) {
+    console.error('[智能诊断简报生成失败] 未登录');
+    yan_target.innerHTML = yan_ai_login_prompt_html(yan_alert_id);
+    return;
   }
 
   if (yan_result.httpStatus === 503 || yan_result.code === 503) {

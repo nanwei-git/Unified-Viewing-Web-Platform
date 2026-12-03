@@ -25,8 +25,40 @@ const { yan_error_handler } = require('./middlewares/yan_error_handler');
 
 const yan_app = express();
 
-// 开发环境允许所有 Origin 访问；引入登录凭据后需改为 Origin 白名单，且改用 Authorization 头
-yan_app.use(cors());
+// 跨域白名单：启用 Authorization 凭据后禁止使用通配符 *，生产环境改为实际域名
+// 在 origin 回调内部读取 process.env.CORS_ORIGINS，规避 dotenv 加载顺序问题
+const yan_cors_default_origins = ['http://localhost:8509', 'http://127.0.0.1:8509'];
+
+const yan_resolve_cors_origins = () => {
+  const yan_raw = process.env.CORS_ORIGINS;
+
+  if (typeof yan_raw === 'string' && yan_raw.trim() !== '') {
+    return yan_raw
+      .split(',')
+      .map((yan_item) => yan_item.trim())
+      .filter((yan_item) => yan_item !== '');
+  }
+
+  return yan_cors_default_origins;
+};
+
+yan_app.use(
+  cors({
+    origin: (yan_origin, yan_callback) => {
+      // 无 Origin（curl、服务端调用）直接放行
+      if (!yan_origin) {
+        return yan_callback(null, true);
+      }
+
+      // 未命中白名单不抛错，仅不返回跨域头
+      if (!yan_resolve_cors_origins().includes(yan_origin)) {
+        return yan_callback(null, false);
+      }
+
+      return yan_callback(null, true);
+    }
+  })
+);
 
 yan_app.use(express.json({ limit: '1mb' }));
 yan_app.use(express.urlencoded({ extended: true }));
