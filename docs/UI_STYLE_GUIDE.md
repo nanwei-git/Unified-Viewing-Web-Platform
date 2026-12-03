@@ -1,3 +1,10 @@
+<!--
+  姓名：杨庆鸿
+  学号：24002120509
+  时间：创建日期 2026-11-30，最后修改日期 2026-12-03
+  大模型：DeepSeek-V4.1-Flash
+-->
+
 # 界面风格规范 · Apple Liquid Glass（暗色）
 
 > 适用范围：`E:\webwork\vibe`（Three.js 手势粒子 + 控制台）与 `E:\webwork\web_work`（课堂作业索引站）；本项目 `统一阅览 Web 平台`（原生 HTML/CSS/JS + Express）同样适用，落地方式见 `frontend/css/yan_theme.css` 与 `AGENTS.md` 第 9 节。

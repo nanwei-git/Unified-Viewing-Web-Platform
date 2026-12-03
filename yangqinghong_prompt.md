@@ -1,8 +1,8 @@
 <!--
 姓名：杨庆鸿
 学号：24002120509
-时间：创建日期 2026-11-30，最后修改日期 2026-11-30
-大模型：Space Bunny
+时间：创建日期 2026-11-30，最后修改日期 2026-12-03
+大模型：DeepSeek-V4.1-Flash
 -->
 
 # 开发提示词记录
@@ -411,3 +411,154 @@ AGENTS.md 中只写变量名和规则，不写真实密码、API Key。
 
 ---
 
+
+## 记录 6
+
+- 时间：2026-11-30 17:07:00
+- 大模型名称：Space Bunny
+- 提示词全文：
+
+```text
+@"d:/24002120509_杨庆鸿/表结构与页面骨架.txt" 根据此文件进行项目完善
+```
+
+---
+
+## 记录 7
+
+- 时间：2026-12-03 12:40:00
+- 大模型名称：Space Bunny
+- 提示词全文：
+
+```text
+帮我做好一键启动的bat文件，并测试是否能直接双击启动，注意不要乱码报错
+```
+
+---
+
+## 记录 8
+
+- 时间：2026-12-03 13:03:56
+- 大模型名称：Space Bunny
+- 提示词全文：
+
+```text
+@"D:/21598/Downloads/yan_database.md.md" @"D:/21598/Downloads/deepseek_sql_20261203_ff2140.sql" @"D:/21598/Downloads/deepseek_sql_20261203_ac8673.sql" @"D:/21598/Downloads/deepseek_sql_20261203_35dbbd.sql" @"D:/21598/Downloads/deepseek_sql_20261203_0e2676.sql" @"D:/21598/Downloads/deepseek_sql_20261203_b4d52a.sql" @"D:/21598/Downloads/deepseek_sql_20261203_2501ed.sql" @"D:/21598/Downloads/deepseek_sql_20261203_e8f03a.sql" @"D:/21598/Downloads/deepseek_sql_20261203_09281e.sql" @"D:/21598/Downloads/deepseek_sql_20261203_803b22.sql" @"D:/21598/Downloads/deepseek_sql_20261203_260136.sql" @"D:/21598/Downloads/deepseek_sql_20261203_c4e43b.sql" @"D:/21598/Downloads/deepseek_sql_20261203_9b33f7.sql" @"D:/21598/Downloads/deepseek_sql_20261203_e46be3.sql" @"D:/21598/Downloads/deepseek_sql_20261203_b62551.sql" @"D:/21598/Downloads/deepseek_sql_20261203_1a004b.sql" @"D:/21598/Downloads/deepseek_sql_20261203_837183.sql" @"D:/21598/Downloads/deepseek_sql_20261203_0a81a9.sql" @"D:/21598/Downloads/deepseek_sql_20261203_b91587.sql" @"D:/21598/Downloads/deepseek_sql_20261203_8f614e.sql" @"D:/21598/Downloads/deepseek_sql_20261203_4b2b3d.sql" @"D:/21598/Downloads/deepseek_sql_20261203_4fbdc3.sql" @"D:/21598/Downloads/deepseek_sql_20261203_631d1c.sql" @"D:/21598/Downloads/deepseek_sql_20261203_33b03b.sql" @"D:/21598/Downloads/deepseek_sql_20261203_1a9486.sql"
+```
+
+---
+
+## 记录 9
+
+- 时间：2026-12-03 13:08:30
+- 大模型名称：Space Bunny
+- 提示词全文：
+
+```text
+整理当前文件夹
+```
+
+---
+
+## 记录 10
+
+- 时间：2026-12-03 13:12:00
+- 大模型名称：Space Bunny
+- 提示词全文：
+
+```text
+三份原始输入文档也做好整理，让管理界面看起来整洁些
+```
+
+---
+
+## 记录 11
+
+- 时间：2026-12-03 16:27:16
+- 大模型名称：DeepSeek-V4.1-Flash
+- 提示词全文：
+
+```text
+先修复中文文件名和旧页面外壳等 P2 问题
+```
+
+---
+
+---
+
+## 记录 11
+
+- 时间：2026-12-03 17:11:25
+- 大模型名称：DeepSeek-V4.1-Flash
+- 提示词全文：
+
+```text
+/spec - P0 ：登录/注册/个人中心 + token 或 session 保持 + 密码加密或图形验证码。
+- P0 ：后台管理 3 个实体（告警/故障/变更或知识）的列表、搜索、分页、新增、编辑、删除 + 未登录 401 拦截。
+- P0 ：仪表盘接入 ECharts 或原生图表，数据来自统计接口。
+- P1 ：接入 1 项真实 LLM 能力（问答/摘要/意图识别均可），密钥放`.env` 。
+
+🧠 LLM 应用设计：告警智能摘要与根因线索生成
+定位：不是让 LLM 凭空“猜”根因，而是让它对已经被算法筛选和排序过的证据做自然语言归纳，生成运维人员可直接阅读的“诊断简报”。
+
+输入：用户在告警详情页点击“生成诊断简报”，后端将以下结构化数据拼接为提示词：
+
+当前告警的标题、级别、发生时间、来源系统；
+
+算法模块筛选出的 Top 3 关联变更（含变更标题、风险等级、时间差）；
+
+算法模块筛选出的 Top 3 关联故障（含故障标题、根因摘要、时间邻近度）；
+
+知识库中匹配到的 Runbook 标题与摘要（基于关键词的 LIKE 查询结果）。
+
+输出：一段结构化的 JSON，直接渲染到前端：
+
+json
+{
+  "summary": "计费数据库连接池使用率在 09:12 达到 97%，同时段存在 v2.3.1 发布记录，且计费服务 P99 延迟同步升高。初步判断与连接池配置或慢 SQL 相关。",
+  "possible_causes": [
+    {"cause": "v2.3.1 发布引入慢 SQL", "confidence": "medium", "evidence": "变更 CHG-20261201-001 与告警时间差 42 分钟"},
+    {"cause": "连接池配置不足", "confidence": "high", "evidence": "指标 db_pool_usage 达到 0.97，Runbook KB-RUNBOOK-001 有对应排查步骤"}
+  ],
+  "suggested_actions": [
+    "确认连接池当前 active_connections 与 max_connections 比值",
+    "对比 v2.3.1 发布前后的慢 SQL 日志增量"
+  ],
+  "human_review_required": true
+}
+技术选型：后端 Node.js 通过 axios 或 fetch 调用国产大模型 API（如 DeepSeek、通义千问），API Key 存放在 backend/.env 中，不暴露给前端。提示词中明确要求“所有结论必须引用提供的证据数据，不得编造未出现的信息”，并在后端对模型返回做 JSON 解析和字段校验，解析失败时降级为纯文本摘要。
+
+与项目已有结构的衔接：新增 POST /api/alerts/:id/ai-summary 接口（写操作触发 LLM 调用，但不修改告警状态），或复用 yan_session 表，每次调用生成一条 assistant 角色的会话消息，自然融入现有的“会话/诊断”模块，不需要另建一套存储。
+
+🧮 算法设计：告警-变更-故障的时间-拓扑关联评分算法
+为什么用算法而不是纯 LLM：如果让 LLM 自己去几千条变更和故障里找关联，token 消耗大、结果不稳定、也无法在答辩时讲清楚“为什么选了这几条”。用一个确定性算法先做粗筛和排序，LLM 只对 Top N 结果做解释，既符合“No LLM in Signal Path”的工程原则，又能在报告中作为“扩展技术”详细展开。
+
+算法逻辑（可在纯 JavaScript 中实现，无需额外依赖）：
+
+第一步：时间邻近度评分（Time Proximity Score）
+对每条与当前告警关联的变更/故障，计算其时间戳与告警触发时间的差值 Δt（单位：分钟），然后映射到 0–1 的分数。运维场景中，变更引起故障的窗口通常在数小时以内，因此采用指数衰减：
+
+S_time = e^(−Δt/τ)
+
+其中 τ 为衰减常数，建议取 60（分钟）。Δt=0 时分数为 1，Δt=60 时约 0.37，Δt=180 时约 0.05。参数 τ 可配置，便于演示时调整灵敏度。
+
+第二步：拓扑关联评分（Topology Affinity Score）
+利用 yan_service_dependency 和 yan_service_node 表，判断告警所在服务节点与变更/故障影响节点之间是否存在直接或间接依赖关系。
+
+同一节点：得分 1.0；
+
+直接依赖（一跳）：得分 0.7；
+
+二跳依赖：得分 0.4；
+
+无路径：得分 0。
+实现方式：从告警节点出发做 BFS（广度优先搜索），记录到目标节点的最短跳数，再映射为分数。BFS 的复杂度与图规模线性相关，对于第一版的数据量完全可接受，且能在答辩时清晰讲解。
+
+第三步：融合评分与 Top-N 筛选
+
+S_total = w1·S_time + w2·S_topology
+
+建议默认权重 w1=0.6, w2=0.4。对每条候选变更/故障计算 S_total，降序排序，取 Top 3 作为 LLM 提示词的输入。如果候选集为空或最高分低于阈值（如 0.2），LLM 提示词中明确标注“未发现强关联证据”，避免模型强行编造关联。
+
+算法在项目中的落点：新增 services/yan_correlation_service.js，导出 rankCandidates(alertId) 方法。它从 yan_alert、yan_change、yan_incident 及关联表中读取数据，执行上述计算，返回排序后的候选列表。告警详情页的“关联记录”区域可以直接展示排序结果，标注“算法推荐关联”，而不是简单地按时间倒序平铺。
+```

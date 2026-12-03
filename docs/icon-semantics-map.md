@@ -1,13 +1,13 @@
 <!--
   姓名：杨庆鸿
   学号：24002120509
-  时间：创建日期 2026-11-30，最后修改日期 2026-11-30
-  大模型：Space Bunny
+  时间：创建日期 2026-11-30，最后修改日期 2026-12-03
+  大模型：DeepSeek-V4.1-Flash
 -->
 
 # 图标语义映射表
 
-图标库来源：`图标库/font_5257183_dzgyv5pxdp/`（iconfont 项目 5257183）
+图标库来源：`icon-source/font_5257183_dzgyv5pxdp/`（iconfont 项目 5257183）
 
 - 字体族：`yan_`，CSS 类名形如 `yan_xxx`，符合项目「CSS 类名以 `yan_` 开头」约定。
 - 字体文件部署于 `frontend/fonts/`，样式入口 `frontend/css/yan_icon.css`，不引用任何 CDN。

@@ -1,8 +1,8 @@
 <!--
 姓名：杨庆鸿
 学号：24002120509
-时间：创建日期 2026-11-30，最后修改日期 2026-11-30
-大模型：Space Bunny
+时间：创建日期 2026-11-30，最后修改日期 2026-12-03
+大模型：DeepSeek-V4.1-Flash
 -->
 
 # 统一阅览 Web 平台项目约定（最终版）
@@ -224,10 +224,10 @@ HTML 自定义 `id` 建议同样以 `yan_` 开头，以保持一致；非强制�
 
 ## 10. 图标使用约定
 
-- 本地图标字体来自 `图标库/font_5257183_dzgyv5pxdp/`，`font-family` 为 `yan_`，CSS 类名形如 `yan_xxx`。
+- 本地图标字体来自 `icon-source/font_5257183_dzgyv5pxdp/`，`font-family` 为 `yan_`，CSS 类名形如 `yan_xxx`。
 - 字体文件部署于 `frontend/fonts/`（`iconfont.css` 与 woff2/woff/ttf），样式入口为 `frontend/css/yan_icon.css`，**不得引用任何 CDN**。
 - 使用时需同时带上字体族类与图标类，推荐使用项目封装：`<i class="yan-icon yan_alert"></i>`。
-- 语义与实际类名的完整对应关系见 `docs/图标语义映射表.md`，新增图标使用前先查该表，避免臆造类名。
+- 语义与实际类名的完整对应关系见 `docs/icon-semantics-map.md`，新增图标使用前先查该表，避免臆造类名。
 - 图标颜色继承所在文字层级；仅状态标识使用语义色（`is-success` / `is-danger` / `is-warning` / `is-info` / `is-accent`），不得使用彩色外发光。
 - 尺寸分级：正文级 17px（`.yan-icon`）、脚注级 13px（`.yan-icon.is-sm`）、标题级 22px（`.yan-icon.is-lg`）。
 - 图标按钮统一使用 `.yan-icon-btn`（44×44 触控目标），圆形容器用 `.yan-icon-circle`，行内操作用 `.yan-icon-action`。

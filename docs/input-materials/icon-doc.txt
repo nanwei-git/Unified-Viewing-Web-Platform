@@ -1,0 +1,217 @@
+《图标-页面映射表》——统一阅览 Web 平台（第一版）
+使用前提：iconfont 新建项目时 Font Family / prefix 设为 yan_，下载后的 CSS class 形如 yan-icon-xxx，正好符合项目“CSS 类名以 yan_ 开头”的约定。图标文件只放 frontend/fonts/，不引 CDN。
+
+优先级：P0 = 第一版必须有；P1 = 有更好，不影响主流程；P2 = 可延后，先用文字占位。
+
+一、第一版页面清单（映射的目标页面）
+编号	页面文件	页面名称	是否在 index 加入口
+P1	index.html	平台总览 / 仪表盘	是（本身）
+P2	yan_alert_list.html	告警中心	是
+P3	yan_alert_detail.html	告警详情	否（detail）
+P4	yan_incident_list.html	故障事件	是
+P5	yan_incident_detail.html	故障诊断详情	否（detail）
+P6	yan_change_list.html	变更记录	是
+P7	yan_change_detail.html	变更详情	否（detail）
+P8	yan_agent_list.html	Agent 管理	是
+P9	yan_session_list.html	诊断会话记录	是
+P10	yan_session_detail.html	会话详情	否（detail）
+P11	yan_knowledge_list.html	知识库	是
+P12	yan_knowledge_detail.html	知识条目详情	否（detail）
+P13	yan_topology.html	服务拓扑	是
+P14	yan_settings.html	系统设置	是
+页面文件名建议也统一 yan_ 前缀，虽然约定只强制 CSS/JS/表/字段，但保持一致便于检索。detail 页面不加入口，通过列表行内“查看”进入。
+
+二、按页面映射
+P1 平台总览 / 仪表盘（index.html）
+图标语义	建议关键词	具体位置	使用场景	优先级
+仪表盘	dashboard	侧边导航首项	当前页高亮	P0
+告警	alert	总览卡片“今日告警”标题左侧	指标卡标识	P0
+故障	critical	总览卡片“活跃故障”标题左侧	指标卡标识	P0
+变更	change（可用 swap）	总览卡片“近期变更”标题左侧	指标卡标识	P0
+Agent	robot	总览卡片“Agent 运行状态”标题左侧	指标卡标识	P0
+时钟	clock	各卡片右上角时间范围	时间窗提示	P1
+刷新	refresh	总览区右上角	手动刷新看板	P0
+趋势箭头	arrow-up / arrow-down	指标卡数值旁	同比/环比指示	P1
+通知	bell	顶部栏右侧	未读告警/消息	P0
+搜索	search	顶部栏	全局搜索入口	P0
+用户	user	顶部栏右侧	当前用户/个人中心	P0
+帮助	help	顶部栏右侧	帮助/关于	P1
+菜单折叠	menu / fold	侧边栏顶部	折叠/展开导航	P1
+P2 告警中心（yan_alert_list.html）
+图标语义	建议关键词	具体位置	使用场景	优先级
+告警	alert	页面标题左侧	页面标识	P0
+严重	critical	级别列行内标签	严重级别红色标识	P0
+警告	warning	级别列行内标签	一般告警黄色标识	P0
+信息	info	级别列行内标签	提示级蓝色标识	P1
+搜索	search	筛选栏	按关键词搜索	P0
+筛选	filter	筛选栏	展开高级筛选	P0
+时钟	clock	筛选栏	时间范围选择	P0
+刷新	refresh	工具栏	刷新列表	P0
+排序	sort	表头	列排序指示	P1
+分页箭头	chevron-left / chevron-right	列表底部	翻页	P0
+详情	document	行内操作列	查看告警详情（跳 detail）	P0
+复制	copy	行内操作列	复制告警 ID	P2
+导出	download	工具栏	导出告警列表	P1
+P3 告警详情（yan_alert_detail.html）
+图标语义	建议关键词	具体位置	使用场景	优先级
+返回	arrow-left	页面左上角	返回列表	P0
+告警	alert	标题区	页面标识	P0
+严重/警告	critical / warning	标题旁级别标签	级别标识	P0
+链接	link	关联证据区	关联事件/变更跳转	P0
+日志	log	证据分区标题	日志证据区标识	P0
+指标	chart	证据分区标题	指标证据区标识	P0
+复制	copy	证据条目行内	复制证据 ID	P1
+P4 故障事件（yan_incident_list.html）
+图标语义	建议关键词	具体位置	使用场景	优先级
+故障	critical	页面标题左侧	页面标识	P0
+告警	alert	行内“关联告警数”	关联告警计数	P1
+状态-处理中	clock	状态列	处理中/未闭环	P0
+状态-已解决	check-circle	状态列	已闭环	P0
+搜索/筛选/刷新	search/filter/refresh	筛选栏与工具栏	同告警中心	P0
+分页箭头	chevron-left / chevron-right	列表底部	翻页	P0
+详情	document	行内操作列	进入诊断详情	P0
+P5 故障诊断详情（yan_incident_detail.html）
+图标语义	建议关键词	具体位置	使用场景	优先级
+返回	arrow-left	左上角	返回列表	P0
+故障	critical	标题区	页面标识	P0
+Agent	robot	诊断轨迹区标题	Agent 执行记录标识	P0
+推理/分析	brain	根因结论区标题	推理过程标识	P1
+证据/链接	link	证据链条目	证据跳转	P0
+日志/指标/变更	log/chart/change	各证据分区标题	证据分类	P0
+确认	check-circle	建议动作条目	推荐动作标识	P1
+时钟	clock	诊断轨迹每条记录	时间戳	P0
+复制	copy	根因结论旁	复制结论/报告	P1
+P6 变更记录（yan_change_list.html）
+图标语义	建议关键词	具体位置	使用场景	优先级
+变更	change	页面标题左侧	页面标识	P0
+风险-高	critical	风险等级列	高风险变更	P0
+风险-中	warning	风险等级列	中风险变更	P0
+风险-低	info	风险等级列	低风险变更	P1
+搜索/筛选/刷新	search/filter/refresh	筛选栏/工具栏	同前	P0
+分页箭头	chevron-left / chevron-right	列表底部	翻页	P0
+详情	document	行内操作列	进入变更详情	P0
+P7 变更详情（yan_change_detail.html）
+图标语义	建议关键词	具体位置	使用场景	优先级
+返回	arrow-left	左上角	返回列表	P0
+变更	change	标题区	页面标识	P0
+服务器/主机	server	影响范围区	影响主机列表标识	P1
+拓扑/网络	topology	影响范围区	影响服务/依赖标识	P1
+告警	alert	关联异常区	发布后关联告警	P0
+链接	link	关联记录	跳转告警/事件	P0
+P8 Agent 管理（yan_agent_list.html）
+图标语义	建议关键词	具体位置	使用场景	优先级
+Agent	robot	页面标题左侧 + 卡片头像	页面标识/Agent 头像	P0
+状态-在线	check-circle	状态标签	Agent 可用	P0
+状态-异常	error / close-circle	状态标签	Agent 不可用	P0
+对话	chat	Agent 卡片操作区	发起/查看会话	P1
+详情	document	行内操作	查看 Agent 配置	P1
+刷新	refresh	工具栏	刷新状态	P0
+P9 诊断会话记录（yan_session_list.html）
+图标语义	建议关键词	具体位置	使用场景	优先级
+对话/会话	chat	页面标题左侧	页面标识	P0
+Agent	robot	行内“执行 Agent”列	Agent 标识	P1
+时钟	clock	时间列	会话开始时间	P0
+状态-完成	check-circle	状态列	已结束	P0
+状态-进行中	clock	状态列	进行中	P1
+详情	document	行内操作	进入会话详情	P0
+搜索/筛选/刷新	search/filter/refresh	筛选栏/工具栏	同前	P0
+P10 会话详情（yan_session_detail.html）
+图标语义	建议关键词	具体位置	使用场景	优先级
+返回	arrow-left	左上角	返回列表	P0
+对话	chat	标题区	页面标识	P0
+Agent	robot	每条消息头像/署名	发言角色	P0
+推理	brain	推理步骤区	思考过程标识	P1
+证据/链接	link	工具调用记录	证据引用	P0
+时钟	clock	消息时间戳	时序	P0
+复制	copy	报告区	复制报告	P2
+P11 知识库（yan_knowledge_list.html）
+图标语义	建议关键词	具体位置	使用场景	优先级
+知识库	book	页面标题左侧	页面标识	P0
+分类-故障	critical	分类筛选/标签	故障类知识	P1
+分类-变更	change	分类筛选/标签	变更类知识	P1
+分类-运维	setting	分类筛选/标签	运维类知识	P1
+搜索	search	搜索框	知识检索	P0
+详情	document	行内/卡片	进入知识详情	P0
+下载	download	工具栏	导出知识条目	P2
+P12 知识条目详情（yan_knowledge_detail.html）
+图标语义	建议关键词	具体位置	使用场景	优先级
+返回	arrow-left	左上角	返回列表	P0
+知识库	book	标题区	页面标识	P0
+链接	link	关联记录区	关联故障/变更	P1
+复制	copy	正文右上角	复制内容	P1
+P13 服务拓扑（yan_topology.html）
+图标语义	建议关键词	具体位置	使用场景	优先级
+拓扑	topology	页面标题左侧	页面标识	P0
+服务器	server	节点图例	主机类节点	P0
+数据库	database	节点图例	数据库节点	P0
+容器	container	节点图例	容器类节点	P1
+告警	alert	节点悬浮状态	节点异常高亮	P1
+刷新	refresh	工具栏	重新拉取拓扑	P0
+筛选	filter	工具栏	按环境/系统过滤	P1
+P14 系统设置（yan_settings.html）
+图标语义	建议关键词	具体位置	使用场景	优先级
+设置	setting	页面标题左侧 + 导航项	页面标识	P0
+用户	user	设置分组	账户相关设置	P1
+帮助	help	分组/提示	配置说明	P1
+确认	check	保存按钮	保存配置	P0
+关闭	close	弹窗	取消/关闭	P0
+全局导航栏（所有页面共用）
+图标语义	建议关键词	位置	优先级
+仪表盘	dashboard	侧边导航	P0
+告警	alert	侧边导航	P0
+故障	critical	侧边导航	P0
+变更	change	侧边导航	P0
+Agent	robot	侧边导航	P0
+会话	chat	侧边导航	P0
+知识库	book	侧边导航	P0
+拓扑	topology	侧边导航	P0
+设置	setting	侧边导航	P0
+搜索	search	顶部栏	P0
+通知	bell	顶部栏	P0
+用户	user	顶部栏	P0
+帮助	help	顶部栏	P1
+退出	logout	用户下拉菜单	P1
+菜单折叠	menu / fold	侧边栏顶部	P1
+三、去重后的最终下载清单（按 iconfont 搜索关键词）
+同一语义只下 1 个图标，全站风格统一（建议全部选“线性”）。共 38 个，控制在 50 以内。
+
+#	语义	搜索关键词	主要用途	优先级
+1	仪表盘	dashboard	导航、总览	P0
+2	告警	alert	导航、指标卡、列表	P0
+3	故障	critical	导航、级别、状态	P0
+4	警告	warning	级别标签	P0
+5	信息	info	提示级标签	P1
+6	变更	change	导航、指标卡	P0
+7	Agent	robot	导航、卡片、会话	P0
+8	会话/对话	chat	导航、会话页	P0
+9	知识库	book	导航、知识页	P0
+10	拓扑	topology	导航、拓扑页	P0
+11	设置	setting	导航、设置页	P0
+12	搜索	search	顶部栏、筛选	P0
+13	通知	bell	顶部栏	P0
+14	用户	user	顶部栏、设置	P0
+15	帮助	help	顶部栏	P1
+16	退出	logout	用户菜单	P1
+17	菜单折叠	menu	侧边栏	P1
+18	刷新	refresh	各工具栏	P0
+19	筛选	filter	筛选栏	P0
+20	排序	sort	表头	P1
+21	时钟	clock	时间筛选、时间戳	P0
+22	日志	log	证据分区	P0
+23	指标/图表	chart	证据分区、看板	P0
+24	服务器	server	拓扑图例、影响范围	P0
+25	数据库	database	拓扑图例	P0
+26	容器	container	拓扑图例	P1
+27	链接	link	证据/关联跳转	P0
+28	推理/分析	brain	诊断/会话详情	P1
+29	详情/文档	document	行内“查看详情”	P0
+30	复制	copy	复制 ID/内容	P1
+31	下载	download	导出	P1
+32	返回	arrow-left	detail 页返回	P0
+33	分页左	chevron-left	列表翻页	P0
+34	分页右	chevron-right	列表翻页	P0
+35	趋势上	arrow-up	指标卡趋势	P1
+36	趋势下	arrow-down	指标卡趋势	P1
+37	成功/完成	check-circle	状态列、保存	P0
+38	失败/异常	close-circle	状态列、弹窗关闭	P0
+说明：check-circle 与 close-circle 兼作成功/失败状态和按钮确认/关闭，不必再单独下 check/close。arrow-left 与 chevron-left 语义不同（返回 vs 翻页），需分开。

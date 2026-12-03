@@ -21,6 +21,10 @@ cnpm-debug.log*
 Thumbs.db
 
 # 图标库自带的演示文件（不参与项目构建）
-图标库/*/demo.css
-图标库/*/demo_index.html
-图标库/*/iconfont.js
+icon-source/*/demo.css
+icon-source/*/demo_index.html
+icon-source/*/iconfont.js
+
+# 代理工作目录与分享产物（仅本地使用，不入库）
+.trae/
+.trae-html-share-packages/
