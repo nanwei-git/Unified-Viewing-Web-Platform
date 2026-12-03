@@ -3048,3 +3048,82 @@ Content-Type: application/json
 - 修改时间：2026-12-03 15:40:00
 
 ---
+
+## 2026-12-03 安全加固修订
+
+本节记录登录鉴权启用后的接口安全边界，涉及注册、后台管理与告警诊断简报。
+
+### 1. 注册接口忽略客户端角色
+
+- 接口路径：`/api/auth/register`
+- HTTP 方法：`POST`
+- 请求参数（示例，`role` 即使传入也会被忽略）：
+
+```json
+{
+  "username": "yan_demo_viewer",
+  "password": "Yan@123456",
+  "realName": "演示只读账号",
+  "role": "yan_admin"
+}
+```
+
+- 行为说明：服务端固定写入 `yan_viewer`，响应中的用户角色始终为 `yan_viewer`，避免客户端提权。
+- 响应格式（HTTP 200，`data` 为脱敏用户对象，不含口令哈希）：
+
+```json
+{
+  "code": 0,
+  "msg": "注册成功",
+  "data": {
+    "id": 21,
+    "username": "yan_demo_viewer",
+    "realName": "演示只读账号",
+    "role": "yan_viewer",
+    "deptName": null,
+    "email": null,
+    "status": 1,
+    "createdAt": "2026-12-03T10:00:00.000Z"
+  }
+}
+```
+
+### 2. 后台管理接口角色限制
+
+- 接口路径：`/api/admin/alerts`、`/api/admin/incidents`、`/api/admin/changes` 及其 `/:id` 子路径
+- HTTP 方法：`GET` / `POST` / `PUT` / `DELETE`
+- 鉴权要求：请求头携带 `Authorization: Bearer <token>`，且令牌对应用户角色必须为 `yan_admin`。
+- 失败响应（非管理员，HTTP 403）：
+
+```json
+{ "code": 403, "msg": "无权访问后台管理", "data": null }
+```
+
+- 失败响应（未登录或令牌失效，HTTP 401）：
+
+```json
+{ "code": 401, "msg": "未登录或登录已过期", "data": null }
+```
+
+### 3. 告警诊断简报需登录
+
+- 接口路径：`/api/alerts/:id/ai-summary`
+- HTTP 方法：`GET` / `POST`
+- 鉴权要求：请求头携带 `Authorization: Bearer <token>`；匿名请求不再允许。
+- 失败响应（匿名访问，HTTP 401）：
+
+```json
+{ "code": 401, "msg": "未登录或登录已过期", "data": null }
+```
+
+- 其余业务响应（200 / 400 / 404 / 503）与本节之前记录保持一致。
+
+### 4. CORS 白名单
+
+- 允许来源：`http://localhost:8509`、`http://127.0.0.1:8509`。
+- 可通过环境变量 `CORS_ORIGINS`（逗号分隔）覆盖白名单。
+- 已启用 `Authorization` 头，禁止使用 `Access-Control-Allow-Origin: *`，不使用 Cookie 凭据。
+
+- 修改时间：2026-12-03 18:00:00
+
+---

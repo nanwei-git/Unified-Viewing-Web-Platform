@@ -486,7 +486,7 @@ AGENTS.md 中只写变量名和规则，不写真实密码、API Key。
 
 ---
 
-## 记录 11
+## 记录 12
 
 - 时间：2026-12-03 17:11:25
 - 大模型名称：DeepSeek-V4.1-Flash
@@ -561,4 +561,57 @@ S_total = w1·S_time + w2·S_topology
 建议默认权重 w1=0.6, w2=0.4。对每条候选变更/故障计算 S_total，降序排序，取 Top 3 作为 LLM 提示词的输入。如果候选集为空或最高分低于阈值（如 0.2），LLM 提示词中明确标注“未发现强关联证据”，避免模型强行编造关联。
 
 算法在项目中的落点：新增 services/yan_correlation_service.js，导出 rankCandidates(alertId) 方法。它从 yan_alert、yan_change、yan_incident 及关联表中读取数据，执行上述计算，返回排序后的候选列表。告警详情页的“关联记录”区域可以直接展示排序结果，标注“算法推荐关联”，而不是简单地按时间倒序平铺。
+```
+
+---
+
+## 记录 13
+
+- 时间：2026-12-03 19:55:57
+- 大模型名称：DeepSeek-V4.1-Flash
+- 提示词全文：
+
+```text
+/spec ## 发现的问题
+### P0：注册接口可自选管理员角色
+yan_auth_service.js 直接读取请求体中的`role` ，并允许`yan_admin` 等全部角色。前端虽然不传 role，但直接调用`/api/auth/register` 可注册管理员账号，属于越权注册漏洞。
+
+### P1：后台只校验“已登录”，不校验角色
+yan_admin.js 只挂载`yan_require_auth` 。实测`yan_chenjing` （`yan_viewer` ）登录后仍可读取`/api/admin/alerts` （total=14）；写接口同样只受登录保护。侧边栏也向所有用户展示“后台管理”入口。
+
+### P1：使用 Authorization 后仍保留 CORS 通配
+app.js 使用`cors()` 默认配置，实测响应头为`Access-Control-Allow-Origin: *` 。这与 AGENTS 第 6 节“使用 Authorization 后不得使用`*` ”冲突。
+
+### P1：AI 接口未鉴权
+yan_ai.js 的查询和生成接口均未挂载鉴权。未带 token 请求 POST 仍进入业务逻辑并返回 503；一旦配置 LLM 密钥，匿名用户可消耗模型额度。
+
+### P1：README 与 AGENTS 已严重过期
+- readme.md 仍写“19 个页面”，实际 22 个。
+- readme.md 仍写“第一阶段不启用登录，使用 X-Yan-User-Id”。
+- AGENTS.md 同样保留“可先不做登录 / X-Yan-User-Id”的旧规则。
+- README 未列出`auth/admin/stats/ai/correlation` 新接口、演示账号和 LLM 配置方法。
+### P1：交付状态风险
+- Git 仍有 103 项未提交变更 ，只有 3 次提交，且未配置远程仓库。
+- `.trae/specs/` 处于未跟踪状态，属于代理工作文件，提交前应忽略或明确处理。
+- 指导书要求的“边开发边提交 + 公开发布”目前仍不满足。
+### P2：登录态与侧边栏体验
+yan_shell.js 默认显示“第一阶段免密身份”；未登录时 yan_shell.js 会回退到`/api/users` 的第一个用户，导致侧边栏仍显示“张伟 / 平台管理员”。这会让人误以为已登录。
+
+### P2：记录文件编号重复
+yangqinghong_prompt.md 存在两个“记录 11”，且第 351 行夹入了一个“记录文件（一律追加写入…）”标题，建议整理为连续编号。
+
+### P2：测试数据覆盖
+21 张表中 19 张有种子数据；`yan_auth_session` 与`yan_alert_ai_summary` 是运行时表，没有种子数据。按“每表至少 8 条”的严格口径需要说明或补演示数据。
+
+## 建议优先处理顺序
+1. 注册接口强制`role = yan_viewer` ，忽略客户端传入的角色。
+2. 后台路由增加角色校验，非`yan_admin` 返回 403；侧边栏按角色隐藏后台入口。
+3. 使用 Authorization 后收紧 CORS，至少改为允许本站 Origin。
+4. 给 AI 查询/生成接口加登录保护，并补充 LLM 密钥配置说明。
+5. 同步 README、AGENTS 的登录方式、页面数、接口表和演示账号。
+6. 分批提交当前 103 项变更，配置 GitHub/Gitee 远程并发布。
+7. 清理未登录回退身份、重复记录编号和`.trae` 未跟踪文件。
+
+github仓库为：
+提交地址：`https://github.com/nanwei-git/Unified-Viewing-Web-Platform.git`
 ```

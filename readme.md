@@ -10,7 +10,7 @@
 > 姓名：**杨庆鸿** &nbsp;|&nbsp; 学号：**24002120509**
 > 项目名称：统一阅览 Web 平台 &nbsp;|&nbsp; 项目类别：电信研发运维统一阅览与智能诊断平台
 
-面向电信研发运维场景的统一阅览与智能诊断支撑平台。第一阶段在原有文档查阅能力之上，扩展告警中心、故障事件、变更记录、Agent 管理、诊断会话、知识库、服务拓扑、全局搜索与系统设置，统一使用侧边栏 + 顶栏 + 内容区 + 状态栏外壳，覆盖 19 个页面、数据库表、REST 接口、统一响应格式与记录文件。
+面向电信研发运维场景的统一阅览与智能诊断支撑平台。第一阶段在原有文档查阅能力之上，扩展告警中心、故障事件、变更记录、Agent 管理、诊断会话、知识库、服务拓扑、全局搜索与系统设置，统一使用侧边栏 + 顶栏 + 内容区 + 状态栏外壳，并加入账号登录与角色鉴权、管理员后台 CRUD、基于大模型的告警诊断简报，覆盖 22 个页面、数据库表、REST 接口、统一响应格式与记录文件。
 
 ## 技术栈
 
@@ -40,6 +40,9 @@
 ├── .gitignore
 ├── frontend/                   # 前端静态资源（由 express.static 托管）
 │   ├── index.html              # 平台总览
+│   ├── yan_login.html          # 登录 / 注册
+│   ├── yan_profile.html        # 个人中心
+│   ├── yan_admin.html          # 后台管理（仅管理员）
 │   ├── yan_search.html         # 全局搜索
 │   ├── yan_alert_list.html     # 告警中心
 │   ├── yan_alert_detail.html   # 告警详情
@@ -64,8 +67,10 @@
 │   │   ├── yan_shell.css       # 运维平台外壳、表格、时间线与卡片组件
 │   │   └── yan_document.css    # 文档列表/详情/分类页样式
 │   ├── js/
-│   │   ├── yan_request.js      # 请求封装（yan_request）
-│   │   ├── yan_theme.js        # 用户身份与自定义背景
+│   │   ├── yan_request.js      # 请求封装（yan_request，自动携带 Bearer 令牌）
+│   │   ├── yan_theme.js        # 登录态与自定义背景
+│   │   ├── yan_login.js / yan_profile.js / yan_admin.js
+│   │   ├── yan_charts.js       # 原生 SVG 图表绘制
 │   │   ├── yan_search.js       # 全局搜索结果渲染与分页
 │   │   ├── yan_health.js       # 健康检查页状态刷新
 │   │   ├── yan_shell.js        # 侧边栏、顶栏、状态栏与格式化工具
@@ -84,11 +89,11 @@
 └── backend/                    # 后端服务
     ├── server.js               # 服务入口（端口 8509）
     ├── app.js                  # 应用装配
-    ├── routes/                 # yan_index / yan_ops / yan_document / yan_user / yan_background
-    ├── controllers/            # 含 yan_ops_controller.js
-    ├── services/               # 含 yan_ops_service.js
+    ├── routes/                 # yan_index / yan_ops / yan_document / yan_user / yan_background / yan_auth / yan_admin / yan_stats / yan_correlation / yan_ai
+    ├── controllers/            # 含 yan_ops_controller.js / yan_auth_controller.js / yan_admin_controller.js
+    ├── services/               # 含 yan_auth_service.js / yan_admin_service.js / yan_ai_service.js / yan_llm_client.js
     ├── models/                 # 含 yan_ops_model.js
-    ├── middlewares/            # yan_user_context.js / yan_error_handler.js
+    ├── middlewares/            # yan_user_context.js / yan_require_auth.js / yan_error_handler.js
     ├── config/                 # 数据库、环境变量、上传配置
     ├── utils/                  # 统一响应 yan_response.js
     ├── uploads/background/     # 用户自定义背景图（按用户ID隔离，git 忽略）
@@ -134,7 +139,7 @@ cd backend
 mysql -uroot -p -h 127.0.0.1 --default-character-set=utf8mb4 < yan_schema.sql
 ```
 
-脚本包含建库、建表、索引、外键与每张表至少 8 条测试数据，执行后可通过 `backend/yan_database.md` 中的 SQL 在新机器上完整重建数据库。
+脚本包含建库、建表、索引、外键与每张业务表至少 8 条测试数据，执行后可通过 `backend/yan_database.md` 中的 SQL 在新机器上完整重建数据库。其中 `yan_auth_session` 与 `yan_alert_ai_summary` 为运行时表，不写演示种子，避免假令牌与假简报污染；其余业务表满足每表至少 8 条。
 
 ### 4. 启动服务
 
@@ -145,11 +150,45 @@ node server.js     # 或 npm start
 
 访问 <http://localhost:8509/index.html>。
 
+## 账号与登录
+
+- 演示管理员：`yan_zhangwei` / `Yan@123456`，角色 `yan_admin`，可进入后台管理。
+- 演示只读账号：`yan_chenjing` / `Yan@123456`，角色 `yan_viewer`，仅可浏览与检索。
+- 口令为虚构演示数据，仅用于本地开发，不作为生产配置。
+- 登录成功后由服务端签发令牌，有效期 7 天；前端统一通过 `Authorization: Bearer <token>` 携带，不使用 Cookie 凭据。
+- 新注册账号固定为只读角色 `yan_viewer`；后台接口 `/api/admin/*` 仅 `yan_admin` 可访问，非管理员返回 HTTP 403。
+- 告警诊断简报接口 `GET/POST /api/alerts/{id}/ai-summary` 需登录，匿名访问返回 HTTP 401。
+- 退出登录会吊销服务端会话；个人中心支持查看与修改资料、修改密码。
+
+## LLM 配置
+
+在 `backend/.env` 中配置以下变量（变量名同时记录在 `.env.example`）：
+
+```dotenv
+LLM_API_KEY=your_llm_api_key
+LLM_BASE_URL=https://api.deepseek.com
+LLM_MODEL=deepseek-chat
+LLM_TIMEOUT_MS=30000
+```
+
+- 未配置 `LLM_API_KEY` 时，智能诊断接口返回 HTTP 503，不影响服务启动与其他功能。
+- `.env` 已被 `.gitignore` 排除，真实 API Key 不进入版本库，也不会下发给前端。
+
+## 跨域与安全边界
+
+- CORS 仅允许 `http://localhost:8509` 与 `http://127.0.0.1:8509`，可通过环境变量 `CORS_ORIGINS`（逗号分隔）覆盖。
+- 已启用 `Authorization` 头，禁止使用 `Access-Control-Allow-Origin: *`，也不使用 Cookie 凭据。
+- 生产环境应改为明确的 Origin 白名单。
+- 服务端只保存令牌的哈希摘要；注册接口忽略客户端传入的 `role`，避免提权。
+
 ## 页面清单
 
 | 页面 | 文件 | 说明 |
 | --- | --- | --- |
-| 平台总览 | `index.html` | 4 张指标卡 + 最近告警 / 活跃故障 / 最近变更 / 快速入口 |
+| 平台总览 | `index.html` | 4 张指标卡 + 近 7 天告警趋势与级别分布原生 SVG 图表 + 最近告警 / 活跃故障 / 最近变更 / 快速入口 |
+| 登录 / 注册 | `yan_login.html` | 登录、注册、令牌保持 |
+| 个人中心 | `yan_profile.html` | 资料查看与修改、改密、退出 |
+| 后台管理 | `yan_admin.html` | 告警 / 故障 / 变更的搜索、分页与增删改，仅管理员 |
 | 全局搜索 | `yan_search.html` | 跨告警 / 故障 / 变更 / 知识 / 文档聚合搜索与分页 |
 | 告警中心 | `yan_alert_list.html` | 级别、状态、时间范围筛选 + 分页表格 + 导出当前页 |
 | 告警详情 | `yan_alert_detail.html` | 告警信息、指纹、日志与指标引用、关联故障与变更 |
@@ -173,9 +212,17 @@ node server.js     # 或 npm start
 | `/api/health` | GET | 服务与数据库健康检查 |
 | `/api/overview` | GET | 平台总览指标卡与最近动态 |
 | `/api/nav/summary` | GET | 侧边栏与顶栏角标汇总 |
+| `/api/auth/register` | POST | 注册（固定只读角色 `yan_viewer`，忽略客户端 `role`） |
+| `/api/auth/login` | POST | 登录并签发令牌（有效期 7 天） |
+| `/api/auth/logout` | POST | 退出并吊销当前令牌 |
+| `/api/auth/profile` | GET / PUT | 查看 / 修改个人资料 |
+| `/api/auth/password` | PUT | 修改密码 |
+| `/api/stats/dashboard` | GET | 仪表盘统计（近 7 天告警趋势、级别分布等） |
 | `/api/search` | GET | 跨告警 / 故障 / 变更 / 知识 / 文档的全局搜索，支持 `keyword`、`page`、`pageSize` |
 | `/api/alerts` | GET | 告警列表，支持分页、关键字、级别、状态、时间范围、`incidentId` |
 | `/api/alerts/{id}` | GET | 告警详情（证据引用、关联故障与变更） |
+| `/api/alerts/{id}/correlations` | GET | 算法推荐的关联变更与故障评分 |
+| `/api/alerts/{id}/ai-summary` | GET / POST | 诊断简报查询 / 生成（需登录） |
 | `/api/incidents` | GET | 故障列表，支持分页、关键字、级别、状态、时间范围 |
 | `/api/incidents/{id}` | GET | 故障详情（会话、告警、变更、知识关联） |
 | `/api/changes` | GET | 变更列表，支持分页、关键字、环境、风险、状态 |
@@ -190,8 +237,9 @@ node server.js     # 或 npm start
 | `/api/documents` | GET | 文档列表，支持 `page`、`pageSize`、`keyword`、`categoryId` |
 | `/api/documents/{id}` | GET | 文档详情 |
 | `/api/categories` | GET | 分类列表 |
-| `/api/users` | GET | 可选用户列表（第一阶段用于选择当前用户） |
+| `/api/users` | GET | 用户列表（演示/兼容，不再用于前端身份回退） |
 | `/api/user/background` | GET / POST / DELETE | 查询、上传、删除当前用户的自定义背景 |
+| `/api/admin/alerts` \| `incidents` \| `changes` | GET / POST / PUT / DELETE | 后台告警 / 故障 / 变更 CRUD（需 `yan_admin`，非管理员 HTTP 403） |
 
 统一响应格式：
 
@@ -210,7 +258,7 @@ node server.js     # 或 npm start
 - **跟用户走**：背景图保存在服务端并绑定 `yan_user_id`，存储路径为 `backend/uploads/background/{用户ID}/`，用户之间互相隔离；换设备使用同一用户身份后背景依然跟随。
 - 支持 JPG / PNG / WEBP / GIF，单文件不超过 8MB，服务端重命名存储以避免路径穿越。
 - 新上传的背景会自动将原有记录置为历史，移除时同步清理数据库记录与磁盘文件。
-- 第一阶段不启用登录，通过请求头 `X-Yan-User-Id` 识别用户；二期接入鉴权后改用 `Authorization` 头。
+- 登录已启用，前端通过 `Authorization: Bearer <token>` 识别用户；`X-Yan-User-Id` 仅由后端背景图接口兼容读取，前端不再自动回退匿名身份。
 
 ## 图标体系
 
