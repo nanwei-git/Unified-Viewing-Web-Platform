@@ -1,7 +1,7 @@
 /*
  * 姓名：杨庆鸿
  * 学号：24002120509
- * 时间：创建日期 2026-11-30，最后修改日期 2026-12-03
+ * 时间：创建日期 2026-11-30，最后修改日期 2026-12-04
  * 大模型：DeepSeek-V4.1-Flash
  */
 
@@ -2450,5 +2450,280 @@ body.yan-sidebar-collapsed .yan-sidebar-user {
   .yan-tab {
     flex: 1;
     padding: 0 12px;
+  }
+}
+
+/* ============================================================
+   告警中心 · 参考蓝鲸告警列表还原
+   ============================================================ */
+
+.yan-list-toolbar-panel {
+  margin-bottom: 16px;
+}
+
+.yan-list-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.yan-global-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 460px;
+  min-width: 300px;
+  padding: 6px 8px 6px 14px;
+  border-radius: 14px;
+  border: 0.5px solid var(--separator);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.yan-global-search > .yan-icon {
+  flex: none;
+  color: var(--ink-3);
+}
+
+.yan-global-search .yan-input {
+  flex: 1;
+  min-height: 38px;
+  padding-left: 0;
+  border: none;
+  background: transparent;
+}
+
+.yan-global-search .yan-input:focus {
+  outline: none;
+}
+
+.yan-time-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.yan-time-chip {
+  min-height: 34px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 0.5px solid var(--separator);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--ink-2);
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.15s var(--ease-out), color 0.15s var(--ease-out);
+}
+
+.yan-time-chip:hover {
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--ink);
+}
+
+.yan-time-chip.is-active {
+  background: rgba(10, 132, 255, 0.18);
+  border-color: rgba(10, 132, 255, 0.38);
+  color: var(--ink);
+}
+
+.yan-toolbar-spacer {
+  flex: 1;
+}
+
+.yan-filter-layout {
+  display: grid;
+  grid-template-columns: minmax(230px, 1.2fr) minmax(230px, 1.2fr) minmax(150px, 0.8fr) minmax(150px, 0.8fr) auto;
+  gap: 14px 18px;
+  align-items: end;
+}
+
+.yan-filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.yan-segmented {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 12px;
+  border: 0.5px solid var(--separator);
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.yan-segmented-btn {
+  min-height: 30px;
+  padding: 0 10px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink-2);
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.15s var(--ease-out), color 0.15s var(--ease-out);
+}
+
+.yan-segmented-btn:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--ink);
+}
+
+.yan-segmented-btn.is-active {
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--ink);
+}
+
+.yan-filter-layout .yan-input.is-date {
+  width: 100%;
+}
+
+.yan-filter-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.yan-filter-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.yan-alert-code {
+  font-size: 12px;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.yan-table-alert {
+  min-width: 1080px;
+}
+
+.yan-fingerprint {
+  max-width: 170px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ink-3);
+  font-size: 12px;
+}
+
+.yan-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 64px 24px;
+  text-align: center;
+}
+
+.yan-empty-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 0.5px solid var(--separator);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--ink-3);
+}
+
+.yan-empty-state h3 {
+  margin: 6px 0 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.yan-empty-state p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--ink-3);
+  line-height: 1.7;
+}
+
+.yan-empty-state .yan-btn {
+  margin-top: 8px;
+}
+
+.yan-page-size {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink-2);
+}
+
+.yan-page-size .yan-select {
+  min-height: 32px;
+  padding: 0 8px;
+  font-size: 12px;
+}
+
+.yan-page-list {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.yan-page-btn {
+  min-width: 32px;
+  height: 32px;
+  padding: 0 8px;
+  border-radius: 8px;
+  border: 0.5px solid var(--separator);
+  background: transparent;
+  color: var(--ink-2);
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.15s var(--ease-out), color 0.15s var(--ease-out);
+}
+
+.yan-page-btn:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--ink);
+}
+
+.yan-page-btn.is-active {
+  background: rgba(10, 132, 255, 0.2);
+  border-color: rgba(10, 132, 255, 0.4);
+  color: var(--ink);
+}
+
+.yan-page-ellipsis {
+  padding: 0 4px;
+  color: var(--ink-3);
+  font-size: 12px;
+}
+
+@media (max-width: 1180px) {
+  .yan-filter-layout {
+    grid-template-columns: repeat(2, minmax(220px, 1fr));
+  }
+
+  .yan-filter-actions {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 760px) {
+  .yan-list-toolbar {
+    align-items: stretch;
+  }
+
+  .yan-global-search {
+    flex-basis: 100%;
+  }
+
+  .yan-filter-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .yan-page-text {
+    display: none;
   }
 }

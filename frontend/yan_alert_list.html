@@ -1,8 +1,8 @@
 <!--
   姓名：杨庆鸿
   学号：24002120509
-  时间：创建日期 2026-11-30，最后修改日期 2026-11-30
-  大模型：Space Bunny
+  时间：创建日期 2026-11-30，最后修改日期 2026-12-04
+  大模型：DeepSeek-V4.1-Flash
 -->
 <!DOCTYPE html>
 <html lang="zh-CN">
@@ -28,7 +28,7 @@
           <div class="yan-page-head">
             <div class="yan-page-head-main">
               <h1><span class="yan-icon-circle is-lg is-danger"><i class="yan-icon yan_alert"></i></span>告警中心</h1>
-              <p>汇总多源监控告警，按级别、状态与发生时间检索，并可进入告警详情查看证据与关联记录。</p>
+              <p>参考蓝鲸告警列表还原：高级筛选、信息密度、状态语义与分页节奏；数据字段按电信运维场景调整。</p>
             </div>
             <div class="yan-page-head-actions">
               <span class="yan-chip"><i class="yan-icon is-sm yan-icon-prefix yan_bell"></i>多源告警统一入口</span>
@@ -37,59 +37,86 @@
 
           <div id="yan-list-alert" class="yan-alert"></div>
 
+          <section class="yan-panel yan-glass yan-list-toolbar-panel">
+            <div class="yan-list-toolbar">
+              <div class="yan-global-search">
+                <i class="yan-icon yan_fenxiang"></i>
+                <input id="yan-filter-keyword" class="yan-input" type="search" placeholder="全局搜索：标题 / 编号 / 来源系统 / 指纹" aria-label="全局搜索告警">
+                <button id="yan-global-search-btn" class="yan-btn is-tinted" type="button">
+                  <i class="yan-icon yan-icon-prefix yan_fenxiang"></i>搜索
+                </button>
+              </div>
+
+              <div class="yan-time-chips" role="group" aria-label="时间范围">
+                <button class="yan-time-chip is-active" type="button" data-range="all">全部时间</button>
+                <button class="yan-time-chip" type="button" data-range="1h">近 1 小时</button>
+                <button class="yan-time-chip" type="button" data-range="24h">近 24 小时</button>
+                <button class="yan-time-chip" type="button" data-range="7d">近 7 天</button>
+              </div>
+
+              <span class="yan-toolbar-spacer"></span>
+
+              <button id="yan-refresh-btn" class="yan-btn is-glass" type="button">
+                <i class="yan-icon yan-icon-prefix yan_refresh"></i>刷新
+              </button>
+              <button id="yan-export-btn" class="yan-btn is-glass" type="button">
+                <i class="yan-icon yan-icon-prefix yan_download"></i>导出当前页
+              </button>
+            </div>
+          </section>
+
           <section class="yan-panel yan-glass">
             <div class="yan-panel-head">
               <h2><i class="yan-icon yan_filter"></i>筛选条件</h2>
               <div class="yan-panel-head-actions">
-                <span class="yan-panel-note">级别用图标、文字与颜色三重表达</span>
+                <span class="yan-panel-note">级别与状态用分段标签，时间范围与关键字可组合</span>
               </div>
             </div>
 
-            <div class="yan-filter-bar">
-              <label class="yan-filter-field">
-                <span class="yan-filter-label"><i class="yan-icon is-sm yan-icon-prefix yan_fenxiang"></i>关键字</span>
-                <input id="yan-filter-keyword" class="yan-input is-search" type="search" placeholder="标题 / 编号 / 来源系统">
-              </label>
-
-              <label class="yan-filter-field">
+            <div class="yan-filter-layout">
+              <div class="yan-filter-group">
                 <span class="yan-filter-label">级别</span>
-                <select id="yan-filter-severity" class="yan-select" aria-label="告警级别">
-                  <option value="">全部级别</option>
-                  <option value="critical">严重</option>
-                  <option value="warning">警告</option>
-                  <option value="info">提示</option>
-                </select>
-              </label>
+                <div class="yan-segmented" data-filter="severity" role="group" aria-label="告警级别">
+                  <button class="yan-segmented-btn is-active" type="button" data-value="">全部</button>
+                  <button class="yan-segmented-btn" type="button" data-value="critical">严重</button>
+                  <button class="yan-segmented-btn" type="button" data-value="warning">警告</button>
+                  <button class="yan-segmented-btn" type="button" data-value="info">提示</button>
+                </div>
+                <input id="yan-filter-severity" type="hidden" value="">
+              </div>
 
-              <label class="yan-filter-field">
+              <div class="yan-filter-group">
                 <span class="yan-filter-label">状态</span>
-                <select id="yan-filter-status" class="yan-select" aria-label="告警状态">
-                  <option value="">全部状态</option>
-                  <option value="firing">告警中</option>
-                  <option value="resolved">已恢复</option>
-                  <option value="suppressed">已抑制</option>
-                </select>
-              </label>
+                <div class="yan-segmented" data-filter="status" role="group" aria-label="告警状态">
+                  <button class="yan-segmented-btn is-active" type="button" data-value="">全部</button>
+                  <button class="yan-segmented-btn" type="button" data-value="firing">告警中</button>
+                  <button class="yan-segmented-btn" type="button" data-value="resolved">已恢复</button>
+                  <button class="yan-segmented-btn" type="button" data-value="suppressed">已抑制</button>
+                </div>
+                <input id="yan-filter-status" type="hidden" value="">
+              </div>
 
-              <label class="yan-filter-field">
+              <label class="yan-filter-group">
                 <span class="yan-filter-label">开始日期</span>
                 <input id="yan-filter-start" class="yan-input is-date" type="date" aria-label="开始日期">
               </label>
 
-              <label class="yan-filter-field">
+              <label class="yan-filter-group">
                 <span class="yan-filter-label">结束日期</span>
                 <input id="yan-filter-end" class="yan-input is-date" type="date" aria-label="结束日期">
               </label>
 
-              <button id="yan-search-btn" class="yan-btn" type="button">
-                <i class="yan-icon yan-icon-prefix yan_fenxiang"></i>筛选
-              </button>
-              <button id="yan-reset-btn" class="yan-btn is-glass" type="button">
-                <i class="yan-icon yan-icon-prefix yan_refresh"></i>重置
-              </button>
-              <button id="yan-export-btn" class="yan-btn is-tinted" type="button">
-                <i class="yan-icon yan-icon-prefix yan_download"></i>导出当前页
-              </button>
+              <div class="yan-filter-actions">
+                <button id="yan-search-btn" class="yan-btn" type="button">
+                  <i class="yan-icon yan-icon-prefix yan_fenxiang"></i>筛选
+                </button>
+                <button id="yan-reset-btn" class="yan-btn is-glass" type="button">
+                  <i class="yan-icon yan-icon-prefix yan_refresh"></i>重置
+                </button>
+              </div>
+            </div>
+
+            <div class="yan-filter-meta">
               <span class="yan-chip is-accent" id="yan-incident-filter-chip" hidden></span>
               <button id="yan-clear-incident" class="yan-btn is-plain" type="button" hidden>清除故障筛选</button>
             </div>
@@ -103,31 +130,51 @@
               </div>
             </div>
 
-            <div class="yan-table-wrap">
-              <table class="yan-data-table">
+            <div id="yan-alert-empty" class="yan-empty-state" hidden>
+              <span class="yan-empty-icon"><i class="yan-icon is-lg yan_alert"></i></span>
+              <h3>没有找到符合条件的告警</h3>
+              <p>试试调整级别、状态或时间范围，或清空筛选条件重新查看。</p>
+              <button id="yan-empty-reset" class="yan-btn is-glass" type="button">
+                <i class="yan-icon yan-icon-prefix yan_refresh"></i>清空筛选
+              </button>
+            </div>
+
+            <div class="yan-table-wrap" id="yan-alert-table-wrap">
+              <table class="yan-data-table yan-table-alert">
                 <thead>
                   <tr>
-                    <th style="width: 104px;">级别</th>
-                    <th>告警标题</th>
-                    <th style="width: 140px;">来源系统</th>
+                    <th style="width: 108px;">级别</th>
+                    <th style="width: 152px;">告警 ID</th>
+                    <th>告警名称</th>
+                    <th style="width: 138px;">来源系统</th>
+                    <th style="width: 170px;">指纹</th>
                     <th style="width: 108px;">状态</th>
                     <th style="width: 156px;">发生时间</th>
                     <th style="width: 72px;">操作</th>
                   </tr>
                 </thead>
                 <tbody id="yan-alert-tbody">
-                  <tr><td colspan="6" class="yan-table-empty">加载中...</td></tr>
+                  <tr><td colspan="8" class="yan-table-empty">加载中...</td></tr>
                 </tbody>
               </table>
             </div>
 
-            <div class="yan-pager">
+            <div class="yan-pager" id="yan-pager">
               <span id="yan-total-text">共 0 条</span>
+              <label class="yan-page-size">
+                <span>每页</span>
+                <select id="yan-page-size" class="yan-select" aria-label="每页条数">
+                  <option value="10">10 条</option>
+                  <option value="20">20 条</option>
+                  <option value="50">50 条</option>
+                </select>
+              </label>
               <span class="yan-pager-spacer"></span>
               <button id="yan-prev-btn" class="yan-icon-btn" type="button" aria-label="上一页">
                 <i class="yan-icon is-page-prev yan_pagination"></i>
               </button>
-              <span id="yan-page-text">第 1 / 1 页</span>
+              <div id="yan-page-list" class="yan-page-list" aria-label="页码"></div>
+              <span id="yan-page-text" class="yan-page-text" aria-live="polite">第 1 / 1 页</span>
               <button id="yan-next-btn" class="yan-icon-btn" type="button" aria-label="下一页">
                 <i class="yan-icon is-page-next yan_pagination"></i>
               </button>
