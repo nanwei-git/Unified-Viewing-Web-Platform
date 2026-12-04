@@ -348,7 +348,6 @@ AGENTS.md 中只写变量名和规则，不写真实密码、API Key。
   姓名：杨庆鸿 | 学号：24002120509|
   时间：yyyy-mm-dd | 大模型：{本次使用的大模型名称}
 
-## 记录文件（一律追加写入，禁止覆盖已有内容）
 - yangqinghong_prompt.md（项目根目录）：每次向 AI 发出开发指令后，
   追加记录：时间 | 提示词全文 | 大模型名称
 - backend/yan_interface.md：每次创建或修改接口后，追加：
@@ -643,5 +642,17 @@ github仓库为：
 
 ```text
 把真实 Key 移到`backend/.env` （已被`.gitignore` 忽略），并将`.env.example` 恢复为占位值；按上次方式提交并推送到 GitHub
+```
+
+---
+
+## 记录 16
+
+- 时间：2026-12-04 16:05:32
+- 大模型名称：DeepSeek-V4.1-Flash
+- 提示词全文：
+
+```text
+注册页未独立 ：目前是登录页内的 tab，严格按“登录、注册两个页面”可能被扣 1 分；拆出`yan_register.html` 更稳妥。yangqinghong_prompt.md 第 351 行仍残留一个“记录文件”标题；`docs/UI_STYLE_GUIDE.md` 与提示词文件有仅换行差异的未提交改动。
 ```
 

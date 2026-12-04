@@ -10,7 +10,7 @@
 > 姓名：**杨庆鸿** &nbsp;|&nbsp; 学号：**24002120509**
 > 项目名称：统一阅览 Web 平台 &nbsp;|&nbsp; 项目类别：电信研发运维统一阅览与智能诊断平台
 
-面向电信研发运维场景的统一阅览与智能诊断支撑平台。第一阶段在原有文档查阅能力之上，扩展告警中心、故障事件、变更记录、Agent 管理、诊断会话、知识库、服务拓扑、全局搜索与系统设置，统一使用侧边栏 + 顶栏 + 内容区 + 状态栏外壳，并加入账号登录与角色鉴权、管理员后台 CRUD、基于大模型的告警诊断简报，覆盖 22 个页面、数据库表、REST 接口、统一响应格式与记录文件。
+面向电信研发运维场景的统一阅览与智能诊断支撑平台。第一阶段在原有文档查阅能力之上，扩展告警中心、故障事件、变更记录、Agent 管理、诊断会话、知识库、服务拓扑、全局搜索与系统设置，统一使用侧边栏 + 顶栏 + 内容区 + 状态栏外壳，并加入账号登录与角色鉴权、管理员后台 CRUD、基于大模型的告警诊断简报，覆盖 23 个页面、数据库表、REST 接口、统一响应格式与记录文件。
 
 ## 技术栈
 
@@ -40,7 +40,8 @@
 ├── .gitignore
 ├── frontend/                   # 前端静态资源（由 express.static 托管）
 │   ├── index.html              # 平台总览
-│   ├── yan_login.html          # 登录 / 注册
+│   ├── yan_login.html          # 登录
+│   ├── yan_register.html       # 注册
 │   ├── yan_profile.html        # 个人中心
 │   ├── yan_admin.html          # 后台管理（仅管理员）
 │   ├── yan_search.html         # 全局搜索
@@ -69,7 +70,8 @@
 │   ├── js/
 │   │   ├── yan_request.js      # 请求封装（yan_request，自动携带 Bearer 令牌）
 │   │   ├── yan_theme.js        # 登录态与自定义背景
-│   │   ├── yan_login.js / yan_profile.js / yan_admin.js
+│   │   ├── yan_login.js / yan_register.js / yan_auth_common.js # 登录、注册与共用校验
+│   │   ├── yan_profile.js / yan_admin.js
 │   │   ├── yan_charts.js       # 原生 SVG 图表绘制
 │   │   ├── yan_search.js       # 全局搜索结果渲染与分页
 │   │   ├── yan_health.js       # 健康检查页状态刷新
@@ -186,7 +188,8 @@ LLM_TIMEOUT_MS=30000
 | 页面 | 文件 | 说明 |
 | --- | --- | --- |
 | 平台总览 | `index.html` | 4 张指标卡 + 近 7 天告警趋势与级别分布原生 SVG 图表 + 最近告警 / 活跃故障 / 最近变更 / 快速入口 |
-| 登录 / 注册 | `yan_login.html` | 登录、注册、令牌保持 |
+| 登录 | `yan_login.html` | 账号密码登录、令牌保持，未登录访问受限接口返回 401 |
+| 注册 | `yan_register.html` | 独立注册页，账号固定为只读角色 `yan_viewer`，注册成功后自动登录 |
 | 个人中心 | `yan_profile.html` | 资料查看与修改、改密、退出 |
 | 后台管理 | `yan_admin.html` | 告警 / 故障 / 变更的搜索、分页与增删改，仅管理员 |
 | 全局搜索 | `yan_search.html` | 跨告警 / 故障 / 变更 / 知识 / 文档聚合搜索与分页 |
