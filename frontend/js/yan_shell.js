@@ -1,7 +1,7 @@
 /*
  * 姓名：杨庆鸿
  * 学号：24002120509
- * 时间：创建日期 2026-11-30，最后修改日期 2026-12-03
+ * 时间：创建日期 2026-11-30，最后修改日期 2026-12-04
  * 大模型：DeepSeek-V4.1-Flash
  */
 
@@ -81,7 +81,8 @@ const YAN_PAGE_TITLES = {
   'yan_health.html': ['健康检查', '系统'],
   'yan_profile.html': ['个人中心', '系统'],
   'yan_admin.html': ['后台管理', '系统'],
-  'yan_login.html': ['登录 / 注册', '系统']
+  'yan_login.html': ['登录', '系统'],
+  'yan_register.html': ['注册账号', '系统']
 };
 
 const YAN_DETAIL_PARENT = {

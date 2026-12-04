@@ -1,0 +1,64 @@
+<!--
+  姓名：杨庆鸿
+  学号：24002120509
+  时间：创建日期 2026-12-04，最后修改日期 2026-12-04
+  大模型：DeepSeek-V4.1-Flash
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>统一阅览 Web 平台 - 注册</title>
+  <link rel="stylesheet" href="./css/yan_theme.css">
+  <link rel="stylesheet" href="./css/yan_icon.css">
+  <link rel="stylesheet" href="./css/yan_shell.css">
+</head>
+<body class="yan-auth-body">
+  <div id="yan-wallpaper" class="yan-wallpaper"></div>
+
+  <main class="yan-auth-stage">
+    <section class="yan-auth-card yan-glass" aria-label="注册">
+      <div class="yan-auth-brand">
+        <span class="yan-brand-mark yan-auth-mark"><i class="yan-icon yan_user"></i></span>
+        <h1>注册统一阅览平台账号</h1>
+        <p>注册账号默认为只读角色，管理权限由管理员分配</p>
+      </div>
+
+      <div id="yan-auth-alert" class="yan-alert" role="alert"></div>
+
+      <form id="yan-register-form" class="yan-auth-form" novalidate>
+        <label class="yan-auth-field">
+          <span>账号</span>
+          <input id="yan-register-username" class="yan-input" type="text" autocomplete="username" placeholder="3-64 个字符" required>
+        </label>
+        <label class="yan-auth-field">
+          <span>姓名</span>
+          <input id="yan-register-realname" class="yan-input" type="text" autocomplete="name" placeholder="请输入真实姓名" required>
+        </label>
+        <label class="yan-auth-field">
+          <span>密码</span>
+          <input id="yan-register-password" class="yan-input" type="password" autocomplete="new-password" placeholder="不少于 8 位" required>
+        </label>
+        <label class="yan-auth-field">
+          <span>部门<span class="yan-auth-optional">（可选）</span></span>
+          <input id="yan-register-dept" class="yan-input" type="text" autocomplete="organization" placeholder="如：网络运维部">
+        </label>
+        <label class="yan-auth-field">
+          <span>邮箱<span class="yan-auth-optional">（可选）</span></span>
+          <input id="yan-register-email" class="yan-input" type="email" autocomplete="email" placeholder="name@example.com">
+        </label>
+        <button id="yan-register-submit" class="yan-btn yan-auth-submit" type="submit">注册并登录</button>
+      </form>
+
+      <p class="yan-auth-foot">已有账号？<a class="yan-auth-switch" href="./yan_login.html">返回登录</a></p>
+      <p class="yan-auth-foot">统一阅览 Web 平台 · 姓名：杨庆鸿 · 学号：24002120509</p>
+    </section>
+  </main>
+
+  <script src="./js/yan_theme.js"></script>
+  <script src="./js/yan_request.js"></script>
+  <script src="./js/yan_auth_common.js"></script>
+  <script src="./js/yan_register.js"></script>
+</body>
+</html>
